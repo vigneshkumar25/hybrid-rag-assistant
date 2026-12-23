@@ -1,0 +1,37 @@
+# Tool configuration only (pytest, ruff).
+# Dependencies are pinned in requirements.txt / requirements-dev.txt, not here.
+
+[tool.pytest.ini_options]
+# All tests live in backend/tests; files are named by component, e.g. test_ingestion_*.py.
+testpaths = ["backend/tests"]
+# The repository root on sys.path lets tests import `ingestion`, `backend`, ...
+pythonpath = ["."]
+# importlib mode: test files in different folders may share a basename.
+addopts = "-ra --strict-markers --strict-config --import-mode=importlib"
+xfail_strict = true
+# chromadb 1.5.9's own code (not ours) uses an asyncio function deprecated in Python 3.14 and
+# removed in 3.16; the warning is filtered until chromadb fixes it.
+filterwarnings = [
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:chromadb.telemetry.opentelemetry",
+]
+markers = [
+    "real_model: loads the real embedding model (opt-in: RAG_TEST_REAL_MODEL=1; downloads ~133 MB once)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["data", "storage"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import sorting
+    "B",   # bugbear: likely bugs
+]
+
+[tool.ruff.lint.per-file-ignores]
+# In tests: inline HTML fixtures read better unwrapped (E501).
+"**/tests/**" = ["E501"]

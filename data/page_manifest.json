@@ -1,0 +1,4998 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T17:09:01Z",
+  "source": {
+    "selection_file": "config/page_selection.json",
+    "inventory_file": "data/discovery/inventory.json",
+    "inventory_generated_at": "2026-12-08T08:18:25Z"
+  },
+  "scope_prefix": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/",
+  "content_hash_algorithm": "sha256 of the page's main-content text (div[role=main]) with Sphinx permalink icons removed and whitespace collapsed",
+  "crawl_status_values": {
+    "discovered": "fetched successfully during discovery; not yet crawled for ingestion",
+    "crawled": "the latest crawl stored new or changed content (ingestion.crawler)",
+    "unchanged": "the latest crawl found the content unchanged (HTTP 304 or same content hash)",
+    "failed": "the latest crawl failed; the last good copy, if any, is kept"
+  },
+  "summary": {
+    "total_discovered": 249,
+    "discovered_ok": 249,
+    "discovered_content_pages": 230,
+    "discovered_navigation_pages": 19,
+    "total_selected": 218,
+    "max_total_pages": 230,
+    "per_category": {
+      "getting_started_programming_model": {
+        "label": "Getting Started and Programming Model",
+        "target": 8,
+        "selected": 12
+      },
+      "host_apis": {
+        "label": "Host APIs",
+        "target": 12,
+        "selected": 13
+      },
+      "common_kernel_apis": {
+        "label": "Common Kernel APIs",
+        "target": 8,
+        "selected": 14
+      },
+      "data_movement_noc": {
+        "label": "Data Movement and NoC",
+        "target": 12,
+        "selected": 43
+      },
+      "compute_apis": {
+        "label": "Compute APIs",
+        "target": 10,
+        "selected": 136
+      }
+    },
+    "selected_content_chars": 696300,
+    "selected_word_count": 112506,
+    "selected_estimated_tokens": 174075
+  },
+  "pages": [
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/get_started/get_started.html",
+      "title": "Getting Started",
+      "category": "getting_started_programming_model",
+      "reason": "Entry point: software stack overview, programming philosophy, key concepts, and a quick start guide with basic, intermediate and advanced usage.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:073637b07c4568d1711ae8495d5bba3068618696870f7d72f91b12ab79612039",
+      "content_chars": 6400,
+      "word_count": 847,
+      "api_names": [],
+      "breadcrumbs": [
+        "Getting Started"
+      ],
+      "etag": "W/\"6b1751a3-a96b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html",
+      "title": "Lab 1: Single Core Matrix Multiplication",
+      "category": "getting_started_programming_model",
+      "reason": "Most complete programming-model material on the site: sections on Tenstorrent architecture, the TT-Metalium programming model, an example program, kernel compilation and execution, and debug facilities. The Programming Model page itself only links to an external guide.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:ec670557cceae09f9d202465e112a4697e84844ce580a8a562cf021ea6bce182",
+      "content_chars": 65858,
+      "word_count": 10653,
+      "api_names": [],
+      "breadcrumbs": [
+        "Lab Exercises",
+        "Lab 1: Single Core Matrix Multiplication"
+      ],
+      "etag": "W/\"6b1751a3-29f2b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html",
+      "title": "Compute Engines and Data Flow within Tensix",
+      "category": "getting_started_programming_model",
+      "reason": "Architecture of a Tensix core: the Dst register, matrix engine (FPU), vector engine (SFPU) and the data flow between them, with kernel code.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:ca7bb0f91c019dc49674cc45110116f32636791790ea01a214f770cb259a3bc0",
+      "content_chars": 19406,
+      "word_count": 3148,
+      "api_names": [],
+      "breadcrumbs": [
+        "Advanced Topics",
+        "Compute Engines and Data Flow within Tensix"
+      ],
+      "etag": "W/\"6b1751a3-12e4a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/memory_for_kernel_developers.html",
+      "title": "Memory from a kernel developer’s perspective",
+      "category": "getting_started_programming_model",
+      "reason": "Device memory organization from a kernel's view: RISC-V address space, DRAM tiles, NoC memory access, interleaved and sharded placement.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:b7006f310f94bafd460619336738649204a253c22c7a88b4c3d4a328ad66e385",
+      "content_chars": 19488,
+      "word_count": 3123,
+      "api_names": [],
+      "breadcrumbs": [
+        "Advanced Topics",
+        "Memory from a kernel developer’s perspective"
+      ],
+      "etag": "W/\"6b1751a3-12d75\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html",
+      "title": "Tiles",
+      "category": "getting_started_programming_model",
+      "reason": "Defines the tile, the basic data unit of the compute APIs: internal structure and conversion to and from row-major layout.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:204216b459546427fdb8d4e53d4cc3197f1aa4a97372cef7058a8c7bf7eb3e9a",
+      "content_chars": 6767,
+      "word_count": 1282,
+      "api_names": [],
+      "breadcrumbs": [
+        "Advanced Topics",
+        "Tiles"
+      ],
+      "etag": "W/\"6b1751a3-e3b0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_binary.html",
+      "title": "Eltwise binary",
+      "category": "getting_started_programming_model",
+      "reason": "Intermediate end-to-end example of the reader/compute/writer kernel pattern connected by circular buffers (CircularBufferConfig, CreateKernel, cb_* APIs, add_tiles).",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:6f609f8c2196317880fbf2a0ff8ece11647c372aa977028b48f485ed3cff91e4",
+      "content_chars": 15657,
+      "word_count": 2590,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Eltwise binary"
+      ],
+      "etag": "W/\"6b1751a3-156c3\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core.html",
+      "title": "Matmul (Multi Core)",
+      "category": "getting_started_programming_model",
+      "reason": "Multi-core execution model: distributing work across cores, per-core runtime arguments, buffer and circular buffer allocation on a core grid.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:bf4ab12633a21ca89957c1a40bbfe95a08149ca9a4be0f1c6606dcfe5e2de063",
+      "content_chars": 24302,
+      "word_count": 3963,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Matmul (Multi Core)"
+      ],
+      "etag": "W/\"6b1751a3-1d551\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/installing.html",
+      "title": "Install",
+      "category": "getting_started_programming_model",
+      "reason": "Installation and environment setup (binaries, containers, source, Anaconda) referenced by the quick start; answers setup questions.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:491d3da8aeab25c17ba72203784ea47ee90fef493d6c7a6a08371d2e8470f079",
+      "content_chars": 8533,
+      "word_count": 1248,
+      "api_names": [],
+      "breadcrumbs": [
+        "Install"
+      ],
+      "etag": "W/\"6b1751a3-e0e1\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/program/CreateProgram.html",
+      "title": "CreateProgram",
+      "category": "host_apis",
+      "reason": "CreateProgram signature and semantics: the Program container that bundles kernels, bound to a mesh device.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:2ee05986c0645657713c5e5c8eeea60e5e36c89028875793e996b50301d47c15",
+      "content_chars": 655,
+      "word_count": 97,
+      "api_names": [
+        "CreateProgram"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Program",
+        "CreateProgram"
+      ],
+      "etag": "W/\"6b1751a3-82c4\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/device_management/QueryDevices.html",
+      "title": "QueryDevices",
+      "category": "host_apis",
+      "reason": "Device discovery: GetNumAvailableDevices and GetNumPCIeDevices. The only device-management API page.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:e9c4b28d0c47ef67384ffe66a77b8da172f5ca2b2ce567b8fa1cdadfe5ef4ada",
+      "content_chars": 306,
+      "word_count": 48,
+      "api_names": [
+        "GetNumAvailableDevices",
+        "GetNumPCIeDevices"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Device Management",
+        "QueryDevices"
+      ],
+      "etag": "W/\"6b1751a3-820a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CircularBuffers.html",
+      "title": "CircularBuffers",
+      "category": "host_apis",
+      "reason": "Host-side circular buffer configuration: CreateCircularBuffer, GetCircularBufferConfig and the UpdateCircularBuffer* functions (6 signatures).",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:50c7be3898473d2c3a573bbbe658942484bfe5672a566b95b91dcdfc8b28d7db",
+      "content_chars": 3879,
+      "word_count": 600,
+      "api_names": [
+        "CreateCircularBuffer",
+        "GetCircularBufferConfig",
+        "UpdateCircularBufferTotalSize",
+        "UpdateCircularBufferPageSize",
+        "UpdateDynamicCircularBufferAddress"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Buffers",
+        "CircularBuffers"
+      ],
+      "etag": "W/\"6b1751a3-b9d5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CreateSemaphore.html",
+      "title": "CreateSemaphore",
+      "category": "host_apis",
+      "reason": "Semaphore creation on the host; the counterpart of the kernel-side semaphore APIs.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:1f8459c6f076be9bf0bcdf6ead21821aae164b1d618aff7466d98107185501bd",
+      "content_chars": 604,
+      "word_count": 93,
+      "api_names": [
+        "CreateSemaphore"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Buffers",
+        "CreateSemaphore"
+      ],
+      "etag": "W/\"6b1751a3-8735\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/AssignGlobalBufferToProgram.html",
+      "title": "AssignGlobalBufferToProgram",
+      "category": "host_apis",
+      "reason": "Global buffer assignment to a program.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:ebf82fb2e1fe23d33f9c72187e140910897bd2e0e1f40ce88ee17de244d98040",
+      "content_chars": 466,
+      "word_count": 73,
+      "api_names": [
+        "AssignGlobalBufferToProgram"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Buffers",
+        "AssignGlobalBufferToProgram"
+      ],
+      "etag": "W/\"6b1751a3-8563\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/kernels/CreateKernel.html",
+      "title": "CreateKernel",
+      "category": "host_apis",
+      "reason": "Kernel creation and configuration from a source file.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:0c0ec75572f43653298133440dc5da47806f80a67ce1b1861f09da14cfa5d4d9",
+      "content_chars": 806,
+      "word_count": 134,
+      "api_names": [
+        "CreateKernel"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Kernels",
+        "CreateKernel"
+      ],
+      "etag": "W/\"6b1751a3-8be1\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/kernels/CreateKernelFromString.html",
+      "title": "CreateKernelFromString",
+      "category": "host_apis",
+      "reason": "Kernel creation from a source string; name is close to CreateKernel, useful for disambiguation questions.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:aeab2df2ec4ebed466789c672afae7381582b0e6382a7128a5d455190deeb072",
+      "content_chars": 741,
+      "word_count": 122,
+      "api_names": [
+        "CreateKernelFromString"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Kernels",
+        "CreateKernelFromString"
+      ],
+      "etag": "W/\"6b1751a3-8bf2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html",
+      "title": "Runtime Arguments",
+      "category": "host_apis",
+      "reason": "Runtime arguments: SetRuntimeArgs, GetRuntimeArgs, SetCommonRuntimeArgs and GetCommonRuntimeArgs (8 overloads on one page).",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:31c818ee8bb60bbaaa98f64372c70ce5be5c9bef5c8d4b97504e08e418b57c50",
+      "content_chars": 5319,
+      "word_count": 863,
+      "api_names": [
+        "SetRuntimeArgs",
+        "GetRuntimeArgs",
+        "SetCommonRuntimeArgs",
+        "GetCommonRuntimeArgs"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Runtime Arguments"
+      ],
+      "etag": "W/\"6b1751a3-dccd\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html",
+      "title": "DRAM Loopback",
+      "category": "host_apis",
+      "reason": "The only step-by-step documentation of the host flow: device initialization (MeshDevice), DRAM and L1 buffers (MeshBuffer), EnqueueWriteMeshBuffer, EnqueueMeshWorkload, Finish, EnqueueReadMeshBuffer and teardown. These functions have no API reference pages.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4d4e04aaa51e653d42f0440249253c4436429bc6ad864ced77a5c5bc83fcfa2d",
+      "content_chars": 15218,
+      "word_count": 2415,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "DRAM Loopback"
+      ],
+      "etag": "W/\"6b1751a3-129d4\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/profiler/ReadMeshDeviceProfilerResults.html",
+      "title": "ReadMeshDeviceProfilerResults",
+      "category": "host_apis",
+      "reason": "Host profiler API: reading device profiler results.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:f712907bde3c3ab4a77dfe38226c0fcb60bfc2f19452da6df9a0e2722c0aa4da",
+      "content_chars": 644,
+      "word_count": 96,
+      "api_names": [
+        "ReadMeshDeviceProfilerResults"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Profiler",
+        "ReadMeshDeviceProfilerResults"
+      ],
+      "etag": "W/\"6b1751a3-89a8\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/profiler/GetLatestProgramsPerfData.html",
+      "title": "GetLatestProgramsPerfData",
+      "category": "host_apis",
+      "reason": "Host profiler API; near-identical name to GetAllProgramsPerfData, useful for disambiguation questions.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:66546cb1448158266daa6c410cb12fa28c18ca1655f9e66c1a17561d2a580917",
+      "content_chars": 448,
+      "word_count": 62,
+      "api_names": [
+        "GetLatestProgramsPerfData"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Profiler",
+        "GetLatestProgramsPerfData"
+      ],
+      "etag": "W/\"6b1751a3-84f2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/profiler/GetAllProgramsPerfData.html",
+      "title": "GetAllProgramsPerfData",
+      "category": "host_apis",
+      "reason": "Host profiler API; pairs with GetLatestProgramsPerfData.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:e73b9c63d2545e85499290f12e01e3641640e64a2cce3a708d8e8c5b0e8c3742",
+      "content_chars": 447,
+      "word_count": 63,
+      "api_names": [
+        "GetAllProgramsPerfData"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Host APIs",
+        "Profiler",
+        "GetAllProgramsPerfData"
+      ],
+      "etag": "W/\"6b1751a3-84af\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_wait_front.html",
+      "title": "cb_wait_front",
+      "category": "common_kernel_apis",
+      "reason": "Consumer-side blocking wait on a circular buffer. Note: the signature's parameter names differ from this page's parameter list (documentation inconsistency).",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:98aad7752a548802af9932739717000db4ed06ff8da038b99062525f6677d9eb",
+      "content_chars": 1431,
+      "word_count": 234,
+      "api_names": [
+        "cb_wait_front"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "cb_wait_front"
+      ],
+      "etag": "W/\"6b1751a3-8602\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_reserve_back.html",
+      "title": "cb_reserve_back",
+      "category": "common_kernel_apis",
+      "reason": "Producer-side reservation of circular buffer space.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:0f574f7852cd76c2d15c917810c54cd77628610c86103f9196d266514a6e954f",
+      "content_chars": 494,
+      "word_count": 85,
+      "api_names": [
+        "cb_reserve_back"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "cb_reserve_back"
+      ],
+      "etag": "W/\"6b1751a3-80f7\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_push_back.html",
+      "title": "cb_push_back",
+      "category": "common_kernel_apis",
+      "reason": "Producer publishes pages to the consumer.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:33eedbc5fc23026851d377e9591d1a37ce834489474b3a1cb257b517c401717f",
+      "content_chars": 1488,
+      "word_count": 259,
+      "api_names": [
+        "cb_push_back"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "cb_push_back"
+      ],
+      "etag": "W/\"6b1751a3-8545\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_pop_front.html",
+      "title": "cb_pop_front",
+      "category": "common_kernel_apis",
+      "reason": "Consumer releases pages back to the producer.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:4dc108a07e5ec3eec4aceeaa1928ed0214b9931d4150c3e37b549d070a5f3843",
+      "content_chars": 1488,
+      "word_count": 263,
+      "api_names": [
+        "cb_pop_front"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "cb_pop_front"
+      ],
+      "etag": "W/\"6b1751a3-84a5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/get_read_ptr.html",
+      "title": "get_read_ptr",
+      "category": "common_kernel_apis",
+      "reason": "L1 address of the circular buffer's read position.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:37b87b187014d4ba781cf99b43c369fa7f6933d756238534bf52c5d8d6f1621a",
+      "content_chars": 415,
+      "word_count": 65,
+      "api_names": [
+        "get_read_ptr"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "get_read_ptr"
+      ],
+      "etag": "W/\"6b1751a3-7f5b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/get_write_ptr.html",
+      "title": "get_write_ptr",
+      "category": "common_kernel_apis",
+      "reason": "L1 address of the circular buffer's write position.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:35fb4d5b90902572ad1c620dbbc46688924576513aa2e0a9d5c525e4b85980c0",
+      "content_chars": 476,
+      "word_count": 76,
+      "api_names": [
+        "get_write_ptr"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "get_write_ptr"
+      ],
+      "etag": "W/\"6b1751a3-7fce\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_arg_val.html",
+      "title": "get_arg_val",
+      "category": "common_kernel_apis",
+      "reason": "Reading runtime arguments inside a kernel; the counterpart of host SetRuntimeArgs.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:8920ae0cc357741ddead489660ff598bb8bebe6634f70a13992c75b8e3b0e160",
+      "content_chars": 377,
+      "word_count": 57,
+      "api_names": [
+        "get_arg_val"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Kernel Argument APIs",
+        "get_arg_val"
+      ],
+      "etag": "W/\"6b1751a3-813c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_compile_time_arg_val.html",
+      "title": "get_compile_time_arg_val",
+      "category": "common_kernel_apis",
+      "reason": "Reading compile-time arguments inside a kernel.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:ffebb138d6a87d6f77efc37fefe2196543a3b932bdbfabfc0ecc70d27157ffce",
+      "content_chars": 285,
+      "word_count": 34,
+      "api_names": [
+        "get_compile_time_arg_val"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Kernel Argument APIs",
+        "get_compile_time_arg_val"
+      ],
+      "etag": "W/\"6b1751a3-7eaa\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_pages_available_at_front.html",
+      "title": "cb_pages_available_at_front",
+      "category": "common_kernel_apis",
+      "reason": "Gate 1 addition: pages available at the front of a circular buffer; contrast with cb_wait_front.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:fc3925c26fe8c4398775a72ec7f3cd1064e2a741ecc9a3175ccfa49206206343",
+      "content_chars": 672,
+      "word_count": 109,
+      "api_names": [
+        "cb_pages_available_at_front"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "cb_pages_available_at_front"
+      ],
+      "etag": "W/\"6b1751a3-81dd\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_pages_reservable_at_back.html",
+      "title": "cb_pages_reservable_at_back",
+      "category": "common_kernel_apis",
+      "reason": "Gate 1 dependency addition: space reservable at the back of a circular buffer; pairs with cb_pages_available_at_front, contrast with cb_reserve_back.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:b542d96339750cf820c4e275583993e18b493051dc6acc289bd14af15a6a9712",
+      "content_chars": 575,
+      "word_count": 94,
+      "api_names": [
+        "cb_pages_reservable_at_back"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs",
+        "cb_pages_reservable_at_back"
+      ],
+      "etag": "W/\"6b1751a3-8170\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_common_arg_val.html",
+      "title": "get_common_arg_val",
+      "category": "common_kernel_apis",
+      "reason": "Gate 1 addition: reading common runtime arguments in a kernel; the counterpart of host SetCommonRuntimeArgs.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:a02eed142192f7e960f38b9092a6bc60a962b98b4f357a2bb9c43fb0dcf364d5",
+      "content_chars": 398,
+      "word_count": 58,
+      "api_names": [
+        "get_common_arg_val"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Kernel Argument APIs",
+        "get_common_arg_val"
+      ],
+      "etag": "W/\"6b1751a3-81c0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read.html",
+      "title": "noc_async_read",
+      "category": "data_movement_noc",
+      "reason": "Asynchronous NoC read: the core data movement primitive.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:22dd206c78bf92cc77b599a3c8f5a61fd2540197f91e70dee9bb03e99565ec3d",
+      "content_chars": 993,
+      "word_count": 148,
+      "api_names": [
+        "noc_async_read"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read"
+      ],
+      "etag": "W/\"6b1751a3-8b1c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write.html",
+      "title": "noc_async_write",
+      "category": "data_movement_noc",
+      "reason": "Asynchronous NoC write: the core data movement primitive.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:94887ad2a350da0ad58e16443720c6c32a68dd3e0f9b53dfa944a1a9ffbb1a43",
+      "content_chars": 1223,
+      "word_count": 179,
+      "api_names": [
+        "noc_async_write"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write"
+      ],
+      "etag": "W/\"6b1751a3-8e21\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_barrier.html",
+      "title": "noc_async_read_barrier",
+      "category": "data_movement_noc",
+      "reason": "Read barrier: waiting for outstanding NoC reads to complete.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:02fbd594d62fb7d0fd4b655546ec059611107414c1b2e19b575abd03dec0d128",
+      "content_chars": 369,
+      "word_count": 55,
+      "api_names": [
+        "noc_async_read_barrier"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_barrier"
+      ],
+      "etag": "W/\"6b1751a3-7ffb\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_barrier.html",
+      "title": "noc_async_write_barrier",
+      "category": "data_movement_noc",
+      "reason": "Write barrier: waiting for outstanding NoC writes to complete.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:500803ef695779c80a145ca91db81823bb7af87c68ef0378003fa17afeb766c0",
+      "content_chars": 373,
+      "word_count": 55,
+      "api_names": [
+        "noc_async_write_barrier"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_barrier"
+      ],
+      "etag": "W/\"6b1751a3-7fea\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast.html",
+      "title": "noc_async_write_multicast",
+      "category": "data_movement_noc",
+      "reason": "Multicast write to a rectangle of cores.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:9ead39bdbd5512a9b551e7089233adb02cd3a017b5b984b633a9f41e861c8369",
+      "content_chars": 2194,
+      "word_count": 329,
+      "api_names": [
+        "noc_async_write_multicast"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_multicast"
+      ],
+      "etag": "W/\"6b1751a3-911c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_noc_addr.html",
+      "title": "get_noc_addr",
+      "category": "data_movement_noc",
+      "reason": "NoC addressing: building the address of another core's or DRAM bank's memory.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:f75da1d71371890da70d387db4d5aa602c055504ada5ae66736913a99aed05a5",
+      "content_chars": 371,
+      "word_count": 62,
+      "api_names": [
+        "get_noc_addr"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "get_noc_addr"
+      ],
+      "etag": "W/\"6b1751a3-828f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_noc_multicast_addr.html",
+      "title": "get_noc_multicast_addr",
+      "category": "data_movement_noc",
+      "reason": "NoC addressing for multicast destinations.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:765ed902a78c56038c394ae0d435dc4098a35ac535a371dc00f4268c2cf13294",
+      "content_chars": 613,
+      "word_count": 94,
+      "api_names": [
+        "get_noc_multicast_addr"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "get_noc_multicast_addr"
+      ],
+      "etag": "W/\"6b1751a3-85bb\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait.html",
+      "title": "noc_semaphore_wait",
+      "category": "data_movement_noc",
+      "reason": "Semaphore wait: synchronization between cores.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:7c1703aebe5da339f2f060fed2f6acbfb15b8dbad120487ae12f1bde11f1ac11",
+      "content_chars": 487,
+      "word_count": 79,
+      "api_names": [
+        "noc_semaphore_wait"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_wait"
+      ],
+      "etag": "W/\"6b1751a3-8104\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set.html",
+      "title": "noc_semaphore_set",
+      "category": "data_movement_noc",
+      "reason": "Setting a local semaphore value.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:4f29fab3b67a4be2eea0f1775552633a17618282427d40f44e8c6ab85eec4270",
+      "content_chars": 442,
+      "word_count": 72,
+      "api_names": [
+        "noc_semaphore_set"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_set"
+      ],
+      "etag": "W/\"6b1751a3-80c8\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_inc.html",
+      "title": "noc_semaphore_inc",
+      "category": "data_movement_noc",
+      "reason": "Atomic increment of a remote semaphore: core-to-core signaling.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:1013e8ecef71ce79f2aa65d7b76f3e7054bc6b58a97c93d84890f0e6473b1ea9",
+      "content_chars": 779,
+      "word_count": 123,
+      "api_names": [
+        "noc_semaphore_inc"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_inc"
+      ],
+      "etag": "W/\"6b1751a3-874d\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html",
+      "title": "Data Multicasting in matmul_multicore_reuse_mcast",
+      "category": "data_movement_noc",
+      "reason": "Multicast and semaphore programming pattern: core ranges, CreateSemaphore, multicast reader/writer kernels and their runtime arguments.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:dc406633117bb6032d12318a9259dc61f32e43b9030015199e864c10ecd958c1",
+      "content_chars": 18302,
+      "word_count": 2746,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Matmul (Multi Core Optimized)",
+        "Data Multicasting in matmul_multicore_reuse_mcast"
+      ],
+      "etag": "W/\"6b1751a3-191aa\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html",
+      "title": "Device 2.0 Data Movement API Migration Guide",
+      "category": "data_movement_noc",
+      "reason": "Data movement patterns with code (52 code blocks): NoC, circular buffer and semaphore operations and a core-to-core example. Documents the newer class-based 'Device 2.0' API, which coexists with the function-style API.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:0e077d52f7787577bf082b654ab2a5a622ad46f9c8968a1b43480b771e8515b5",
+      "content_chars": 28696,
+      "word_count": 4887,
+      "api_names": [],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "Device 2.0 Data Movement API Migration Guide"
+      ],
+      "etag": "W/\"6b1751a3-29cea\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_semaphore.html",
+      "title": "get_semaphore",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 addition: kernel-side semaphore API; counterpart of host CreateSemaphore, used in the migration guide's semaphore examples.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:556ed5d8d746c8a2eab8164a7c88ccb35698f569cce60a750c6dea2963bc21d3",
+      "content_chars": 344,
+      "word_count": 47,
+      "api_names": [
+        "get_semaphore"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "get_semaphore"
+      ],
+      "etag": "W/\"6b1751a3-81c7\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set_multicast.html",
+      "title": "noc_semaphore_set_multicast",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 addition: multicast variant of noc_semaphore_set.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:e5d20a7f2ecafec00cbe13772483076a15f431cd4e41b17160a8ff0151a52f83",
+      "content_chars": 1721,
+      "word_count": 254,
+      "api_names": [
+        "noc_semaphore_set_multicast"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_set_multicast"
+      ],
+      "etag": "W/\"6b1751a3-8b92\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/ordering.html",
+      "title": "Ordering (NOC, CMD_BUF, VC)",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 addition: ordering of NoC transactions (page title: Ordering (NOC, CMD_BUF, VC)); relevant to data movement synchronization.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:a69d6f94c51a61eb57e64211cbcd3dac9fdab833b3d7fe5517c36b33ea3ddabe",
+      "content_chars": 1676,
+      "word_count": 283,
+      "api_names": [],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "Ordering (NOC, CMD_BUF, VC)"
+      ],
+      "etag": "W/\"6b1751a3-81b3\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_page.html",
+      "title": "noc_async_read_page",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: page-based NoC read used in the reader kernels of most selected examples (dram_loopback, eltwise_binary, eltwise_sfpu, matmul single and multi core) and Lab 1.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:abb5ecc904c9be9d20d631d464064dcc9382ba183a537d013dc59986de5be8f6",
+      "content_chars": 1018,
+      "word_count": 155,
+      "api_names": [
+        "noc_async_read_page"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_page"
+      ],
+      "etag": "W/\"6b1751a3-8b8b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_page.html",
+      "title": "noc_async_write_page",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: page-based NoC write used in dram_loopback, matmul_multi_core and Lab 1.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:d63fe75439de902c0aa68676d406b02bcaf7a9302715e2893a58163ca8ba99ff",
+      "content_chars": 1233,
+      "word_count": 189,
+      "api_names": [
+        "noc_async_write_page"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_page"
+      ],
+      "etag": "W/\"6b1751a3-9064\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_noc_addr_from_bank_id.html",
+      "title": "get_noc_addr_from_bank_id",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: NoC addressing by DRAM bank ID; used in dram_loopback and the memory advanced topic.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:3e22524e37fc8cb3394c1a067465cd9c5a70c564f9f8de471a430ce5a2ab59be",
+      "content_chars": 508,
+      "word_count": 74,
+      "api_names": [
+        "get_noc_addr_from_bank_id"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "get_noc_addr_from_bank_id"
+      ],
+      "etag": "W/\"6b1751a3-83fc\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_full_barrier.html",
+      "title": "noc_async_full_barrier",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: completes the set of NoC barriers alongside the read and write barriers.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:621492646d6679b19cc5f70e7971c20423247712697f7f3526dad2e1cbee4dd6",
+      "content_chars": 335,
+      "word_count": 50,
+      "api_names": [
+        "noc_async_full_barrier"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_full_barrier"
+      ],
+      "etag": "W/\"6b1751a3-7ea0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_reuse.html",
+      "title": "Data Reuse in matmul_multicore_reuse",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: data reuse in multi-core matmul; the companion of the selected data_mcast optimization page (11 code blocks).",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:e3c67a1a0073fc9e561125196fa90c55261e36e25626e88314f8df5e5807d78f",
+      "content_chars": 10892,
+      "word_count": 1749,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Matmul (Multi Core Optimized)",
+        "Data Reuse in matmul_multicore_reuse"
+      ],
+      "etag": "W/\"6b1751a3-131ec\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html",
+      "title": "compute_kernel_hw_startup",
+      "category": "compute_apis",
+      "reason": "Compute kernel initialization.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:a4477f937e7087d0d148c49016d5c9608a29a65c8d6448905207aa6833b33ca1",
+      "content_chars": 2493,
+      "word_count": 376,
+      "api_names": [
+        "compute_kernel_hw_startup"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "compute_kernel_hw_startup"
+      ],
+      "etag": "W/\"6b1751a3-939a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/reg_api.html",
+      "title": "reg_api",
+      "category": "compute_apis",
+      "reason": "Compute synchronization of the Dst registers: tile_regs_acquire, tile_regs_commit, tile_regs_wait, tile_regs_release.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:6275a6f9f1d76e69f75884ed12a46d08e17675b4f60f5ebd859749e89484ec24",
+      "content_chars": 1167,
+      "word_count": 190,
+      "api_names": [
+        "tile_regs_acquire",
+        "tile_regs_wait",
+        "tile_regs_commit",
+        "tile_regs_release"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "reg_api"
+      ],
+      "etag": "W/\"6b1751a3-8cf2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_tiles.html",
+      "title": "add_tiles",
+      "category": "compute_apis",
+      "reason": "FPU element-wise addition: add_init, add_tiles, add_block.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:21b9c575eabbe5739307f0aadf508d9459229fba63879c67fba6b98d95aebcae",
+      "content_chars": 3128,
+      "word_count": 528,
+      "api_names": [
+        "add_init",
+        "add_tiles",
+        "add_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "add_tiles"
+      ],
+      "etag": "W/\"6b1751a3-ac97\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_tiles.html",
+      "title": "mul_tiles",
+      "category": "compute_apis",
+      "reason": "FPU element-wise multiplication: mul_init, mul_tiles, mul_block.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:41f26d30e8178cb9e8443fad7d4cb67af01303d87d7743c70cde2b3ee9f14f1d",
+      "content_chars": 3388,
+      "word_count": 560,
+      "api_names": [
+        "mul_init",
+        "mul_tiles",
+        "mul_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "mul_tiles"
+      ],
+      "etag": "W/\"6b1751a3-ad94\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_tiles.html",
+      "title": "matmul_tiles",
+      "category": "compute_apis",
+      "reason": "Matrix engine: matmul_init and matmul_tiles.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:0f74d7ed7f706efd67a4918b15845220ba08b48cec2a94728ecb5b1f490a7eda",
+      "content_chars": 2176,
+      "word_count": 346,
+      "api_names": [
+        "matmul_init",
+        "matmul_tiles"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "matmul_tiles"
+      ],
+      "etag": "W/\"6b1751a3-98a4\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_binary_tile.html",
+      "title": "add_binary_tile",
+      "category": "compute_apis",
+      "reason": "SFPU binary addition on Dst registers; name is close to the FPU add_tiles, useful for disambiguation questions.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:39acdd07aee26dfc1ee63a6d6119d302f28e29278162e43fcf243634606bd2b2",
+      "content_chars": 1495,
+      "word_count": 225,
+      "api_names": [
+        "add_binary_tile_init",
+        "add_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "add_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-9124\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/exp_tile.html",
+      "title": "exp_tile",
+      "category": "compute_apis",
+      "reason": "Representative SFPU unary operation (init function plus operation).",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:0a38b1b8d424b383d2d04df8f0132068d74a405f4d981b31a81f63b7d414b925",
+      "content_chars": 2437,
+      "word_count": 364,
+      "api_names": [
+        "exp_tile_init",
+        "exp_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "exp_tile"
+      ],
+      "etag": "W/\"6b1751a3-a030\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/copy_tile.html",
+      "title": "copy_tile",
+      "category": "compute_apis",
+      "reason": "Moving tiles from a circular buffer into Dst registers (copy_init, copy_tile, copy_block); required before SFPU operations.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:3be02c40a7da48ff68c84c9a47fc7bded99478495a1b2a32a5260f668e5897d1",
+      "content_chars": 4014,
+      "word_count": 627,
+      "api_names": [
+        "copy_init",
+        "copy_tile",
+        "copy_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Packing APIs",
+        "copy_tile"
+      ],
+      "etag": "W/\"6b1751a3-ae2e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html",
+      "title": "pack_tile",
+      "category": "compute_apis",
+      "reason": "Packing results from Dst registers into an output circular buffer.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:14cc3c157a6170cfbf49b6010614729150d53c5a3cecff582d384d52ffc751bb",
+      "content_chars": 7907,
+      "word_count": 1232,
+      "api_names": [
+        "pack_tile",
+        "pack_block",
+        "pack_reconfig_data_format",
+        "pack_reconfig_l1_acc"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Packing APIs",
+        "pack_tile"
+      ],
+      "etag": "W/\"6b1751a3-d08e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/sfpu/llk.html",
+      "title": "Low Level Kernels",
+      "category": "compute_apis",
+      "reason": "SFPU vector programming with SFPI: data types, library, register pressure, pitfalls and limitations, with code.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:abfc0ce592b73b54400f2cf7e169e4206c33ade9374c9c848940ebea246c71d7",
+      "content_chars": 36773,
+      "word_count": 6636,
+      "api_names": [],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Low Level Kernels"
+      ],
+      "etag": "W/\"6b1751a3-28267\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_sfpu.html",
+      "title": "Eltwise SFPU",
+      "category": "compute_apis",
+      "reason": "Gate 1 addition: SFPU compute pattern end to end: copy_tile into Dst, exp_tile, tile_regs_* synchronization, pack_tile (8 code blocks).",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:82099957e53fcc796de8900f8145ca8fd1b720dfb3eec02f2b2dce7d40f02788",
+      "content_chars": 10571,
+      "word_count": 1703,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Eltwise SFPU"
+      ],
+      "etag": "W/\"6b1751a3-118b1\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_single_core.html",
+      "title": "Matmul (Single Core)",
+      "category": "compute_apis",
+      "reason": "Gate 1 addition: matmul compute pattern end to end: reader, compute (matmul_init, matmul_tiles) and writer kernels, circular buffer orchestration, compile-time arguments (14 code blocks).",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e96e872e39d80c5fc88895360753e24355d7abdbae4193a549bb0a49d4634c20",
+      "content_chars": 20786,
+      "word_count": 3358,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Matmul (Single Core)"
+      ],
+      "etag": "W/\"6b1751a3-1b5fd\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/acquire_dst.html",
+      "title": "acquire_dst",
+      "category": "compute_apis",
+      "reason": "Gate 1 addition: Dst register acquisition API whose name is close to tile_regs_acquire; useful for disambiguation questions.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:4d77684f5f08d4eb82458e9d667082125f650dee094ed0c01ef7648509aa672c",
+      "content_chars": 634,
+      "word_count": 89,
+      "api_names": [
+        "acquire_dst"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "acquire_dst"
+      ],
+      "etag": "W/\"6b1751a3-80f2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/release_dst.html",
+      "title": "release_dst",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: pairs with acquire_dst; name is close to tile_regs_release.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:207c78060402eb50e62d2c31803b1ec6134fa1cb069333bc9274e0d49fb8387f",
+      "content_chars": 621,
+      "word_count": 82,
+      "api_names": [
+        "release_dst"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "release_dst"
+      ],
+      "etag": "W/\"6b1751a3-829a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_tiles.html",
+      "title": "sub_tiles",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: FPU element-wise subtraction (sub_init, sub_tiles, sub_block); completes add, sub and mul; mentioned in the compute engines advanced topic.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:cda05ca14aff4558d5b702785a32c0b4f9471d387ecd6ea30883f9a7a1b63e18",
+      "content_chars": 3147,
+      "word_count": 528,
+      "api_names": [
+        "sub_init",
+        "sub_tiles",
+        "sub_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sub_tiles"
+      ],
+      "etag": "W/\"6b1751a3-ac84\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_block.html",
+      "title": "matmul_block",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: block matrix multiplication (matmul_block_init, matmul_block); the alternative to matmul_tiles.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:f17d529e72ae6c7f6c29e02137680635dcc66071106a00d8c0d239c3b94dc760",
+      "content_chars": 3685,
+      "word_count": 607,
+      "api_names": [
+        "matmul_block_init",
+        "matmul_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "matmul_block"
+      ],
+      "etag": "W/\"6b1751a3-aff2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/reduce_tile.html",
+      "title": "reduce_tile",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: reductions (reduce_init, reduce_tile, reduce_block).",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:3d23bac06601e0f46e6259954a659aceb2eb4c53d14d10ae2fbcb6a0997d7e08",
+      "content_chars": 6599,
+      "word_count": 1082,
+      "api_names": [
+        "reduce_init",
+        "reduce_tile",
+        "reduce_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "reduce_tile"
+      ],
+      "etag": "W/\"6b1751a3-d364\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_tiles_bcast.html",
+      "title": "add_tiles_bcast",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: broadcast addition (rows, columns, scalar); add_bcast_rows_init and add_tiles_bcast_rows are used by the selected data_mcast example.",
+      "crawl_status": "unchanged",
+      "content_hash": "sha256:2718af6c4b3b4b4506cf4591d696405990758a9e6be0126cf5556cb24b441801",
+      "content_chars": 3404,
+      "word_count": 529,
+      "api_names": [
+        "add_bcast_cols_init",
+        "add_bcast_rows_init",
+        "add_bcast_scalar_init",
+        "add_tiles_bcast",
+        "add_tiles_bcast_rows",
+        "add_tiles_bcast_cols",
+        "add_tiles_bcast_scalar"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "add_tiles_bcast"
+      ],
+      "etag": "W/\"6b1751a3-bc4f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html",
+      "title": "Achieving FP32 Accuracy for Computation",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Achieving FP32 Accuracy for Computation; extends the programming-model material. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:189a2eece0b8ae0e45976ea5ea0a383861b54761a7cd8133aed0c00a1c8a6157",
+      "content_chars": 7476,
+      "word_count": 1167,
+      "api_names": [],
+      "breadcrumbs": [
+        "Advanced Topics",
+        "Achieving FP32 Accuracy for Computation"
+      ],
+      "etag": "W/\"6b1751a3-c5d7\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/circular_buffers.html",
+      "title": "Circular Buffer APIs",
+      "category": "common_kernel_apis",
+      "reason": "Common kernel API reference (Circular Buffer APIs); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7b66629934a8b641116a083c1211d93c93bd35dddf1bcfdf608e2611975af20f",
+      "content_chars": 414,
+      "word_count": 54,
+      "api_names": [],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Circular Buffer APIs"
+      ],
+      "etag": "W/\"6b1751a3-7e93\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/abs_tile.html",
+      "title": "abs_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (abs_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:274e5d5608022b827c1991f352ea7e5ecec167459043af4ec45f1e01af755940",
+      "content_chars": 1188,
+      "word_count": 194,
+      "api_names": [
+        "abs_tile_init",
+        "abs_tile",
+        "abs_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "abs_tile"
+      ],
+      "etag": "W/\"6b1751a3-8a4f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/acos_tile.html",
+      "title": "acos_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (acos_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:a5e4d7d66259acd3c5e1e671fe0cb849b6f20f62872b649173593e31ae2e0b79",
+      "content_chars": 611,
+      "word_count": 96,
+      "api_names": [
+        "acos_tile_init",
+        "acos_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "acos_tile"
+      ],
+      "etag": "W/\"6b1751a3-870a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/acosh_tile.html",
+      "title": "acosh_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (acosh_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:714bad96ca9cfc688e71a01a9443ba3324f47f43d5d47e58947d1907d62a1a41",
+      "content_chars": 650,
+      "word_count": 100,
+      "api_names": [
+        "acosh_tile_init",
+        "acosh_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "acosh_tile"
+      ],
+      "etag": "W/\"6b1751a3-8738\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_int_tile.html",
+      "title": "add_int_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (add_int_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:bf2f28d5cb76f492ed3e440d00f3f2dc10c894be7bc99bc6bc3d146d014c8236",
+      "content_chars": 1074,
+      "word_count": 179,
+      "api_names": [
+        "add_int_tile_init",
+        "add_int_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "add_int_tile"
+      ],
+      "etag": "W/\"6b1751a3-89c2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/addcmul_tile.html",
+      "title": "addcmul_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (addcmul_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7ec39af0634c2a17f5836e650c197fb1400c77e3d5b6d3c7768dddf89f4907d8",
+      "content_chars": 1109,
+      "word_count": 174,
+      "api_names": [
+        "addcmul_tile_init",
+        "addcmul_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "addcmul_tile"
+      ],
+      "etag": "W/\"6b1751a3-8ce9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/alt_complex_rotate90_tile.html",
+      "title": "alt_complex_rotate90_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (alt_complex_rotate90_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4cfcc23bc061fafdf7f5e383f89815d39a8731e99dfaf031bc5919d2c2efef3e",
+      "content_chars": 606,
+      "word_count": 94,
+      "api_names": [
+        "alt_complex_rotate90_tile_init",
+        "alt_complex_rotate90_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "alt_complex_rotate90_tile"
+      ],
+      "etag": "W/\"6b1751a3-8445\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/asin_tile.html",
+      "title": "asin_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (asin_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:c5aa51075ed9df15da5fb3d7e176f810387a77d671c2725419a513ed21a284e9",
+      "content_chars": 609,
+      "word_count": 96,
+      "api_names": [
+        "asin_tile_init",
+        "asin_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "asin_tile"
+      ],
+      "etag": "W/\"6b1751a3-8700\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/asinh_tile.html",
+      "title": "asinh_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (asinh_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b3162db78ebf2f0ba5b388e7b61f54edd70cd3d8c117cd51ebd96c9ac851a377",
+      "content_chars": 648,
+      "word_count": 100,
+      "api_names": [
+        "asinh_tile_init",
+        "asinh_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "asinh_tile"
+      ],
+      "etag": "W/\"6b1751a3-8746\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/atan_tile.html",
+      "title": "atan_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (atan_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:95cc70e4ffc138da9641a34dbb7aa2534c53d8f8c86a926a3adc5cba88e49e77",
+      "content_chars": 608,
+      "word_count": 96,
+      "api_names": [
+        "atan_tile_init",
+        "atan_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "atan_tile"
+      ],
+      "etag": "W/\"6b1751a3-8703\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/atanh_tile.html",
+      "title": "atanh_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (atanh_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:93b1e574b007a265932f15030521a0c67e9ca352240dc4c3a08eb0a47a8b1c06",
+      "content_chars": 651,
+      "word_count": 100,
+      "api_names": [
+        "atanh_tile_init",
+        "atanh_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "atanh_tile"
+      ],
+      "etag": "W/\"6b1751a3-8735\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_max_tile.html",
+      "title": "binary_max_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_max_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d9cc367c1641c75719a3716a3fa13be29ee8c5d54bc2e549c736ebf0f5d2d9d1",
+      "content_chars": 1730,
+      "word_count": 312,
+      "api_names": [
+        "binary_max_tile_init",
+        "binary_max_tile",
+        "binary_max_int32_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "binary_max_tile"
+      ],
+      "etag": "W/\"6b1751a3-925c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_min_tile.html",
+      "title": "binary_min_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_min_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7d9d226db01571469139064d3a988339684473b6479feeaf5969bc8be5f6bf96",
+      "content_chars": 1730,
+      "word_count": 312,
+      "api_names": [
+        "binary_min_tile_init",
+        "binary_min_tile",
+        "binary_min_int32_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "binary_min_tile"
+      ],
+      "etag": "W/\"6b1751a3-9244\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_op_init_funcs.html",
+      "title": "binary_init_funcs",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_init_funcs); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:1a751cad89160ab30f88ceccc11d842bd86f99b19f689dc170d74b03b35a0d3f",
+      "content_chars": 730,
+      "word_count": 105,
+      "api_names": [
+        "binary_tiles_init"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "binary_init_funcs"
+      ],
+      "etag": "W/\"6b1751a3-88ea\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_shift_tile.html",
+      "title": "binary_shift_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_shift_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:817f77aaeffe17cbfed27d801f1f7509c229a3f7de140c4c66830a10662c9813",
+      "content_chars": 3783,
+      "word_count": 653,
+      "api_names": [
+        "binary_shift_tile_init",
+        "binary_left_shift_tile",
+        "binary_right_shift_tile",
+        "binary_logical_right_shift_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "binary_shift_tile"
+      ],
+      "etag": "W/\"6b1751a3-a9cb\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binop_with_scalar_tile.html",
+      "title": "binop_with_scalar_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binop_with_scalar_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:12361d95c695d152437915a13db9f08fbb2b605882ce91218dd8a906fc82b218",
+      "content_chars": 1050,
+      "word_count": 163,
+      "api_names": [
+        "binop_with_scalar_tile_init",
+        "add_unary_tile",
+        "sub_unary_tile",
+        "mul_unary_tile",
+        "div_unary_tile",
+        "rsub_unary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "binop_with_scalar_tile"
+      ],
+      "etag": "W/\"6b1751a3-abfe\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_and_binary_tile.html",
+      "title": "bitwise_and_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_and_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b101599443c0be834827b3c55f06d88adea63f26fdcd75033ff1d34d20287489",
+      "content_chars": 151,
+      "word_count": 20,
+      "api_names": [
+        "bitwise_and_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_and_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-80d2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_and_tile.html",
+      "title": "bitwise_and_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_and_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d7b6ca6669ddeab6b1039f95a06ce6ecba535a716bb076d71aca63c3525a833f",
+      "content_chars": 781,
+      "word_count": 129,
+      "api_names": [
+        "bitwise_and_tile_init",
+        "bitwise_and_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_and_tile"
+      ],
+      "etag": "W/\"6b1751a3-86de\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_not_tile.html",
+      "title": "bitwise_not_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_not_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:510bcdb34db21c0d06a41c074266d049bb85dc6a5ad736333132be8491f42bc5",
+      "content_chars": 541,
+      "word_count": 87,
+      "api_names": [
+        "bitwise_not_tile_init",
+        "bitwise_not_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_not_tile"
+      ],
+      "etag": "W/\"6b1751a3-83bb\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_or_binary_tile.html",
+      "title": "bitwise_or_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_or_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:a5a3e276c69c5a71dd655bd49e6fb11dbc4600213913eb1fed0d66a98e5fc9e2",
+      "content_chars": 149,
+      "word_count": 20,
+      "api_names": [
+        "bitwise_or_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_or_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-80e9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_or_tile.html",
+      "title": "bitwise_or_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_or_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9abe4b35301f1e0422a7312424c64de6d8c4f30d244a5d2d95eb9e961bbf1e5c",
+      "content_chars": 777,
+      "word_count": 129,
+      "api_names": [
+        "bitwise_or_tile_init",
+        "bitwise_or_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_or_tile"
+      ],
+      "etag": "W/\"6b1751a3-86d9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_xor_binary_tile.html",
+      "title": "bitwise_xor_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_xor_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:c4c9699fe2460558885b84c0de67897568f6b4509e7cb67e2760bfb8fd8fda88",
+      "content_chars": 151,
+      "word_count": 20,
+      "api_names": [
+        "bitwise_xor_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_xor_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-80ce\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_xor_tile.html",
+      "title": "bitwise_xor_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_xor_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:a69d175855833f2d21b95a4b28dca9940d99f5fd4373164814ddb79fa30ba02f",
+      "content_chars": 781,
+      "word_count": 129,
+      "api_names": [
+        "bitwise_xor_tile_init",
+        "bitwise_xor_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "bitwise_xor_tile"
+      ],
+      "etag": "W/\"6b1751a3-86e2\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/celu_tile.html",
+      "title": "celu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (celu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ec192c28751a8b64445dcf25260f751019b17aa9928c522627c3b9264d50c0e2",
+      "content_chars": 644,
+      "word_count": 101,
+      "api_names": [
+        "celu_tile_init",
+        "celu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "celu_tile"
+      ],
+      "etag": "W/\"6b1751a3-876c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/clamp_tile.html",
+      "title": "clamp_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (clamp_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9a3f276d1a2a9297859cb3adf53b8624c100534e67d8874460ab764f157a2ff2",
+      "content_chars": 567,
+      "word_count": 93,
+      "api_names": [
+        "clamp_tile_init",
+        "clamp_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "clamp_tile"
+      ],
+      "etag": "W/\"6b1751a3-857b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/copy_dest_rows.html",
+      "title": "copy_dest_rows",
+      "category": "compute_apis",
+      "reason": "Compute API reference (copy_dest_rows); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:c5c51f1814f4aaf33e96da7dd11ddf218972c46de682bf3b77fbb742045ca593",
+      "content_chars": 2318,
+      "word_count": 425,
+      "api_names": [
+        "copy_dest_rows",
+        "copy_dest_row"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "copy_dest_rows"
+      ],
+      "etag": "W/\"6b1751a3-9293\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cos_tile.html",
+      "title": "cos_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (cos_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d99196fbcf6c48eb7ef96bff69bc4c2e9c64f4b0637e8ee3f1515700ad31c061",
+      "content_chars": 584,
+      "word_count": 92,
+      "api_names": [
+        "cos_tile_init",
+        "cos_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "cos_tile"
+      ],
+      "etag": "W/\"6b1751a3-8511\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cumprod_tile.html",
+      "title": "cumprod_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (cumprod_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d491d24ef73eac462307702c6ededc9235e5da07976c0485b2acf43c5a151a21",
+      "content_chars": 530,
+      "word_count": 85,
+      "api_names": [
+        "cumprod_tile_init",
+        "cumprod_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "cumprod_tile"
+      ],
+      "etag": "W/\"6b1751a3-850a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cumsum_tile.html",
+      "title": "cumsum_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (cumsum_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e963e2dfcf4fdcba04582c99bd747c9521184bcde7a28d7e59ec110798977d49",
+      "content_chars": 1500,
+      "word_count": 250,
+      "api_names": [
+        "cumsum_tile_init",
+        "cumsum_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "cumsum_tile"
+      ],
+      "etag": "W/\"6b1751a3-8d22\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/dequant_tile.html",
+      "title": "dequant_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (dequant_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:fcf611545c9a56b2bd71bd0e544f00a4b03a1e2249f1d25dd0c9fe4f991e9641",
+      "content_chars": 907,
+      "word_count": 153,
+      "api_names": [
+        "dequant_tile_init",
+        "dequant_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "dequant_tile"
+      ],
+      "etag": "W/\"6b1751a3-88fe\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/div_binary_tile.html",
+      "title": "div_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (div_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:da1751fe8662ff6ac383848f6ad8bea76901ecd1baa83b2bc71fb120df89891c",
+      "content_chars": 1604,
+      "word_count": 278,
+      "api_names": [
+        "div_binary_tile_init",
+        "div_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "div_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-8d23\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/dropout_tile.html",
+      "title": "dropout_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (dropout_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:be99491a8f7906e72b4ec811bded80158828fb1a68cfc269efd66ebdcfa2f495",
+      "content_chars": 835,
+      "word_count": 136,
+      "api_names": [
+        "dropout_kernel_init",
+        "dropout_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "dropout_tile"
+      ],
+      "etag": "W/\"6b1751a3-87a1\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/elu_tile.html",
+      "title": "elu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (elu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d7f2d5bd0dd2e3bacd53a826b5af99da68383dd4119f3e1bf47fdfc128d01cd0",
+      "content_chars": 734,
+      "word_count": 121,
+      "api_names": [
+        "elu_tile_init",
+        "elu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "elu_tile"
+      ],
+      "etag": "W/\"6b1751a3-8722\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/eqz_tile.html",
+      "title": "eqz_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (eqz_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:45dde6675289c35272bd2ef26101cac5c69e97293ede64aa41819ebbf760bbf2",
+      "content_chars": 1287,
+      "word_count": 229,
+      "api_names": [
+        "eqz_tile_init",
+        "eqz_tile",
+        "eqz_tile_int32",
+        "eqz_tile_uint16"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "eqz_tile"
+      ],
+      "etag": "W/\"6b1751a3-8f03\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erf_tile.html",
+      "title": "erf_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (erf_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:52f57b1701044de7e03868c940e4cf0e418318b550baf3db473343dc77e7b383",
+      "content_chars": 591,
+      "word_count": 97,
+      "api_names": [
+        "erf_tile_init",
+        "erf_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "erf_tile"
+      ],
+      "etag": "W/\"6b1751a3-8729\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erfc_tile.html",
+      "title": "erfc_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (erfc_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e022856c2cce8a09d0f87f0eadcf17d960e0a5750358ad22bd08504ef2f2d839",
+      "content_chars": 526,
+      "word_count": 84,
+      "api_names": [
+        "erfc_tile_init",
+        "erfc_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "erfc_tile"
+      ],
+      "etag": "W/\"6b1751a3-831b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erfinv_tile.html",
+      "title": "erfinv_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (erfinv_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b4c3631831f425e161d22c9c18ce22aae4a08f3f3e887c1b335231d57550ffbe",
+      "content_chars": 537,
+      "word_count": 87,
+      "api_names": [
+        "erfinv_tile_init",
+        "erfinv_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "erfinv_tile"
+      ],
+      "etag": "W/\"6b1751a3-8336\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/exp2_tile.html",
+      "title": "exp2_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (exp2_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b991b1e2002416c28d81fc4d264cbd9ff82a22985523da03c0614b30acc13a0e",
+      "content_chars": 619,
+      "word_count": 99,
+      "api_names": [
+        "exp2_tile_init",
+        "exp2_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "exp2_tile"
+      ],
+      "etag": "W/\"6b1751a3-870e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/expm1_tile.html",
+      "title": "expm1_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (expm1_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b131acd8ecc7c1d8c5cc31a513fefa8adcd47bdb3dcf73f72f1ef0aa522adf36",
+      "content_chars": 979,
+      "word_count": 153,
+      "api_names": [
+        "expm1_tile_init",
+        "expm1_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "expm1_tile"
+      ],
+      "etag": "W/\"6b1751a3-90ed\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/fill_tile.html",
+      "title": "fill_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (fill_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:472ec5e6c49a09b75bd7bc74b1b748399a5826ad5657b26c45aae1576ad821fe",
+      "content_chars": 2628,
+      "word_count": 434,
+      "api_names": [
+        "fill_tile_init",
+        "fill_tile",
+        "fill_tile_int",
+        "fill_tile_bitcast",
+        "fill_rows_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "fill_tile"
+      ],
+      "etag": "W/\"6b1751a3-a123\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/fmod_tile.html",
+      "title": "fmod_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (fmod_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9a633c1a02f1b89a7d20424ddb2051fffab4335e06d84a0d9774364874713abe",
+      "content_chars": 677,
+      "word_count": 114,
+      "api_names": [
+        "fmod_tile_init",
+        "fmod_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "fmod_tile"
+      ],
+      "etag": "W/\"6b1751a3-84e0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gcd_tile.html",
+      "title": "gcd_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gcd_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f288525b4e0d6247eff458ca49bc8215db73ebcb9b8aafd05dad849e6903fffe",
+      "content_chars": 688,
+      "word_count": 122,
+      "api_names": [
+        "gcd_tile_init",
+        "gcd_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "gcd_tile"
+      ],
+      "etag": "W/\"6b1751a3-85c9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gelu_tile.html",
+      "title": "gelu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gelu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:1aa415b8a0a7245650f27bad7df2d741c48e149f5f027aa17af2f9802cacd1ba",
+      "content_chars": 734,
+      "word_count": 114,
+      "api_names": [
+        "gelu_tile_init",
+        "gelu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "gelu_tile"
+      ],
+      "etag": "W/\"6b1751a3-8ae8\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gez_tile.html",
+      "title": "gez_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gez_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4f5e8a3b2633c203ce37e696ba90249e374b67eb44313a86812d7c8b5a1675d7",
+      "content_chars": 896,
+      "word_count": 157,
+      "api_names": [
+        "gez_tile_init",
+        "gez_tile",
+        "gez_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "gez_tile"
+      ],
+      "etag": "W/\"6b1751a3-88f9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gtz_tile.html",
+      "title": "gtz_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gtz_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:258ee3d192c9d762f4d93e3944d2adcb30c411541939e53b3bde4545f357fb79",
+      "content_chars": 872,
+      "word_count": 151,
+      "api_names": [
+        "gtz_tile_init",
+        "gtz_tile",
+        "gtz_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "gtz_tile"
+      ],
+      "etag": "W/\"6b1751a3-88e1\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/hardsigmoid_tile.html",
+      "title": "hardsigmoid_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (hardsigmoid_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:2217a0140077e716361617a08d2029a29ed60aab61c18c31820c083cb08e7a56",
+      "content_chars": 457,
+      "word_count": 69,
+      "api_names": [
+        "hardsigmoid_tile_init",
+        "hardsigmoid_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "hardsigmoid_tile"
+      ],
+      "etag": "W/\"6b1751a3-8333\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/hardtanh_tile.html",
+      "title": "hardtanh_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (hardtanh_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:a89b1eeebd458ee6db855e65649949acf0356d53e8af44baebc10b2dfc0390d8",
+      "content_chars": 585,
+      "word_count": 93,
+      "api_names": [
+        "hardtanh_tile_init",
+        "hardtanh_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "hardtanh_tile"
+      ],
+      "etag": "W/\"6b1751a3-859a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/heaviside_tile.html",
+      "title": "heaviside_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (heaviside_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:6af7fe2dbd20fb02b18b57e4cfa59d629a550bdc2d781a0a1ca4580ee876a2e0",
+      "content_chars": 672,
+      "word_count": 122,
+      "api_names": [
+        "heaviside_tile_init",
+        "heaviside_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "heaviside_tile"
+      ],
+      "etag": "W/\"6b1751a3-8501\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/i0_tile.html",
+      "title": "i0_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (i0_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:6e046c32dbcbdffef82c97904717b4520205d4d9360bdd8833d73faa7d197dde",
+      "content_chars": 890,
+      "word_count": 139,
+      "api_names": [
+        "i0_tile_init",
+        "i0_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "i0_tile"
+      ],
+      "etag": "W/\"6b1751a3-8474\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/i1_tile.html",
+      "title": "i1_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (i1_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:a985b3ccd31caa57bb370f54c668b80254e7f5b0bd2c5da61becbf58ad9a4556",
+      "content_chars": 550,
+      "word_count": 91,
+      "api_names": [
+        "i1_tile_init",
+        "i1_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "i1_tile"
+      ],
+      "etag": "W/\"6b1751a3-831d\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/identity_tile.html",
+      "title": "identity_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (identity_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:fbc67635f09ec27113521106b564ef7617e75bb05f8b41eb73a3d55c2131213f",
+      "content_chars": 676,
+      "word_count": 105,
+      "api_names": [
+        "identity_tile_init",
+        "identity_tile",
+        "identity_tile_uint32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "identity_tile"
+      ],
+      "etag": "W/\"6b1751a3-884e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/isinf_tile.html",
+      "title": "isinf_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (isinf_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:3c70ef615521938bfe96cb92d633730ad55717ebf6ca4f25e03c49501d7c026d",
+      "content_chars": 1969,
+      "word_count": 326,
+      "api_names": [
+        "isinf_tile_init",
+        "isinf_tile",
+        "isposinf_tile_init",
+        "isposinf_tile",
+        "isneginf_tile_init",
+        "isneginf_tile",
+        "isfinite_tile_init",
+        "isfinite_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "isinf_tile"
+      ],
+      "etag": "W/\"6b1751a3-a034\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/isnan_tile.html",
+      "title": "isnan_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (isnan_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:702da1f4d01cb243c06cd09a40d013f9a9410b7091f215651145dd9fa48a302b",
+      "content_chars": 396,
+      "word_count": 69,
+      "api_names": [
+        "isnan_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "isnan_tile"
+      ],
+      "etag": "W/\"6b1751a3-8008\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/lcm_tile.html",
+      "title": "lcm_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (lcm_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9df97954fa3f1ffe63db062b793e0543260541c7288d8babae5279bd6b02b6ff",
+      "content_chars": 741,
+      "word_count": 130,
+      "api_names": [
+        "lcm_tile_init",
+        "lcm_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "lcm_tile"
+      ],
+      "etag": "W/\"6b1751a3-8604\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/left_shift_tile.html",
+      "title": "left_shift_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (left_shift_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:270dbea47aa286c7d05b6acdadbd98730dd6092129a7eb44ba1e6ec5b12855b9",
+      "content_chars": 775,
+      "word_count": 130,
+      "api_names": [
+        "left_shift_tile_init",
+        "left_shift_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "left_shift_tile"
+      ],
+      "etag": "W/\"6b1751a3-86fa\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/lez_tile.html",
+      "title": "lez_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (lez_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:94c5332fec2ff9725d5bd4c0990f0123a7fd30005d5b8691ad328c0bf174309f",
+      "content_chars": 890,
+      "word_count": 157,
+      "api_names": [
+        "lez_tile_init",
+        "lez_tile",
+        "lez_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "lez_tile"
+      ],
+      "etag": "W/\"6b1751a3-88f3\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/log1p_tile.html",
+      "title": "log1p_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (log1p_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ed7457d3190103f98aa853929d17cf098b475c5b9212223cfbbbc3351d7a40ef",
+      "content_chars": 685,
+      "word_count": 108,
+      "api_names": [
+        "log1p_tile_init",
+        "log1p_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "log1p_tile"
+      ],
+      "etag": "W/\"6b1751a3-8a69\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/log_tile.html",
+      "title": "log_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (log_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:026e6945a287f68346f4f14e6411fc4e385c5705ef146be83ed20d3c0c968699",
+      "content_chars": 789,
+      "word_count": 127,
+      "api_names": [
+        "log_tile_init",
+        "log_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "log_tile"
+      ],
+      "etag": "W/\"6b1751a3-8aac\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/log_with_base_tile.html",
+      "title": "log_with_base_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (log_with_base_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:40fc4b963f8ef16a277385855a272614e616af36236a8d88c82c8ac233ea954e",
+      "content_chars": 856,
+      "word_count": 131,
+      "api_names": [
+        "log_with_base_tile_init",
+        "log_with_base_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "log_with_base_tile"
+      ],
+      "etag": "W/\"6b1751a3-8dda\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/logical_not_unary_tile.html",
+      "title": "logical_not_unary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (logical_not_unary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9e6755f8b105cd221b709b436a58e474a35adade8e202b0e4d266ae6ac52ba4d",
+      "content_chars": 835,
+      "word_count": 111,
+      "api_names": [
+        "logical_not_tile_init",
+        "logical_not_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "logical_not_unary_tile"
+      ],
+      "etag": "W/\"6b1751a3-86dd\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/ltz_tile.html",
+      "title": "ltz_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (ltz_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:01b45209b9c941c4f31e08fe7a1860176be2641d3d959b883e657b7fdbae6354",
+      "content_chars": 886,
+      "word_count": 157,
+      "api_names": [
+        "ltz_tile_init",
+        "ltz_tile",
+        "ltz_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "ltz_tile"
+      ],
+      "etag": "W/\"6b1751a3-890b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mask_tile.html",
+      "title": "mask_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mask_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:c24f6bab52a61032ea93645e02aa67f2fb9767e5c6f9a1b20bb3e04d69c4a3da",
+      "content_chars": 988,
+      "word_count": 163,
+      "api_names": [
+        "mask_tile_init",
+        "mask_tile",
+        "mask_posinf_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "mask_tile"
+      ],
+      "etag": "W/\"6b1751a3-8bd6\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_binary_tile.html",
+      "title": "mul_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mul_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:72404af9933b651199834cb28078ae2f66fc46073e9c07ace4373ccd183d1b25",
+      "content_chars": 466,
+      "word_count": 67,
+      "api_names": [
+        "mul_binary_tile_init",
+        "mul_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "mul_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-894b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_int_tile.html",
+      "title": "mul_int_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mul_int_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9ef257f7acb171674577f5c44c47a0738ee1e2d24e571a3c93c4051210405030",
+      "content_chars": 1114,
+      "word_count": 184,
+      "api_names": [
+        "mul_int_tile_init",
+        "mul_int_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "mul_int_tile"
+      ],
+      "etag": "W/\"6b1751a3-8b2f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html",
+      "title": "mul_tiles_bcast",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mul_tiles_bcast); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:0d60dd73032ebab4271ba1c82db820ced2fd050b3346c9872e38927028ddf6b8",
+      "content_chars": 2330,
+      "word_count": 344,
+      "api_names": [
+        "mul_bcast_cols_init",
+        "mul_bcast_rows_init",
+        "mul_bcast_scalar_init",
+        "mul_tiles_bcast",
+        "mul_tiles_bcast_rows",
+        "mul_tiles_bcast_cols",
+        "mul_tiles_bcast_scalar"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "mul_tiles_bcast"
+      ],
+      "etag": "W/\"6b1751a3-b746\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/negative_tile.html",
+      "title": "negative_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (negative_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f41bb3d291810876c7fb703ae862bd755aaf8cb1d1bfdee8c30eb42e2649af8d",
+      "content_chars": 532,
+      "word_count": 85,
+      "api_names": [
+        "negative_tile_init",
+        "negative_tile",
+        "negative_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "negative_tile"
+      ],
+      "etag": "W/\"6b1751a3-86a9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/nez_tile.html",
+      "title": "nez_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (nez_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:1190e42dc538921d8a07fcebcc81b16f073d5794181b6e6b13469cbc3a556624",
+      "content_chars": 1269,
+      "word_count": 223,
+      "api_names": [
+        "nez_tile_init",
+        "nez_tile",
+        "nez_tile_int32",
+        "nez_tile_uint16"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "nez_tile"
+      ],
+      "etag": "W/\"6b1751a3-8f29\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/power_binary_tile.html",
+      "title": "power_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (power_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:91816e6f565773f7cbbdd6889231fee9cae332cf4352e7641067429183203900",
+      "content_chars": 201,
+      "word_count": 28,
+      "api_names": [
+        "power_binary_tile_init",
+        "power_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "power_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-83c4\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/power_tile.html",
+      "title": "power_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (power_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:531d454561a37e4a3015903a4e1116248a1fb4f3e62575974b55b14acab08d4b",
+      "content_chars": 652,
+      "word_count": 105,
+      "api_names": [
+        "power_tile_init",
+        "power_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "power_tile"
+      ],
+      "etag": "W/\"6b1751a3-86ac\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/prelu_tile.html",
+      "title": "prelu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (prelu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d0b32180a4f648afee6b5a5db55d7dd92f42663ca3f347388372dfb096c3bd5b",
+      "content_chars": 593,
+      "word_count": 99,
+      "api_names": [
+        "prelu_tile_init",
+        "prelu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "prelu_tile"
+      ],
+      "etag": "W/\"6b1751a3-8478\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/quant_tile.html",
+      "title": "quant_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (quant_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4736082d4c158c7d60a51cf59997219cde71f300b74d1be57aa2e9eedcf0f7b6",
+      "content_chars": 781,
+      "word_count": 132,
+      "api_names": [
+        "quant_tile_init",
+        "quant_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "quant_tile"
+      ],
+      "etag": "W/\"6b1751a3-883d\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rand_tile.html",
+      "title": "rand_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rand_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ea05741e5bdab2180d14e5e75f6d029cbed97fee2e2ed4a41061a5cfee1ab9c1",
+      "content_chars": 2005,
+      "word_count": 320,
+      "api_names": [
+        "rand_tile_init",
+        "rand_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "rand_tile"
+      ],
+      "etag": "W/\"6b1751a3-8d32\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/recip_tile.html",
+      "title": "recip_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (recip_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:77d87031b2528802fb995dd19dce71321f98444e892163d4e539aa440399b100",
+      "content_chars": 1930,
+      "word_count": 267,
+      "api_names": [
+        "recip_tile_init",
+        "recip_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "recip_tile"
+      ],
+      "etag": "W/\"6b1751a3-96a5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html",
+      "title": "relu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (relu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:daff07319b0728b9684ce5c4800685e9281a0b8e9fed38144e6bcf349856f729",
+      "content_chars": 2685,
+      "word_count": 431,
+      "api_names": [
+        "relu_tile_init",
+        "relu_tile",
+        "relu_tile_int32",
+        "relu_max_tile_init",
+        "relu_max_tile",
+        "relu_max_tile_int32",
+        "relu_min_tile_init",
+        "relu_min_tile",
+        "relu_min_tile_int32",
+        "leaky_relu_tile_init",
+        "leaky_relu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "relu_tile"
+      ],
+      "etag": "W/\"6b1751a3-b264\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/remainder_tile.html",
+      "title": "remainder_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (remainder_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d7e2fb5875dfdf8857c3aa82cc8bdc36e464148dfd3c954f5340e5af0ab59278",
+      "content_chars": 707,
+      "word_count": 114,
+      "api_names": [
+        "remainder_tile_init",
+        "remainder_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "remainder_tile"
+      ],
+      "etag": "W/\"6b1751a3-8519\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/requant_tile.html",
+      "title": "requant_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (requant_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4385e09b2d523dedba2df487144f3014eb95213cfa8a487c64bec3a118bfec9c",
+      "content_chars": 1051,
+      "word_count": 178,
+      "api_names": [
+        "requant_tile_init",
+        "requant_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "requant_tile"
+      ],
+      "etag": "W/\"6b1751a3-8b42\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/reshuffle_rows_tile.html",
+      "title": "reshuffle_rows_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (reshuffle_rows_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:84be57d405ac6abdfe9d1be5b63532620cf87344ca009e26a0ed71f55ef92527",
+      "content_chars": 616,
+      "word_count": 98,
+      "api_names": [
+        "reshuffle_rows_tile_init",
+        "reshuffle_rows_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "reshuffle_rows_tile"
+      ],
+      "etag": "W/\"6b1751a3-84f0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/right_shift_tile.html",
+      "title": "right_shift_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (right_shift_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d17ba83be799708b3507462d959aaea36271b26dd421cf7519b68e0b81346547",
+      "content_chars": 1049,
+      "word_count": 179,
+      "api_names": [
+        "right_shift_tile_init",
+        "right_shift_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "right_shift_tile"
+      ],
+      "etag": "W/\"6b1751a3-87fc\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/round_tile.html",
+      "title": "Rounding operations",
+      "category": "compute_apis",
+      "reason": "Compute API reference (Rounding operations); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ad22495c9f03ecd7b34656d06a9d152a1a19271c44a9c57916fd733146421dfe",
+      "content_chars": 2346,
+      "word_count": 394,
+      "api_names": [
+        "rounding_op_tile_init",
+        "frac_tile",
+        "trunc_tile",
+        "round_tile",
+        "floor_tile",
+        "ceil_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "Rounding operations"
+      ],
+      "etag": "W/\"6b1751a3-9ff5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsqrt_tile.html",
+      "title": "rsqrt_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsqrt_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:75f7765516719405fbd64402bf9049997b59dd09088305cc617b0d2013d81d37",
+      "content_chars": 1445,
+      "word_count": 225,
+      "api_names": [
+        "rsqrt_tile_init",
+        "rsqrt_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "rsqrt_tile"
+      ],
+      "etag": "W/\"6b1751a3-8e4f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsub_binary_tile.html",
+      "title": "rsub_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsub_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ce07bd00f14f6f547813b1e2a8253beba9bbb746fd38a6ada049a40c3760a9a8",
+      "content_chars": 367,
+      "word_count": 46,
+      "api_names": [
+        "rsub_binary_tile_init",
+        "rsub_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "rsub_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-87fc\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsub_int_tile.html",
+      "title": "rsub_int_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsub_int_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:6e7ff6c032e86395e5c4d0fcf74206ac6adca7edc5dc52231e62d1af6ff3aaed",
+      "content_chars": 1046,
+      "word_count": 177,
+      "api_names": [
+        "rsub_int_tile_init",
+        "rsub_int_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "rsub_int_tile"
+      ],
+      "etag": "W/\"6b1751a3-8983\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsub_tile.html",
+      "title": "rsub_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsub_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:3904ef0100407daf9dcedf8a9c0ba23ca54a9d32511f227062118397317743c7",
+      "content_chars": 667,
+      "word_count": 111,
+      "api_names": [
+        "rsub_tile_init",
+        "rsub_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "rsub_tile"
+      ],
+      "etag": "W/\"6b1751a3-86a8\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/selu_tile.html",
+      "title": "selu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (selu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f611cffe325528828068c81bfcee464d2f4fe1e1f934045b4f4c9ede252d9abc",
+      "content_chars": 834,
+      "word_count": 145,
+      "api_names": [
+        "selu_tile_init",
+        "selu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "selu_tile"
+      ],
+      "etag": "W/\"6b1751a3-8822\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sigmoid_tile.html",
+      "title": "sigmoid_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sigmoid_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:627c8f14adbe201c58f07cde559893a4f47e3ff3ed92f8572c3771fabf805396",
+      "content_chars": 1076,
+      "word_count": 162,
+      "api_names": [
+        "sigmoid_tile_init",
+        "sigmoid_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sigmoid_tile"
+      ],
+      "etag": "W/\"6b1751a3-905c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sign_tile.html",
+      "title": "sign_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sign_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e6dbaa165f850c799928b15b69d30006b45853a0a09b6fb954442fed511c6fe2",
+      "content_chars": 460,
+      "word_count": 79,
+      "api_names": [
+        "sign_tile_init",
+        "sign_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sign_tile"
+      ],
+      "etag": "W/\"6b1751a3-82f5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/signbit_tile.html",
+      "title": "signbit_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (signbit_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:59c7c122a6977cfe291bc008d7bd6ef71f8f6d373c2d3e9a86b90f7955f4a46d",
+      "content_chars": 883,
+      "word_count": 153,
+      "api_names": [
+        "signbit_tile_init",
+        "signbit_tile",
+        "signbit_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "signbit_tile"
+      ],
+      "etag": "W/\"6b1751a3-8926\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/silu_tile.html",
+      "title": "silu_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (silu_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:6a5ce594dcfaedb8cfee7d77592dc6a2993223c7ddc11123686e10ec13792813",
+      "content_chars": 519,
+      "word_count": 69,
+      "api_names": [
+        "silu_tile_init",
+        "silu_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "silu_tile"
+      ],
+      "etag": "W/\"6b1751a3-8559\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sin_tile.html",
+      "title": "sin_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sin_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:cbee65589ff5aea9527d79b1cd0db5b9c14c6a6577a8d7c70619cd6137e3a2aa",
+      "content_chars": 582,
+      "word_count": 92,
+      "api_names": [
+        "sin_tile_init",
+        "sin_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sin_tile"
+      ],
+      "etag": "W/\"6b1751a3-850b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/softplus_tile.html",
+      "title": "softplus_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (softplus_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f77531d23f5de28c473804deca633ed4303a1e96139172c85f1ce708f58b00da",
+      "content_chars": 1164,
+      "word_count": 173,
+      "api_names": [
+        "softplus_tile_init",
+        "softplus_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "softplus_tile"
+      ],
+      "etag": "W/\"6b1751a3-8d5e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/softsign_tile.html",
+      "title": "softsign_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (softsign_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e0636a1f37204549e8009895301d6e93740410b56913f19f1647711c54b2846e",
+      "content_chars": 445,
+      "word_count": 69,
+      "api_names": [
+        "softsign_tile_init",
+        "softsign_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "softsign_tile"
+      ],
+      "etag": "W/\"6b1751a3-8318\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sqrt_tile.html",
+      "title": "sqrt_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sqrt_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ea8e38cb8c0d0d5578be4910f21b0f979e105d8c20bfd6d1525ebf0afbf8abfe",
+      "content_chars": 583,
+      "word_count": 96,
+      "api_names": [
+        "sqrt_tile_init",
+        "sqrt_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sqrt_tile"
+      ],
+      "etag": "W/\"6b1751a3-86a0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/square_tile.html",
+      "title": "square_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (square_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:1847cb55e88976df67799c700761dada273360531cfba86f65ba947addaee796",
+      "content_chars": 831,
+      "word_count": 132,
+      "api_names": [
+        "square_tile_init",
+        "square_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "square_tile"
+      ],
+      "etag": "W/\"6b1751a3-8bc0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_binary_tile.html",
+      "title": "sub_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sub_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:89ec9ff3912f20f9e2fb832e17b191f20d321cfe4b757d6aabd231508b1ab4cc",
+      "content_chars": 454,
+      "word_count": 60,
+      "api_names": [
+        "sub_binary_tile_init",
+        "sub_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sub_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-8b71\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_int_tile.html",
+      "title": "sub_int_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sub_int_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4615a60714b57df334dc61d65e8c6db27c54464adac7088fcb2307f735392a56",
+      "content_chars": 1074,
+      "word_count": 179,
+      "api_names": [
+        "sub_int_tile_init",
+        "sub_int_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sub_int_tile"
+      ],
+      "etag": "W/\"6b1751a3-89af\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_tiles_bcast.html",
+      "title": "sub_tiles_bcast",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sub_tiles_bcast); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ae816563146659f2935df233788baea615a9cb777912885a57a52fd8cae925df",
+      "content_chars": 1251,
+      "word_count": 175,
+      "api_names": [
+        "sub_bcast_cols_init",
+        "sub_bcast_scalar_init",
+        "sub_tiles_bcast",
+        "sub_tiles_bcast_cols",
+        "sub_tiles_bcast_scalar"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "sub_tiles_bcast"
+      ],
+      "etag": "W/\"6b1751a3-a20e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tan_tile.html",
+      "title": "tan_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tan_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7a631e92a930d05a8afe42fe14517df6921d874157d0f60c1472d7fd97ed1514",
+      "content_chars": 581,
+      "word_count": 92,
+      "api_names": [
+        "tan_tile_init",
+        "tan_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "tan_tile"
+      ],
+      "etag": "W/\"6b1751a3-850e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tanh_tile.html",
+      "title": "tanh_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tanh_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ae3252f7ed83e47fc3de227712dcd3d754656eb2a8d8333ac208587858a8e6c1",
+      "content_chars": 986,
+      "word_count": 152,
+      "api_names": [
+        "tanh_tile_init",
+        "tanh_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "tanh_tile"
+      ],
+      "etag": "W/\"6b1751a3-8d6a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/threshold_tile.html",
+      "title": "threshold_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (threshold_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7c08c528500b3415a76a7e5fc71d22023dc97678a7438f25a3a53eb0f1f963d5",
+      "content_chars": 627,
+      "word_count": 101,
+      "api_names": [
+        "threshold_tile_init",
+        "threshold_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "threshold_tile"
+      ],
+      "etag": "W/\"6b1751a3-85b5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tiled_prod_tile.html",
+      "title": "tiled_prod_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tiled_prod_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ad8a43ddd1dc5dc53821bdf79f9e504fd2f20d2a987e3c71729f7e491cb8db5e",
+      "content_chars": 469,
+      "word_count": 74,
+      "api_names": [
+        "tiled_prod_tile_init",
+        "tiled_prod_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "tiled_prod_tile"
+      ],
+      "etag": "W/\"6b1751a3-8356\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tilize.html",
+      "title": "tilize",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tilize); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:1b1e87e4e2d29013e59dbd71654997a482a9f624b80629f1fcd591b6d7630caf",
+      "content_chars": 2614,
+      "word_count": 389,
+      "api_names": [
+        "tilize_init",
+        "tilizeA_B_reduce_init",
+        "tilize_init_short_with_dt",
+        "tilize_block",
+        "unpack_tilizeA_B_block",
+        "tilize_uninit"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "tilize"
+      ],
+      "etag": "W/\"6b1751a3-c5f5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/transpose_tile.html",
+      "title": "transpose_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (transpose_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:25525033b16939071f41304547245f09043b3a74bd50d57c4e6cb8fbd0ebed5e",
+      "content_chars": 2735,
+      "word_count": 435,
+      "api_names": [
+        "transpose_init",
+        "transpose_tile",
+        "transpose_block"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "transpose_tile"
+      ],
+      "etag": "W/\"6b1751a3-a23b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/triangle_solve_tile.html",
+      "title": "triangle_solve_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (triangle_solve_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:be4457043efe0badc1fa707c7d2042f4ecbf660c82dfa7afe896f8cc9102bdd3",
+      "content_chars": 1410,
+      "word_count": 226,
+      "api_names": [
+        "triangle_solve_tile_init",
+        "triangle_solve_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "triangle_solve_tile"
+      ],
+      "etag": "W/\"6b1751a3-928c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html",
+      "title": "typecast_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (typecast_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:36f77778ef572dc9496e0da46f6d7fef6481b0252a2e1668d1850eb58ab0f449",
+      "content_chars": 2348,
+      "word_count": 382,
+      "api_names": [
+        "typecast_tile_init",
+        "typecast_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "typecast_tile"
+      ],
+      "etag": "W/\"6b1751a3-9285\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_eq_tile.html",
+      "title": "unary_eq_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_eq_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:ce581ed8e16e174cb0f20801d11ba3efcb489535187e16d285ece5fbb6ada371",
+      "content_chars": 1206,
+      "word_count": 205,
+      "api_names": [
+        "unary_eq_tile_init",
+        "unary_eq_tile",
+        "unary_eq_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_eq_tile"
+      ],
+      "etag": "W/\"6b1751a3-8ca6\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_ge_tile.html",
+      "title": "unary_ge_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_ge_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:3e5d7d8143bc40931341541239211739fc3a7b9e3329e77a55d2de3ea07937ca",
+      "content_chars": 1205,
+      "word_count": 207,
+      "api_names": [
+        "unary_ge_tile_init",
+        "unary_ge_tile",
+        "unary_ge_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_ge_tile"
+      ],
+      "etag": "W/\"6b1751a3-8c9b\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_gt_tile.html",
+      "title": "unary_gt_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_gt_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:56e7454b0d87110d26585ca29fcadfa273d971702a12ed6ad249667dd0b07d8b",
+      "content_chars": 1204,
+      "word_count": 207,
+      "api_names": [
+        "unary_gt_tile_init",
+        "unary_gt_tile",
+        "unary_gt_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_gt_tile"
+      ],
+      "etag": "W/\"6b1751a3-8c9a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_le_tile.html",
+      "title": "unary_le_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_le_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b54c3078592cabaef1e619d9924b6b4ea5f5797fa69cb0e61e8740e12b2b3a26",
+      "content_chars": 1207,
+      "word_count": 207,
+      "api_names": [
+        "unary_le_tile_init",
+        "unary_le_tile",
+        "unary_le_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_le_tile"
+      ],
+      "etag": "W/\"6b1751a3-8c98\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_lt_tile.html",
+      "title": "unary_lt_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_lt_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:700a0ed7faf438c2750882c1408efc6074e5f6d75b3ea05bc91cb637dabb5e13",
+      "content_chars": 1206,
+      "word_count": 207,
+      "api_names": [
+        "unary_lt_tile_init",
+        "unary_lt_tile",
+        "unary_lt_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_lt_tile"
+      ],
+      "etag": "W/\"6b1751a3-8c93\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_max_tile.html",
+      "title": "unary_max_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_max_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:89beda67e14c6359f1396c706ee12cf6cb41e621c89a7a1c12cca4c2c586911d",
+      "content_chars": 1210,
+      "word_count": 209,
+      "api_names": [
+        "unary_max_tile_init",
+        "unary_max_tile",
+        "unary_max_int32_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_max_tile"
+      ],
+      "etag": "W/\"6b1751a3-8caf\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_min_tile.html",
+      "title": "unary_min_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_min_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:c23d56262a00486297dbaef8c37fff56e8642adca17bf64525789dd70de2ded1",
+      "content_chars": 1210,
+      "word_count": 209,
+      "api_names": [
+        "unary_min_tile_init",
+        "unary_min_tile",
+        "unary_min_int32_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_min_tile"
+      ],
+      "etag": "W/\"6b1751a3-8cb7\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_ne_tile.html",
+      "title": "unary_ne_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_ne_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:1fddebca51c62644d00d5c49d12e2d8e8a2f359a76b50506dbedbd4e6f138b0e",
+      "content_chars": 1206,
+      "word_count": 205,
+      "api_names": [
+        "unary_ne_tile_init",
+        "unary_ne_tile",
+        "unary_ne_tile_int32"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "unary_ne_tile"
+      ],
+      "etag": "W/\"6b1751a3-8c96\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/where_tile.html",
+      "title": "where_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (where_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:76c5721e182faff265755cf633e3b4fe671de53bddb9226e635767d3a812cd2b",
+      "content_chars": 957,
+      "word_count": 154,
+      "api_names": [
+        "where_tile_init",
+        "where_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "where_tile"
+      ],
+      "etag": "W/\"6b1751a3-8a17\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/xlogy_binary_tile.html",
+      "title": "xlogy_binary_tile",
+      "category": "compute_apis",
+      "reason": "Compute API reference (xlogy_binary_tile); added in the coverage expansion so questions about this operation can be answered.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9cebfc6e809e29b730df4cc0959abf163187ec62a61933adf8d0e34cdd3311ed",
+      "content_chars": 789,
+      "word_count": 131,
+      "api_names": [
+        "xlogy_binary_tile_init",
+        "xlogy_binary_tile"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Compute APIs",
+        "xlogy_binary_tile"
+      ],
+      "etag": "W/\"6b1751a3-886f\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_atomic_barrier.html",
+      "title": "noc_async_atomic_barrier",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_atomic_barrier); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d3c090850f60347cd579ced1b938d9571bc7740b23490502af5c928bfe2d05c9",
+      "content_chars": 384,
+      "word_count": 56,
+      "api_names": [
+        "noc_async_atomic_barrier"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_atomic_barrier"
+      ],
+      "etag": "W/\"6b1751a3-7fe6\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_posted_writes_flushed.html",
+      "title": "noc_async_posted_writes_flushed",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_posted_writes_flushed); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:d64af0a5dd17d0e1889c8b1db1b6ab2a273e697412bea86d1cdbfe174d45a67d",
+      "content_chars": 329,
+      "word_count": 47,
+      "api_names": [
+        "noc_async_posted_writes_flushed"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_posted_writes_flushed"
+      ],
+      "etag": "W/\"6b1751a3-7fc9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_barrier_with_trid.html",
+      "title": "noc_async_read_barrier_with_trid",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_barrier_with_trid); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f0b1903dc4944b6d87f078a116630db8a3a689863451da35fadeb7a09e6e5b4e",
+      "content_chars": 497,
+      "word_count": 72,
+      "api_names": [
+        "noc_async_read_barrier_with_trid"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_barrier_with_trid"
+      ],
+      "etag": "W/\"6b1751a3-81ba\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html",
+      "title": "noc_async_read_one_packet",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_one_packet); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:9b4f83d51ddcc1860799b4f3acad655e221074e976834800ec64f83092d34ca2",
+      "content_chars": 621,
+      "word_count": 86,
+      "api_names": [
+        "noc_async_read_one_packet"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_one_packet"
+      ],
+      "etag": "W/\"6b1751a3-8718\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_set_state.html",
+      "title": "noc_async_read_one_packet_set_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_one_packet_set_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:c60dd93d0d8ad02671d06b7da88d9b31e4f11c8f3ab27159f7c9d5ed07447848",
+      "content_chars": 735,
+      "word_count": 108,
+      "api_names": [
+        "noc_async_read_one_packet_set_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_one_packet_set_state"
+      ],
+      "etag": "W/\"6b1751a3-886d\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_with_state.html",
+      "title": "noc_async_read_one_packet_with_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_one_packet_with_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:5fe6056d710d05606cd681fe3f3c31bb1ecb7e6561b63019060fdf09370733b2",
+      "content_chars": 792,
+      "word_count": 111,
+      "api_names": [
+        "noc_async_read_one_packet_with_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_one_packet_with_state"
+      ],
+      "etag": "W/\"6b1751a3-8a08\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_set_state.html",
+      "title": "noc_async_read_set_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_set_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:74a663cc51505b96e68982428f6b85472cf959d67734c72e3cb911d4d12628a3",
+      "content_chars": 743,
+      "word_count": 113,
+      "api_names": [
+        "noc_async_read_set_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_set_state"
+      ],
+      "etag": "W/\"6b1751a3-8261\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_shard.html",
+      "title": "noc_async_read_shard",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_shard); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:122120f1b81e956cd89c03caee84f3004cb4d571917f4575266efc41eaa1bfd3",
+      "content_chars": 656,
+      "word_count": 103,
+      "api_names": [
+        "noc_async_read_shard"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_shard"
+      ],
+      "etag": "W/\"6b1751a3-8779\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_with_state.html",
+      "title": "noc_async_read_with_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_with_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:23a137bc511b0050f6100f20c4ef3e85d2b697b11523bff94657ed2f95c981c0",
+      "content_chars": 1531,
+      "word_count": 226,
+      "api_names": [
+        "noc_async_read_with_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_read_with_state"
+      ],
+      "etag": "W/\"6b1751a3-8be5\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_barrier_with_trid.html",
+      "title": "noc_async_write_barrier_with_trid",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_barrier_with_trid); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:854f02c459e343af86301b7db79184d02ba43f1e131b50ced3656aa2d7cb6de4",
+      "content_chars": 501,
+      "word_count": 72,
+      "api_names": [
+        "noc_async_write_barrier_with_trid"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_barrier_with_trid"
+      ],
+      "etag": "W/\"6b1751a3-81c9\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast_loopback_src.html",
+      "title": "noc_async_write_multicast_loopback_src",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_multicast_loopback_src); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:703f8a4ae24a6e4ee8b1fd35534eae7f74b4e39414644074ae5baaa736eff128",
+      "content_chars": 1115,
+      "word_count": 157,
+      "api_names": [
+        "noc_async_write_multicast_loopback_src"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_multicast_loopback_src"
+      ],
+      "etag": "W/\"6b1751a3-8aba\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast_one_packet.html",
+      "title": "noc_async_write_multicast_one_packet",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_multicast_one_packet); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:53e66a3e5b1e6fb9576dd612d0763343fb854850484d3897063761e136c783dd",
+      "content_chars": 475,
+      "word_count": 64,
+      "api_names": [
+        "noc_async_write_multicast_one_packet"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_multicast_one_packet"
+      ],
+      "etag": "W/\"6b1751a3-8655\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet.html",
+      "title": "noc_async_write_one_packet",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_one_packet); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f6ca86ef5486ec47aef360b8d600f0ded1b9b1b6b7ad5805e86b34487fc4e0e0",
+      "content_chars": 846,
+      "word_count": 124,
+      "api_names": [
+        "noc_async_write_one_packet"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_one_packet"
+      ],
+      "etag": "W/\"6b1751a3-8c34\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet_set_state.html",
+      "title": "noc_async_write_one_packet_set_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_one_packet_set_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:a8bd8583432b140f7b1966c547f7892ba2dd94d5491e7bccc6509f4b68d6bbaa",
+      "content_chars": 1113,
+      "word_count": 167,
+      "api_names": [
+        "noc_async_write_one_packet_set_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_one_packet_set_state"
+      ],
+      "etag": "W/\"6b1751a3-895a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet_with_state.html",
+      "title": "noc_async_write_one_packet_with_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_one_packet_with_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:22eba10563c6c85f3e7e1cb548b473a89c742664899ed610c579d5098947cea7",
+      "content_chars": 1016,
+      "word_count": 146,
+      "api_names": [
+        "noc_async_write_one_packet_with_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_one_packet_with_state"
+      ],
+      "etag": "W/\"6b1751a3-878e\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_shard.html",
+      "title": "noc_async_write_shard",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_shard); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e944add58e446d4917396953e7eaf4872b5f50d176dece2eb37a721cb7cd2446",
+      "content_chars": 812,
+      "word_count": 125,
+      "api_names": [
+        "noc_async_write_shard"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_write_shard"
+      ],
+      "etag": "W/\"6b1751a3-8a8d\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_writes_flushed.html",
+      "title": "noc_async_writes_flushed",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_writes_flushed); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:dc557507781c8c8cfc49cbadc11f3da4bab35e45ff223c113c01cb3e2f228676",
+      "content_chars": 308,
+      "word_count": 46,
+      "api_names": [
+        "noc_async_writes_flushed"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_async_writes_flushed"
+      ],
+      "etag": "W/\"6b1751a3-7fef\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html",
+      "title": "noc_inline_dw_write",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_inline_dw_write); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:f0c8f422c0dfe46102563ef81529a1196b8f11e2615e8ebef05c478fa69b6cc2",
+      "content_chars": 1761,
+      "word_count": 275,
+      "api_names": [
+        "noc_inline_dw_write"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_inline_dw_write"
+      ],
+      "etag": "W/\"6b1751a3-9523\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_set_state.html",
+      "title": "noc_inline_dw_write_set_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_inline_dw_write_set_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:e3cdfb3743442a3cf7bd09171ede62d83557f072aebc7d5be63eadaadb62afd3",
+      "content_chars": 1357,
+      "word_count": 216,
+      "api_names": [
+        "noc_inline_dw_write_set_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_inline_dw_write_set_state"
+      ],
+      "etag": "W/\"6b1751a3-8f7c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_with_state.html",
+      "title": "noc_inline_dw_write_with_state",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_inline_dw_write_with_state); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:bcbee03d5da4daa5eac856453cd1cce54ebe3a6b64bd2fd8106e976be689f6a6",
+      "content_chars": 2402,
+      "word_count": 379,
+      "api_names": [
+        "noc_inline_dw_write_with_state"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_inline_dw_write_with_state"
+      ],
+      "etag": "W/\"6b1751a3-aaa7\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set_multicast_loopback_src.html",
+      "title": "noc_semaphore_set_multicast_loopback_src",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_semaphore_set_multicast_loopback_src); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7237651b3ebcc3cd0c827d2d052e9d55486f874852ad5cc02c9f02cdac34c693",
+      "content_chars": 1650,
+      "word_count": 234,
+      "api_names": [
+        "noc_semaphore_set_multicast_loopback_src"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_set_multicast_loopback_src"
+      ],
+      "etag": "W/\"6b1751a3-8a38\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set_remote.html",
+      "title": "noc_semaphore_set_remote",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_semaphore_set_remote); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7df7dafead5589173295ed53ab3399e25a2bc5bd7bae3090e8e9bc720a665115",
+      "content_chars": 613,
+      "word_count": 96,
+      "api_names": [
+        "noc_semaphore_set_remote"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_set_remote"
+      ],
+      "etag": "W/\"6b1751a3-83e0\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html",
+      "title": "noc_semaphore_wait_min",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_semaphore_wait_min); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:54837ed8588db10bd67fe7bc0a18cacd7119847930f72860e530c892ff57f8ed",
+      "content_chars": 508,
+      "word_count": 81,
+      "api_names": [
+        "noc_semaphore_wait_min"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Data Movement APIs",
+        "noc_semaphore_wait_min"
+      ],
+      "etag": "W/\"6b1751a3-8111\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_arg_addr.html",
+      "title": "get_arg_addr",
+      "category": "common_kernel_apis",
+      "reason": "Common kernel API reference (get_arg_addr); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:53eaad090e68372ce42e3f28c51d2ff17e6e7799d1504b58c6816819c2a0396b",
+      "content_chars": 323,
+      "word_count": 47,
+      "api_names": [
+        "get_arg_addr"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Kernel Argument APIs",
+        "get_arg_addr"
+      ],
+      "etag": "W/\"6b1751a3-7f38\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html",
+      "title": "get_common_arg_addr",
+      "category": "common_kernel_apis",
+      "reason": "Common kernel API reference (get_common_arg_addr); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:b35a94357cd3ad1c809ac04666219b5acf22ead95a574c593c52b3ce0d3bff11",
+      "content_chars": 344,
+      "word_count": 47,
+      "api_names": [
+        "get_common_arg_addr"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Kernel Argument APIs",
+        "get_common_arg_addr"
+      ],
+      "etag": "W/\"6b1751a3-7f88\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/pack_untilize.html",
+      "title": "pack_untilize_block",
+      "category": "compute_apis",
+      "reason": "Packing/unpacking API reference (pack_untilize_block); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:061047a6ddca1e4d44187a8325f328cc3f2cebbef48498a252003d5881eaaa01",
+      "content_chars": 8495,
+      "word_count": 1267,
+      "api_names": [
+        "pack_untilize_dest_init",
+        "pack_untilize_init",
+        "pack_untilize_block",
+        "pack_untilize_dest",
+        "pack_untilize_uninit"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Packing APIs",
+        "pack_untilize_block"
+      ],
+      "etag": "W/\"6b1751a3-fd6a\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/reconfig_data_format.html",
+      "title": "reconfig_data_format",
+      "category": "compute_apis",
+      "reason": "Packing/unpacking API reference (reconfig_data_format); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7ffc38b10ab2645f4f2b1521f1a914b7c48d7fd05f7cf41cc055f11c40b56649",
+      "content_chars": 8365,
+      "word_count": 1103,
+      "api_names": [
+        "reconfig_data_format",
+        "reconfig_data_format_srca",
+        "reconfig_data_format_srcb",
+        "reconfig_full_operand",
+        "reconfig_full_operand_srca",
+        "reconfig_full_operand_srcb",
+        "reconfig_tile_shape",
+        "reconfig_tile_shape_srca",
+        "reconfig_tile_shape_srcb",
+        "reconfig_data_format_skip_int8",
+        "reconfig_data_format_srca_skip_int8",
+        "reconfig_data_format_srcb_skip_int8"
+      ],
+      "breadcrumbs": [
+        "APIs",
+        "Kernel APIs",
+        "Packing APIs",
+        "reconfig_data_format"
+      ],
+      "etag": "W/\"6b1751a3-13708\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/environment_variables/index.html",
+      "title": "Environment Variables",
+      "category": "host_apis",
+      "reason": "Reference of environment variables that configure the runtime (Environment Variables); coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:bdd76af7a327e5bcb2dc82049b811a5c00e6fb9d9ee39f904aa1e7d33d88bd50",
+      "content_chars": 1962,
+      "word_count": 262,
+      "api_names": [],
+      "breadcrumbs": [
+        "Environment Variables"
+      ],
+      "etag": "W/\"6b1751a3-8592\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi.html",
+      "title": "Writing Custom SFPU Operations using SFPI",
+      "category": "compute_apis",
+      "reason": "Example: Writing Custom SFPU Operations using SFPI; shows custom SFPU code with SFPI. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:7af9e0047e808d95055a48d56b04c2459ba8bbd3d61e29e018e9861517feec4c",
+      "content_chars": 1277,
+      "word_count": 205,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Writing Custom SFPU Operations using SFPI"
+      ],
+      "etag": "W/\"6b1751a3-835c\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_add.html",
+      "title": "Vector addition using SFPI",
+      "category": "compute_apis",
+      "reason": "Example: Vector addition using SFPI; shows custom SFPU code with SFPI. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:15b3e1eb85bdc3ecbd0cd2c96ee9f9107a6eb73bf113b77afec31dd16d05dc44",
+      "content_chars": 13445,
+      "word_count": 2059,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Writing Custom SFPU Operations using SFPI",
+        "Vector addition using SFPI"
+      ],
+      "etag": "W/\"6b1751a3-124ff\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_smoothstep.html",
+      "title": "Smoothstep using SFPI",
+      "category": "compute_apis",
+      "reason": "Example: Smoothstep using SFPI; shows custom SFPU code with SFPI. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:4b9a277eb80fda5d1c56ec95552194f1f11aee5b2a4e96bf5a5511519011d158",
+      "content_chars": 11297,
+      "word_count": 1785,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Writing Custom SFPU Operations using SFPI",
+        "Smoothstep using SFPI"
+      ],
+      "etag": "W/\"6b1751a3-13313\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimized.html",
+      "title": "Matmul (Multi Core Optimized)",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Matmul (Multi Core Optimized); extends the programming-model material. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:96fec38f977a5a36d2ddb34a6eafd38081fe7cffc2248638672d403aaf92389e",
+      "content_chars": 1086,
+      "word_count": 139,
+      "api_names": [],
+      "breadcrumbs": [
+        "Programming Examples",
+        "Matmul (Multi Core Optimized)"
+      ],
+      "etag": "W/\"6b1751a3-89f4\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab2/lab2.html",
+      "title": "Lab 2: Multi Core Matrix Multiplication",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Lab 2: Multi Core Matrix Multiplication; extends the programming-model material. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:193a9e99061f2433764f34d0533513d1bc0f3c3cc6532ad06fa29544bb1306d7",
+      "content_chars": 47564,
+      "word_count": 8049,
+      "api_names": [],
+      "breadcrumbs": [
+        "Lab Exercises",
+        "Lab 2: Multi Core Matrix Multiplication"
+      ],
+      "etag": "W/\"6b1751a3-21354\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html",
+      "title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication; extends the programming-model material. Coverage expansion.",
+      "crawl_status": "crawled",
+      "content_hash": "sha256:3b3ba919f176badf036823829fc360f82d3090f1370c9c9bf250616a1fe7da08",
+      "content_chars": 70267,
+      "word_count": 11378,
+      "api_names": [],
+      "breadcrumbs": [
+        "Lab Exercises",
+        "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+      ],
+      "etag": "W/\"6b1751a3-25a90\"",
+      "last_modified": "Tue, 08 Dec 2026 00:38:59 GMT",
+      "last_seen_at": "2026-12-08T08:18:25Z"
+    }
+  ],
+  "duplicates_identified": [],
+  "redirects": [],
+  "failed_urls": [],
+  "coverage_notes": [
+    "GATE 1 (approved by the user 2026-12-08): the original 50 pages; the wider scope; the 8 recommended additions; a cap of 80 pages in total. The user's latitude (up to 80) was used for 11 dependency pages: reference pages and patterns that the selected examples rely on. Each is marked 'Gate 1 addition' or 'Gate 1 dependency addition' in its reason.",
+    "SCOPE (approved at Gate 1): 13 selected pages lie outside /tt_metal/apis/ (Getting Started, Install, 3 advanced topics, 7 examples, Lab 1). They are in the same official TT-Metalium documentation.",
+    "GAP, programming model: the Programming Model page (tt_metal/programming_model/index.html) contains one sentence linking to METALIUM_GUIDE.md on GitHub, which is outside the docs site. Programming-model content is taken from Lab 1, the advanced topics and the examples instead. Gate 1 decision: the GitHub guide is not added in Phase 1.",
+    "GAP, TensorAccessor: used throughout the examples and the data movement migration guide, but no discovered page documents it (no title or API signature mentions it).",
+    "GAP, host APIs: there are no API reference pages for device open and close, buffer creation, buffer read and write, or program execution and synchronization (MeshDevice, MeshBuffer, EnqueueWriteMeshBuffer, EnqueueReadMeshBuffer, EnqueueMeshWorkload, Finish). These appear only inside examples; dram_loopback is selected for that reason. Older names such as CreateDevice, CreateBuffer and EnqueueProgram did not appear on any of the 16 pages inspected in detail.",
+    "GAP, host APIs: only 11 host API content pages exist (3 of them profiler APIs); the other 5 host API pages are near-empty indexes. Meeting the target of 12 required one example page.",
+    "GAP, code examples: none of the 193 function-reference pages (pages with C++ signatures) contains a code block. Code appears only in two guide pages under APIs (the data movement migration guide and sfpu/llk) and in the examples, labs, advanced topics and tools pages. 14 of the 69 selected pages contain code, so code questions depend on those.",
+    "INCONSISTENCY: on cb_wait_front the C++ signature names its parameters (operand, num_pages) while the parameter list names them (cb_id, num_tiles). Observed 2026-12-08; this affects evaluation ground truth.",
+    "AMBIGUITY: two data-movement API generations coexist (the classic functions and the class-based 'Device 2.0' API in the migration guide). Answers must not mix them; evaluation should include questions that separate them.",
+    "NOT SELECTED, compute: 113 of the 126 content pages in kernel_apis/compute (13 are selected; mostly one SFPU operation per page, for example sigmoid_tile, sin_tile, relu_tile). Questions about those operations will be unanswerable unless pages are added.",
+    "NOT SELECTED, other sections: tools (11 debugging and profiling pages), environment variables, FP32 accuracy, labs 2 and 3, the SFPI examples, and the remaining data movement variants (_with_state, _one_packet, _set_state, _with_trid, shard variants).",
+    "2026-12-20 coverage expansion (approved by the user, option A): every remaining content page of the API reference, labs, examples and advanced topics plus the environment-variables page (149 pages). Still excluded: the 11 debugging-tool pages, resources/support and navigation-only pages. max_total_pages raised from 80 to 230."
+  ],
+  "warnings": []
+}

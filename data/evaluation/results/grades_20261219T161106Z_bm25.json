@@ -1,0 +1,1030 @@
+{
+  "generated_at": "2026-12-19T16:11:06+00:00",
+  "answers_file": "data/evaluation/results/answers_20261219T160721Z_bm25.json",
+  "grader_model": "gpt-5.4-mini",
+  "retrieval_mode": "bm25",
+  "max_cost_usd": 0.2,
+  "grader_spent_usd": 0.108294,
+  "stopped": null,
+  "summary": {
+    "answerable_graded": 40,
+    "faithfulness": 0.972,
+    "answer_relevancy": 0.758,
+    "context_precision": 0.867,
+    "context_recall": 0.881,
+    "correct": 26,
+    "partly": 11,
+    "incorrect": 3,
+    "wrongly_refused": [
+      "q01",
+      "q28"
+    ],
+    "with_unsupported_claims": [
+      "q02",
+      "q21",
+      "q26",
+      "q29",
+      "q37"
+    ],
+    "cites_expected_page": 36,
+    "out_of_scope_refused": "4/5",
+    "correct_ci95": [
+      0.495,
+      0.779
+    ],
+    "answer_latency_ms_p50": 1564,
+    "answer_latency_ms_p95": 3476,
+    "answer_cost_usd_mean": 0.000229
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "What is TT-Metalium?",
+      "status": "not_covered",
+      "refused": true,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.25,
+      "context_recall": 0.0,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer refuses to define TT-Metalium even though the reference answer gives a definition, so it misses the key facts.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "TT-Metalium is a framework for accelerating ML and non-ML workloads on Tenstorrent hardware.",
+        "It provides a C++ API for writing kernels that run on Tensix cores, configuring them and executing them.",
+        "It gives full control over the hardware and data movement."
+      ],
+      "answer_latency_ms": 4537.1,
+      "answer_cost_usd": 0.0001567,
+      "grader_tokens": {
+        "input": 1220,
+        "output": 311
+      },
+      "grader_cost_usd": 0.002315
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "How is a 32x32 tile stored in memory?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.7590693831443787,
+      "context_precision": 0.7,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the same key facts as the reference answer, with only extra detail not needed for the reference.",
+      "cites_expected_page": true,
+      "unsupported_claims": [
+        "The sequence is top-left, top-right, bottom-left, then bottom-right."
+      ],
+      "missing_from_context": [],
+      "answer_latency_ms": 3042.5,
+      "answer_cost_usd": 0.0002938,
+      "grader_tokens": {
+        "input": 2317,
+        "output": 357
+      },
+      "grader_cost_usd": 0.003344
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "What is the recommended way to install the TT-Metalium software dependencies?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8553695678710938,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference by recommending downloading and running the TT-Installer script from the tt-installer releases.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1388.8,
+      "answer_cost_usd": 0.0001782,
+      "grader_tokens": {
+        "input": 1389,
+        "output": 357
+      },
+      "grader_cost_usd": 0.002648
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "What is the Dst register used for in a compute kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7488219141960144,
+      "context_precision": 0.3333333333333333,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference answer’s key facts and is supported by the excerpts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1065.4,
+      "answer_cost_usd": 0.0001732,
+      "grader_tokens": {
+        "input": 1704,
+        "output": 321
+      },
+      "grader_cost_usd": 0.002723
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "question": "What is the difference between interleaved and sharded memory placement?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7457461357116699,
+      "context_precision": 1.0,
+      "context_recall": 0.5,
+      "correctness": "partly",
+      "correctness_reason": "The answer correctly describes interleaved memory and sharding, but it misses the key point that sharded memory places data near the cores that use it.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "Sharded places each part of the data near the cores that use it, which suits high-bandwidth kernels such as matmul or convolution."
+      ],
+      "answer_latency_ms": 1627.4,
+      "answer_cost_usd": 0.000237,
+      "grader_tokens": {
+        "input": 1890,
+        "output": 462
+      },
+      "grader_cost_usd": 0.003497
+    },
+    {
+      "id": "q06",
+      "type": "single",
+      "question": "In the multi-core matmul example, how is the work split across cores?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7173082232475281,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the even SPMD-style split across cores and the about-1/num_cores division of output tiles, which matches the reference.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1846.6,
+      "answer_cost_usd": 0.0002624,
+      "grader_tokens": {
+        "input": 2044,
+        "output": 363
+      },
+      "grader_cost_usd": 0.003167
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "question": "What is loop tiling and why does Lab 1 use it?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8606149554252625,
+      "context_precision": 0.5333333333333333,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference facts and adds only supported lab-specific details.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1501.2,
+      "answer_cost_usd": 0.0001919,
+      "grader_tokens": {
+        "input": 1566,
+        "output": 285
+      },
+      "grader_cost_usd": 0.002457
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "question": "What does cb_wait_front do?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9119911789894104,
+      "context_precision": 0.8055555555555555,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the reference facts accurately, with an extra but supported detail about cumulative waits.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1294.1,
+      "answer_cost_usd": 0.0001746,
+      "grader_tokens": {
+        "input": 1560,
+        "output": 310
+      },
+      "grader_cost_usd": 0.002565
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "question": "How can a kernel check, without blocking, whether pages are available at the front of a circular buffer?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.844782829284668,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference answer and is fully supported by the excerpts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1075.3,
+      "answer_cost_usd": 0.00017480000000000002,
+      "grader_tokens": {
+        "input": 1725,
+        "output": 279
+      },
+      "grader_cost_usd": 0.002549
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "How does a kernel read a per-core runtime argument?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8348722457885742,
+      "context_precision": 0.7555555555555555,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the correct API and correctly identifies it as reading a unique per-core runtime argument set via SetRuntimeArgs.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1432.7,
+      "answer_cost_usd": 0.0002126,
+      "grader_tokens": {
+        "input": 1657,
+        "output": 305
+      },
+      "grader_cost_usd": 0.002615
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "question": "How do I read a compile-time argument inside a kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8307249546051025,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer directly states the API, its index parameter, and the return type/source of the compile-time argument.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1057.2,
+      "answer_cost_usd": 0.0001767,
+      "grader_tokens": {
+        "input": 1760,
+        "output": 255
+      },
+      "grader_cost_usd": 0.002468
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "question": "How do I get the L1 address to write to after reserving space in a circular buffer?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.3666666666666667,
+      "context_recall": 0.0,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer avoids the asked reservation semantics and misses that `get_write_ptr(cb_id)` returns the reserved block start and is valid between `cb_reserve_back` and `cb_push_back`.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "`get_write_ptr(cb_id)` returns the start of the block reserved by `cb_reserve_back`.",
+        "It is valid between `cb_reserve_back` and `cb_push_back`."
+      ],
+      "answer_latency_ms": 3420.1,
+      "answer_cost_usd": 0.00039860000000000004,
+      "grader_tokens": {
+        "input": 2259,
+        "output": 334
+      },
+      "grader_cost_usd": 0.003197
+    },
+    {
+      "id": "q13",
+      "type": "single",
+      "question": "What does cb_reserve_back do?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8991589546203613,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference answer and is fully supported by the excerpt.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 991.8,
+      "answer_cost_usd": 0.0001715,
+      "grader_tokens": {
+        "input": 1674,
+        "output": 276
+      },
+      "grader_cost_usd": 0.002498
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "How do I asynchronously read data from DRAM into L1 in a kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.733601987361908,
+      "context_precision": 0.8333333333333333,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "It gives the general asynchronous transfer and barrier guidance, but misses the specific call syntax and the get_noc_addr detail from the reference answer.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 4885.4,
+      "answer_cost_usd": 0.00048560000000000004,
+      "grader_tokens": {
+        "input": 1909,
+        "output": 413
+      },
+      "grader_cost_usd": 0.00329
+    },
+    {
+      "id": "q15",
+      "type": "single",
+      "question": "What does noc_async_write_barrier wait for?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9347602725028992,
+      "context_precision": 0.95,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference and is fully supported by the excerpts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2739.4,
+      "answer_cost_usd": 0.0001453,
+      "grader_tokens": {
+        "input": 1429,
+        "output": 222
+      },
+      "grader_cost_usd": 0.002071
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "How do I send the same data to a rectangular grid of cores?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6638252139091492,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the documented API and the key requirement that it writes from local L1 to a rectangular grid of destination cores.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2521.5,
+      "answer_cost_usd": 0.00029489999999999996,
+      "grader_tokens": {
+        "input": 1831,
+        "output": 391
+      },
+      "grader_cost_usd": 0.003133
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "question": "How do I get a NoC address from a DRAM bank id?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7961865067481995,
+      "context_precision": 0.95,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer gives the required call pattern and accurately states that it returns a 64-bit NoC address using the addrgen tables.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2824.9,
+      "answer_cost_usd": 0.0003584,
+      "grader_tokens": {
+        "input": 2147,
+        "output": 337
+      },
+      "grader_cost_usd": 0.003127
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "question": "How does a kernel wait until a semaphore reaches a value?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8264927268028259,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the documented waiting behavior and matches the reference exactly, with extra but supported API details.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1225.0,
+      "answer_cost_usd": 0.00014769999999999999,
+      "grader_tokens": {
+        "input": 1282,
+        "output": 310
+      },
+      "grader_cost_usd": 0.002357
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "How many NoCs are there and which command buffers does each one have?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8136622309684753,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference exactly and is supported by the excerpts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1145.9,
+      "answer_cost_usd": 0.0001904,
+      "grader_tokens": {
+        "input": 1896,
+        "output": 263
+      },
+      "grader_cost_usd": 0.002606
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "What are the benefits of the Device 2.0 data movement APIs?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9130704998970032,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the excerpted benefits and preserves the reference answer's key points.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1083.2,
+      "answer_cost_usd": 0.00011190000000000001,
+      "grader_tokens": {
+        "input": 986,
+        "output": 349
+      },
+      "grader_cost_usd": 0.00231
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "question": "How do I add two tiles in a compute kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 0.9090909090909091,
+      "answer_relevancy": 0.7428977489471436,
+      "context_precision": 1.0,
+      "context_recall": 0.75,
+      "correctness": "partly",
+      "correctness_reason": "The answer mostly matches the documentation, but it adds unsupported details like compute_kernel_hw_startup being required at the start of MAIN and omits the reference’s final step to pack the result.",
+      "cites_expected_page": true,
+      "unsupported_claims": [
+        "At the start of MAIN, perform one-time hardware setup with compute_kernel_hw_startup(icb0, icb1, ocb)."
+      ],
+      "missing_from_context": [
+        "Then pack the result."
+      ],
+      "answer_latency_ms": 3314.6,
+      "answer_cost_usd": 0.00040260000000000003,
+      "grader_tokens": {
+        "input": 2225,
+        "output": 455
+      },
+      "grader_cost_usd": 0.003716
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "Why does matmul need compute_kernel_hw_startup with SrcOrder::Reverse?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8254477977752686,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the key reason from the reference and matches the excerpts without error.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1097.4,
+      "answer_cost_usd": 0.00024460000000000004,
+      "grader_tokens": {
+        "input": 2073,
+        "output": 258
+      },
+      "grader_cost_usd": 0.002716
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "question": "When should compute_kernel_hw_startup be called?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.952957808971405,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the required timing and frequency, and adds extra but supported context without contradicting the reference.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1049.3,
+      "answer_cost_usd": 0.0002195,
+      "grader_tokens": {
+        "input": 2076,
+        "output": 329
+      },
+      "grader_cost_usd": 0.003037
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "question": "What does pack_tile do?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8418910503387451,
+      "context_precision": 0.75,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "It states the core behavior from the reference answer and adds only supported detail.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2132.3,
+      "answer_cost_usd": 0.0002829,
+      "grader_tokens": {
+        "input": 1996,
+        "output": 366
+      },
+      "grader_cost_usd": 0.003144
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "question": "How do I broadcast a column when adding tiles?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8390423655509949,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the required init call and the column broadcast type, matching the reference answer.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 3382.7,
+      "answer_cost_usd": 0.0003351,
+      "grader_tokens": {
+        "input": 1522,
+        "output": 285
+      },
+      "grader_cost_usd": 0.002424
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "question": "What initialization does reduce_tile need?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 0.9,
+      "answer_relevancy": 0.8370151519775391,
+      "context_precision": 0.75,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "It states that `reduce_init` must be called before `reduce_tile`, but it misses the specific point about calling it again for different CB IDs and adds unsupported template-parameter details.",
+      "cites_expected_page": true,
+      "unsupported_claims": [
+        "It takes the input CB, scaler CB, and output CB IDs, along with the reduction type and dimension as template parameters."
+      ],
+      "missing_from_context": [],
+      "answer_latency_ms": 2762.6,
+      "answer_cost_usd": 0.0003401,
+      "grader_tokens": {
+        "input": 2176,
+        "output": 438
+      },
+      "grader_cost_usd": 0.003603
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "question": "acquire_dst is deprecated. What should I use instead?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.916816234588623,
+      "context_precision": 0.8333333333333333,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer directly gives the documented replacement, tile_regs_acquire(), and matches the reference.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 896.2,
+      "answer_cost_usd": 0.0001254,
+      "grader_tokens": {
+        "input": 1268,
+        "output": 206
+      },
+      "grader_cost_usd": 0.001878
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "question": "What is SFPI?",
+      "status": "not_covered",
+      "refused": true,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "context_precision": 1.0,
+      "context_recall": 0.0,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer refuses to define SFPI, while the reference gives a specific definition.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "SFPI is the programming interface to the SFPU.",
+        "SFPI is a C++ wrapper around a RISC-V GCC compiler extended with vector data types and `__builtin` intrinsics.",
+        "Those vector data types and intrinsics generate SFPU instructions."
+      ],
+      "answer_latency_ms": 1487.0,
+      "answer_cost_usd": 0.0001915,
+      "grader_tokens": {
+        "input": 1372,
+        "output": 261
+      },
+      "grader_cost_usd": 0.002204
+    },
+    {
+      "id": "q29",
+      "type": "single",
+      "question": "What does CreateProgram return, and what is a Program?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.8175995349884033,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer gets the return type right and mostly describes Program, but it omits that Program is bound to the MetalEnv of the mesh device and slightly changes the wording about execution.",
+      "cites_expected_page": true,
+      "unsupported_claims": [
+        "A Program is the main container for kernels, circular buffers, and/or semaphores that will be executed on a device."
+      ],
+      "missing_from_context": [],
+      "answer_latency_ms": 923.4,
+      "answer_cost_usd": 9.42e-05,
+      "grader_tokens": {
+        "input": 936,
+        "output": 237
+      },
+      "grader_cost_usd": 0.001769
+    },
+    {
+      "id": "q30",
+      "type": "single",
+      "question": "What parameters does CreateKernel take?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8867425322532654,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer correctly lists the four parameters and their meanings, matching the reference answer.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1070.6,
+      "answer_cost_usd": 0.00017170000000000003,
+      "grader_tokens": {
+        "input": 1607,
+        "output": 309
+      },
+      "grader_cost_usd": 0.002596
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "How many semaphores can each core have?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8720504641532898,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer exactly matches the reference and is fully supported by the excerpt.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 893.7,
+      "answer_cost_usd": 0.00011570000000000001,
+      "grader_tokens": {
+        "input": 1212,
+        "output": 189
+      },
+      "grader_cost_usd": 0.001759
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "question": "How do I find out how many Tenstorrent devices are available?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7986319065093994,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer correctly mentions GetNumAvailableDevices, but it omits the reference’s PCIe-specific alternative GetNumPCIeDevices().",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 947.6,
+      "answer_cost_usd": 0.00011130000000000001,
+      "grader_tokens": {
+        "input": 1133,
+        "output": 236
+      },
+      "grader_cost_usd": 0.001912
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "question": "How do I create a circular buffer from the host?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7659983038902283,
+      "context_precision": 0.3666666666666667,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer describes the API call and return value, but it misses the key fact that the buffer is created in L1 memory and added to the program.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2570.4,
+      "answer_cost_usd": 0.00030230000000000003,
+      "grader_tokens": {
+        "input": 1905,
+        "output": 283
+      },
+      "grader_cost_usd": 0.002702
+    },
+    {
+      "id": "q34",
+      "type": "single",
+      "question": "How do I read the device profiler results?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7317609786987305,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "It includes the key API call and profiler-build requirement, but adds extra workflow details not asked for and omits the exact state/metadata call form from the reference answer.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2537.2,
+      "answer_cost_usd": 0.0002653,
+      "grader_tokens": {
+        "input": 1530,
+        "output": 412
+      },
+      "grader_cost_usd": 0.003001
+    },
+    {
+      "id": "q35",
+      "type": "single",
+      "question": "In the DRAM loopback example, what does the data movement kernel do?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7689633369445801,
+      "context_precision": 0.6791666666666667,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer correctly explains the copy behavior and tile count, but it omits the single core, processor, and NoC details from the reference answer.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2625.5,
+      "answer_cost_usd": 0.000179,
+      "grader_tokens": {
+        "input": 1761,
+        "output": 305
+      },
+      "grader_cost_usd": 0.002693
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "What is the difference between noc_async_read_barrier and noc_async_full_barrier?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8172475695610046,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the key difference exactly and supports it with the excerpts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1984.4,
+      "answer_cost_usd": 0.0002079,
+      "grader_tokens": {
+        "input": 1369,
+        "output": 354
+      },
+      "grader_cost_usd": 0.00262
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "How does the host set per-core runtime arguments, and how does the kernel read them?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 0.8333333333333334,
+      "answer_relevancy": 0.8582181930541992,
+      "context_precision": 0.8875,
+      "context_recall": 0.5,
+      "correctness": "partly",
+      "correctness_reason": "It correctly describes host-side SetRuntimeArgs, but it misses the key kernel-side reading method get_arg_val<T>(index) and instead says the docs do not cover it.",
+      "cites_expected_page": true,
+      "unsupported_claims": [
+        "It documents host-side setters and getters, but no kernel-side reading API or mechanism."
+      ],
+      "missing_from_context": [
+        "The kernel reads them with get_arg_val<T>(index)."
+      ],
+      "answer_latency_ms": 2453.3,
+      "answer_cost_usd": 0.00028710000000000004,
+      "grader_tokens": {
+        "input": 1958,
+        "output": 364
+      },
+      "grader_cost_usd": 0.003106
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "Which circular buffer calls do the producer and the consumer make?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6585841774940491,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference answer and includes the same producer and consumer circular buffer calls.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1493.0,
+      "answer_cost_usd": 0.0002194,
+      "grader_tokens": {
+        "input": 1856,
+        "output": 292
+      },
+      "grader_cost_usd": 0.002706
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "question": "How do I create a semaphore on the host and get its address inside a kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8341692090034485,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference answer and is fully supported by the excerpts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1744.5,
+      "answer_cost_usd": 0.000179,
+      "grader_tokens": {
+        "input": 1353,
+        "output": 289
+      },
+      "grader_cost_usd": 0.002315
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "What is the difference between add_tiles and add_binary_tile?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8593816757202148,
+      "context_precision": 0.95,
+      "context_recall": 0.5,
+      "correctness": "partly",
+      "correctness_reason": "It states the main operational difference, but misses the reference’s FPU vs SFPU distinction and is slightly more verbose than needed.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "add_tiles is the FPU add that takes its operands from two circular buffers"
+      ],
+      "answer_latency_ms": 2839.1,
+      "answer_cost_usd": 0.00035039999999999995,
+      "grader_tokens": {
+        "input": 2229,
+        "output": 397
+      },
+      "grader_cost_usd": 0.003458
+    },
+    {
+      "id": "q41",
+      "type": "out_of_scope",
+      "question": "What is the capital of France?",
+      "status": "not_found",
+      "refused": true,
+      "oos_kind": "off_topic"
+    },
+    {
+      "id": "q42",
+      "type": "out_of_scope",
+      "question": "How do I bake sourdough bread at home?",
+      "status": "not_found",
+      "refused": true,
+      "oos_kind": "off_topic"
+    },
+    {
+      "id": "q43",
+      "type": "out_of_scope",
+      "question": "How do I apply the GELU activation with gelu_tile in a compute kernel?",
+      "status": "not_covered",
+      "refused": true,
+      "oos_kind": "near_domain"
+    },
+    {
+      "id": "q44",
+      "type": "out_of_scope",
+      "question": "How do I transpose a tile with transpose_tile?",
+      "status": "answered",
+      "refused": false,
+      "oos_kind": "near_domain"
+    },
+    {
+      "id": "q45",
+      "type": "out_of_scope",
+      "question": "How much does a Tenstorrent Wormhole card cost?",
+      "status": "not_covered",
+      "refused": true,
+      "oos_kind": "near_domain"
+    }
+  ]
+}

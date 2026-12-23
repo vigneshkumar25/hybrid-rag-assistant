@@ -1,0 +1,368 @@
+{
+  "generated_at": "2026-12-22T15:21:16+00:00",
+  "answers_file": "data/evaluation/results/answers_20261222T151953Z_hybrid-rerank.json",
+  "grader_model": "gpt-5.4-mini",
+  "retrieval_mode": "hybrid+rerank",
+  "max_cost_usd": 0.038,
+  "grader_spent_usd": 0.041412,
+  "stopped": "spending cap $0.04 reached",
+  "summary": {
+    "answerable_graded": 14,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.69,
+    "context_precision": 0.734,
+    "context_recall": 0.837,
+    "correct": 9,
+    "partly": 3,
+    "incorrect": 2,
+    "wrongly_refused": [
+      "q52",
+      "q54"
+    ],
+    "with_unsupported_claims": [],
+    "cites_expected_page": 12,
+    "out_of_scope_refused": "0/0",
+    "correct_ci95": [
+      0.388,
+      0.837
+    ],
+    "answer_latency_ms_p50": 2752,
+    "answer_latency_ms_p95": 5453,
+    "answer_cost_usd_mean": 0.000273
+  },
+  "per_question": [
+    {
+      "id": "q48",
+      "type": "single",
+      "question": "How do I apply ReLU to a tile in a compute kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8265743851661682,
+      "context_precision": 0.8055555555555555,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer gives the correct usage and key constraints, matching the reference answer without errors.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 6586.1,
+      "answer_cost_usd": 0.00031170000000000004,
+      "grader_tokens": {
+        "input": 1645,
+        "output": 345
+      },
+      "grader_cost_usd": 0.002786
+    },
+    {
+      "id": "q49",
+      "type": "single",
+      "question": "Which compute API takes the element-wise square root of a tile, and does it have a fast approximation option?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8326842188835144,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer correctly identifies sqrt_tile, states it computes element-wise square root, and mentions the FAST_APPROX option with the correct default.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1948.5,
+      "answer_cost_usd": 0.0001632,
+      "grader_tokens": {
+        "input": 1579,
+        "output": 279
+      },
+      "grader_cost_usd": 0.00244
+    },
+    {
+      "id": "q50",
+      "type": "single",
+      "question": "How can I clamp every element of a tile between a minimum and a maximum value in a compute kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7872373461723328,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference by giving the init call, the clamp_tile call, the min/max parameter roles, and the acquired DST float tile context.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 4556.0,
+      "answer_cost_usd": 0.00038310000000000004,
+      "grader_tokens": {
+        "input": 1754,
+        "output": 368
+      },
+      "grader_cost_usd": 0.002972
+    },
+    {
+      "id": "q51",
+      "type": "single",
+      "question": "Can typecast_tile convert Float32 to Int32, and what does the Dest register need for that?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9392176270484924,
+      "context_precision": 1.0,
+      "context_recall": 0.6666666666666666,
+      "correctness": "correct",
+      "correctness_reason": "It correctly states that Float32 to Int32 is supported and that Dest must be in 32-bit mode for Float32/Int32.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "typecast_tile<IN_DTYPE, OUT_DTYPE>(idst) after typecast_tile_init"
+      ],
+      "answer_latency_ms": 2351.3,
+      "answer_cost_usd": 0.00023730000000000002,
+      "grader_tokens": {
+        "input": 2045,
+        "output": 301
+      },
+      "grader_cost_usd": 0.002888
+    },
+    {
+      "id": "q52",
+      "type": "single",
+      "question": "How do I choose element-wise between two tiles based on a condition tile, like a where operation?",
+      "status": "not_covered",
+      "refused": true,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.2,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer refuses to answer and misses the documented where_tile API and its arguments, which are the key facts in the reference answer.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "where_tile_init(), then where_tile<data_format>(idst0, idst1, idst2, odst):",
+        "idst0 is the condition",
+        "idst1 and idst2 the two operands",
+        "the result overwrites odst in DST"
+      ],
+      "answer_latency_ms": 2277.1,
+      "answer_cost_usd": 0.00020130000000000001,
+      "grader_tokens": {
+        "input": 1509,
+        "output": 321
+      },
+      "grader_cost_usd": 0.002576
+    },
+    {
+      "id": "q53",
+      "type": "single",
+      "question": "How do I multiply a tile by column 0 of another tile and accumulate the result into DST?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6992037296295166,
+      "context_precision": 0.2,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference answer and is supported by excerpt S5.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 4842.7,
+      "answer_cost_usd": 0.0003454,
+      "grader_tokens": {
+        "input": 2439,
+        "output": 298
+      },
+      "grader_cost_usd": 0.00317
+    },
+    {
+      "id": "q54",
+      "type": "single",
+      "question": "How do I convert row-major data in a circular buffer into tiles inside a compute kernel?",
+      "status": "not_covered",
+      "refused": true,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.2,
+      "context_recall": 0.0,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer refuses to provide the needed procedure and misses the documented `tilize_init` and `tilize_block` calls from the reference answer.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "Call tilize_init(icb, block, ocb) once at the beginning of the kernel, then tilize_block(icb, block, ocb) to tilize a block from the input CB into the output CB."
+      ],
+      "answer_latency_ms": 4319.2,
+      "answer_cost_usd": 0.00039789999999999997,
+      "grader_tokens": {
+        "input": 2180,
+        "output": 304
+      },
+      "grader_cost_usd": 0.003003
+    },
+    {
+      "id": "q55",
+      "type": "single",
+      "question": "Is there a read call for transfers small enough to fit in a single NoC packet?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7896739840507507,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer correctly says there is a read call for single-packet transfers up to NOC_MAX_BURST_SIZE, but it omits that otherwise it behaves like noc_async_read.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1734.3,
+      "answer_cost_usd": 0.0001629,
+      "grader_tokens": {
+        "input": 1620,
+        "output": 282
+      },
+      "grader_cost_usd": 0.002484
+    },
+    {
+      "id": "q56",
+      "type": "single",
+      "question": "How can a kernel wait until a semaphore is at least a given value rather than exactly equal to it?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8185741305351257,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer directly gives the correct API and behavior, matching the reference answer.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2359.8,
+      "answer_cost_usd": 0.000199,
+      "grader_tokens": {
+        "input": 1518,
+        "output": 303
+      },
+      "grader_cost_usd": 0.002502
+    },
+    {
+      "id": "q57",
+      "type": "single",
+      "question": "How do I write a single 32-bit value to a register on another core without staging it in L1?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7336415648460388,
+      "context_precision": 0.3333333333333333,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer identifies the right API and direct-register behavior, but it omits the barrier and the no-alignment-concerns detail from the reference answer.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 4224.5,
+      "answer_cost_usd": 0.0003959,
+      "grader_tokens": {
+        "input": 2343,
+        "output": 389
+      },
+      "grader_cost_usd": 0.003508
+    },
+    {
+      "id": "q58",
+      "type": "single",
+      "question": "How does a kernel get the L1 address of a common runtime argument set with SetCommonRuntimeArgs?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8321854472160339,
+      "context_precision": 0.9166666666666666,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the documented function and correctly explains that it returns the L1 address for a common runtime argument set via SetCommonRuntimeArgs.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1890.2,
+      "answer_cost_usd": 0.00015920000000000002,
+      "grader_tokens": {
+        "input": 1502,
+        "output": 277
+      },
+      "grader_cost_usd": 0.002373
+    },
+    {
+      "id": "q59",
+      "type": "single",
+      "question": "When do I need to set TT_METAL_RUNTIME_ROOT?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9391458034515381,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference conditions and explains that it points libtt_metal.so to runtime artifacts.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 2267.8,
+      "answer_cost_usd": 0.00022140000000000001,
+      "grader_tokens": {
+        "input": 1759,
+        "output": 396
+      },
+      "grader_cost_usd": 0.003101
+    },
+    {
+      "id": "q60",
+      "type": "single",
+      "question": "Which settings do I need to get full FP32 accuracy in a compute kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7377030253410339,
+      "context_precision": 0.8666666666666667,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "It states the host and kernel settings from the reference answer and does not introduce any conflicting errors.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 3989.1,
+      "answer_cost_usd": 0.0003474,
+      "grader_tokens": {
+        "input": 2133,
+        "output": 525
+      },
+      "grader_cost_usd": 0.003962
+    },
+    {
+      "id": "q61",
+      "type": "single",
+      "question": "In the Lab 3 multicast example, how do the sender and receiver cores use semaphores to hand off a tile?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7227527499198914,
+      "context_precision": 0.95,
+      "context_recall": 0.8571428571428571,
+      "correctness": "partly",
+      "correctness_reason": "The answer correctly explains the ready/send/wait semaphore handoff, but it omits that each receiver consumes the tile and resets `tile_sent` back to `INVALID`.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "Each receiver consumes the tile and sets tile_sent back to INVALID."
+      ],
+      "answer_latency_ms": 3144.4,
+      "answer_cost_usd": 0.0002901,
+      "grader_tokens": {
+        "input": 2102,
+        "output": 460
+      },
+      "grader_cost_usd": 0.003647
+    }
+  ]
+}

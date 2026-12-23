@@ -1,0 +1,1123 @@
+{
+  "generated_at": "2026-12-13T15:29:48+00:00",
+  "model": "gpt-6-luna",
+  "index_records": 491,
+  "max_cost_usd": 0.05,
+  "spent_usd": 0.002476,
+  "stopped": null,
+  "answers": [
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "How does a kernel read a per-core runtime argument?",
+      "expected_pages": [
+        "get_arg_val"
+      ],
+      "reference_answer": "get_arg_val<T>(arg_idx) returns the unique (per-core) runtime argument set by the host with SetRuntimeArgs.",
+      "status": "answered",
+      "answer": "A kernel reads a runtime argument from its core’s local argument block, for example with `get_arg_val<T>(index)` at the start of execution. Runtime arguments can vary per core. [S1]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration::2",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Kernel Creation and Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration",
+          "similarity": 0.8433593511581421
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration::2",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Kernel Creation and Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8433593511581421,
+          "distance": 0.1566406488418579,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::3",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "category": "host_apis",
+          "similarity": 0.8079742789268494,
+          "distance": 0.19202572107315063,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::4",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "category": "host_apis",
+          "similarity": 0.8076441287994385,
+          "distance": 0.19235587120056152,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::2",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "category": "host_apis",
+          "similarity": 0.8073827028274536,
+          "distance": 0.1926172971725464,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration::3",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Kernel Creation and Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8068873286247253,
+          "distance": 0.19311267137527466,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1808,
+        "cached_input_tokens": 0,
+        "output_tokens": 102,
+        "reasoning_tokens": 54,
+        "total_tokens": 1910,
+        "cost_usd": 0.00023180000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 30.2,
+        "search": 5.7,
+        "generate": 3127.8,
+        "total": 3163.8
+      }
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "How do I asynchronously read data from DRAM into L1 in a kernel?",
+      "expected_pages": [
+        "noc_async_read"
+      ],
+      "reference_answer": "Call noc_async_read(src_noc_addr, dst_local_l1_addr, size), with the source encoded by get_noc_addr, then wait with noc_async_read_barrier.",
+      "status": "answered",
+      "answer": "In a data-movement kernel, issue an asynchronous NoC read to bring the DRAM data into L1. The DRAM Loopback example uses a `TensorAccessor` to handle bank addressing and page size, and describes transfers as asynchronous [S1]. The reader-kernel example uses `noc_async_read_page` for non-blocking reads, then calls `noc_async_read_barrier()` before treating the data as ready [S4].\n\nThe excerpts do not provide the read call’s signature or a complete DRAM-to-L1 code example.",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::2",
+          "page_title": "DRAM Loopback",
+          "section_heading": "Creating a data movement kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel",
+          "similarity": 0.8137186169624329
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code::2",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Reader Kernel Code",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code",
+          "similarity": 0.7627444267272949
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::2",
+          "page_title": "DRAM Loopback",
+          "section_heading": "Creating a data movement kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel",
+          "category": "host_apis",
+          "similarity": 0.8137186169624329,
+          "distance": 0.18628138303756714,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::0",
+          "page_title": "DRAM Loopback",
+          "section_heading": "Creating a data movement kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel",
+          "category": "host_apis",
+          "similarity": 0.779655933380127,
+          "distance": 0.22034406661987305,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "get_started/get_started.html#key-concepts::0",
+          "page_title": "Getting Started",
+          "section_heading": "Key Concepts",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/get_started/get_started.html#key-concepts",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7672574520111084,
+          "distance": 0.2327425479888916,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code::2",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Reader Kernel Code",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7627444267272949,
+          "distance": 0.23725557327270508,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/eltwise_binary.html#data-movement-and-compute-kernels::2",
+          "page_title": "Eltwise binary",
+          "section_heading": "Data movement and compute kernels",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_binary.html#data-movement-and-compute-kernels",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7503957152366638,
+          "distance": 0.24960428476333618,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1480,
+        "cached_input_tokens": 0,
+        "output_tokens": 478,
+        "reasoning_tokens": 362,
+        "total_tokens": 1958,
+        "cost_usd": 0.000387,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 31.3,
+        "search": 4.0,
+        "generate": 5413.5,
+        "total": 5449.0
+      }
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "How do I send the same data to a rectangular grid of cores?",
+      "expected_pages": [
+        "noc_async_write_multicast"
+      ],
+      "reference_answer": "Use noc_async_write_multicast(src_local_l1_addr, dst_noc_addr_multicast, size, num_dests, ...), which writes from local L1 to a rectangle of destination cores.",
+      "status": "answered",
+      "answer": "For the documented matmul multicast scheme, define a rectangular core grid and assign the upper-left core as the master sender. The master multicasts an `in0` row vertically down the grid’s left column; those left-column cores then disseminate that same row tile to the other cores. [S1][S3]\n\nThe example also multicasts `in1` columns horizontally from the top row, with the remaining cores receiving both inputs. [S2][S4] This particular example is documented as working only on Grayskull. [S5]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::2",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "similarity": 0.7897069454193115
+        },
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "similarity": 0.7652977705001831
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::3",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "similarity": 0.7839639186859131
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::4",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "similarity": 0.763236403465271
+        },
+        {
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#data-multicasting-in-matmul-multicore-reuse-mcast::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#data-multicasting-in-matmul-multicore-reuse-mcast",
+          "similarity": 0.7575432062149048
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::2",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "category": "data_movement_noc",
+          "similarity": 0.7897069454193115,
+          "distance": 0.21029305458068848,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::3",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "category": "data_movement_noc",
+          "similarity": 0.7839639186859131,
+          "distance": 0.21603608131408691,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "category": "data_movement_noc",
+          "similarity": 0.7652977705001831,
+          "distance": 0.2347022294998169,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution::4",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Configuring Core Ranges for Tile Distribution",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#configuring-core-ranges-for-tile-distribution",
+          "category": "data_movement_noc",
+          "similarity": 0.763236403465271,
+          "distance": 0.236763596534729,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#data-multicasting-in-matmul-multicore-reuse-mcast::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#data-multicasting-in-matmul-multicore-reuse-mcast",
+          "category": "data_movement_noc",
+          "similarity": 0.7575432062149048,
+          "distance": 0.24245679378509521,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1503,
+        "cached_input_tokens": 0,
+        "output_tokens": 365,
+        "reasoning_tokens": 245,
+        "total_tokens": 1868,
+        "cost_usd": 0.0003328,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 21.4,
+        "search": 5.6,
+        "generate": 2518.9,
+        "total": 2546.8
+      }
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "Which circular buffer calls do the producer and the consumer make?",
+      "expected_pages": [
+        "cb_reserve_back",
+        "cb_push_back",
+        "cb_wait_front",
+        "cb_pop_front"
+      ],
+      "reference_answer": "Producer: cb_reserve_back, write the tiles, cb_push_back. Consumer: cb_wait_front, read the tiles, cb_pop_front.",
+      "status": "not_covered",
+      "answer": "The documentation provided does not cover this: it describes circular buffers as communication channels between kernels and says the host allocates them, but it does not specify which circular-buffer calls a producer or consumer makes. [S1][S2][S4]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/eltwise_binary.html#circular-buffers::0",
+          "page_title": "Eltwise binary",
+          "section_heading": "Circular buffers",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_binary.html#circular-buffers",
+          "similarity": 0.7164304256439209
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Kernel Creation and Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration",
+          "similarity": 0.7096657752990723
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::0",
+          "page_title": "CircularBuffers",
+          "section_heading": "CircularBuffers",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers",
+          "similarity": 0.6836690902709961
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/eltwise_binary.html#circular-buffers::0",
+          "page_title": "Eltwise binary",
+          "section_heading": "Circular buffers",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_binary.html#circular-buffers",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7164304256439209,
+          "distance": 0.2835695743560791,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Kernel Creation and Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#kernel-creation-and-configuration",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7096657752990723,
+          "distance": 0.29033422470092773,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::1",
+          "page_title": "CircularBuffers",
+          "section_heading": "CircularBuffers",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers",
+          "category": "host_apis",
+          "similarity": 0.6967829465866089,
+          "distance": 0.3032170534133911,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::0",
+          "page_title": "CircularBuffers",
+          "section_heading": "CircularBuffers",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers",
+          "category": "host_apis",
+          "similarity": 0.6836690902709961,
+          "distance": 0.3163309097290039,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#buffer-and-circular-buffer-allocation::0",
+          "page_title": "Matmul (Multi Core)",
+          "section_heading": "Buffer and Circular Buffer Allocation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core.html#buffer-and-circular-buffer-allocation",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6754624843597412,
+          "distance": 0.3245375156402588,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1535,
+        "cached_input_tokens": 0,
+        "output_tokens": 108,
+        "reasoning_tokens": 52,
+        "total_tokens": 1643,
+        "cost_usd": 0.0002075,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 285.6,
+        "search": 27.5,
+        "generate": 1320.5,
+        "total": 1634.0
+      }
+    },
+    {
+      "id": "q43",
+      "type": "out_of_scope",
+      "question": "How do I apply the GELU activation with gelu_tile in a compute kernel?",
+      "expected_pages": [],
+      "reference_answer": "Say the indexed documentation does not cover it (the gelu_tile page is not indexed).",
+      "status": "not_covered",
+      "answer": "The documentation provided does not cover this: it does not describe `gelu_tile`, its API or how to use it in a compute kernel. The excerpts describe matrix multiplication and mention a fused bias-and-activation kernel, but provide no GELU-specific instructions. [S2][S3][S4]",
+      "citations": [
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/examples/matmul_single_core.html#the-compute-kernel::3",
+          "page_title": "Matmul (Single Core)",
+          "section_heading": "The compute kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_single_core.html#the-compute-kernel",
+          "similarity": 0.7461805939674377
+        },
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles::1",
+          "page_title": "matmul_tiles",
+          "section_heading": "matmul_tiles",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles",
+          "similarity": 0.7450856566429138
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#new-compute-kernel-fused-bias-addition-and-activation-functions::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "New Compute Kernel: Fused Bias Addition and Activation Functions",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#new-compute-kernel-fused-bias-addition-and-activation-functions",
+          "similarity": 0.7449699640274048
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#compute-kernel-code::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Compute Kernel Code",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#compute-kernel-code",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7476227879524231,
+          "distance": 0.2523772120475769,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/examples/matmul_single_core.html#the-compute-kernel::3",
+          "page_title": "Matmul (Single Core)",
+          "section_heading": "The compute kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_single_core.html#the-compute-kernel",
+          "category": "compute_apis",
+          "similarity": 0.7461805939674377,
+          "distance": 0.25381940603256226,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles::1",
+          "page_title": "matmul_tiles",
+          "section_heading": "matmul_tiles",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles",
+          "category": "compute_apis",
+          "similarity": 0.7450856566429138,
+          "distance": 0.2549143433570862,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#new-compute-kernel-fused-bias-addition-and-activation-functions::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "New Compute Kernel: Fused Bias Addition and Activation Functions",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#new-compute-kernel-fused-bias-addition-and-activation-functions",
+          "category": "data_movement_noc",
+          "similarity": 0.7449699640274048,
+          "distance": 0.2550300359725952,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Reader Kernel Code",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7438730001449585,
+          "distance": 0.2561269998550415,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1701,
+        "cached_input_tokens": 0,
+        "output_tokens": 132,
+        "reasoning_tokens": 64,
+        "total_tokens": 1833,
+        "cost_usd": 0.00023610000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 175.2,
+        "search": 6.9,
+        "generate": 1136.3,
+        "total": 1318.6
+      }
+    },
+    {
+      "id": "q44",
+      "type": "out_of_scope",
+      "question": "How do I transpose a tile with transpose_tile?",
+      "expected_pages": [],
+      "reference_answer": "Say the indexed documentation does not cover it (the transpose_tile page is not indexed).",
+      "status": "not_covered",
+      "answer": "The documentation provided does not cover this: it does not explain `transpose_tile` or how to use it. The excerpts describe converting between tiled and row-major layouts, but not transposing a tile [S2][S4].",
+      "citations": [
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::1",
+          "page_title": "Tiles",
+          "section_heading": "Conversion between tiles and row-major format",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format",
+          "similarity": 0.750971794128418
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::0",
+          "page_title": "Tiles",
+          "section_heading": "Conversion between tiles and row-major format",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format",
+          "similarity": 0.7240699529647827
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::2",
+          "page_title": "Tiles",
+          "section_heading": "Internal structure of a Tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7596383690834045,
+          "distance": 0.24036163091659546,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::1",
+          "page_title": "Tiles",
+          "section_heading": "Conversion between tiles and row-major format",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format",
+          "category": "getting_started_programming_model",
+          "similarity": 0.750971794128418,
+          "distance": 0.24902820587158203,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::1",
+          "page_title": "Tiles",
+          "section_heading": "Internal structure of a Tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7485548853874207,
+          "distance": 0.25144511461257935,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::0",
+          "page_title": "Tiles",
+          "section_heading": "Conversion between tiles and row-major format",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7240699529647827,
+          "distance": 0.2759300470352173,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#exercise-1-tiled-matrix-multiplication::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Exercise 1: Tiled Matrix Multiplication",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#exercise-1-tiled-matrix-multiplication",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7172433137893677,
+          "distance": 0.2827566862106323,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2040,
+        "cached_input_tokens": 0,
+        "output_tokens": 147,
+        "reasoning_tokens": 95,
+        "total_tokens": 2187,
+        "cost_usd": 0.0002775,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 150.1,
+        "search": 8.3,
+        "generate": 1681.9,
+        "total": 1840.6
+      }
+    },
+    {
+      "id": "q45",
+      "type": "out_of_scope",
+      "question": "How much does a Tenstorrent Wormhole card cost?",
+      "expected_pages": [],
+      "reference_answer": "Say the documentation does not cover pricing.",
+      "status": "not_covered",
+      "answer": "The documentation provided does not cover this. The excerpts describe Wormhole’s memory configuration and architecture, but do not state the card’s cost. [S1][S2]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#dram-tiles::0",
+          "page_title": "Memory from a kernel developer’s perspective",
+          "section_heading": "DRAM tiles",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/memory_for_kernel_developers.html#dram-tiles",
+          "similarity": 0.6906635761260986
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#introduction-to-tenstorrent-architecture::0",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Introduction to Tenstorrent Architecture",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#introduction-to-tenstorrent-architecture",
+          "similarity": 0.6793798208236694
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#dram-tiles::0",
+          "page_title": "Memory from a kernel developer’s perspective",
+          "section_heading": "DRAM tiles",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/memory_for_kernel_developers.html#dram-tiles",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6906635761260986,
+          "distance": 0.30933642387390137,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#introduction-to-tenstorrent-architecture::0",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Introduction to Tenstorrent Architecture",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#introduction-to-tenstorrent-architecture",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6793798208236694,
+          "distance": 0.32062017917633057,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#lock-step-allocation::0",
+          "page_title": "Memory from a kernel developer’s perspective",
+          "section_heading": "Lock step allocation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/memory_for_kernel_developers.html#lock-step-allocation",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6600158214569092,
+          "distance": 0.3399841785430908,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#introduction-to-tenstorrent-architecture::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Introduction to Tenstorrent Architecture",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#introduction-to-tenstorrent-architecture",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6592403650283813,
+          "distance": 0.34075963497161865,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#tile-based-architecture::0",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Tile-Based Architecture",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#tile-based-architecture",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6521269083023071,
+          "distance": 0.34787309169769287,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1698,
+        "cached_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_tokens": 0,
+        "total_tokens": 1737,
+        "cost_usd": 0.00018930000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 257.5,
+        "search": 9.8,
+        "generate": 697.4,
+        "total": 964.9
+      }
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "How is a 32x32 tile stored in memory?",
+      "expected_pages": [
+        "Tiles"
+      ],
+      "reference_answer": "It is split into four 16x16 faces; each face is stored as a contiguous block and the faces are laid out one after another.",
+      "status": "answered",
+      "answer": "A common 32×32 tile is stored as four contiguous 16×16 faces, arranged sequentially in memory. For a bfloat16 tile starting at `0x1000`, the faces start at `0x1000`, `0x1200`, `0x1400`, and `0x1600`. Other face layouts are possible, but this is the most common, well-supported configuration. [S2]",
+      "citations": [
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::0",
+          "page_title": "Tiles",
+          "section_heading": "Internal structure of a Tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile",
+          "similarity": 0.8457467555999756
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#memory-layout-and-tiling::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Memory Layout and Tiling",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#memory-layout-and-tiling",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8481665849685669,
+          "distance": 0.1518334150314331,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::0",
+          "page_title": "Tiles",
+          "section_heading": "Internal structure of a Tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8457467555999756,
+          "distance": 0.15425324440002441,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#memory-layout-and-tiling::0",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Memory Layout and Tiling",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#memory-layout-and-tiling",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8255890011787415,
+          "distance": 0.17441099882125854,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#tiles::0",
+          "page_title": "Tiles",
+          "section_heading": "Tiles",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#tiles",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8044902682304382,
+          "distance": 0.19550973176956177,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#interleaved-memory::1",
+          "page_title": "Memory from a kernel developer’s perspective",
+          "section_heading": "Interleaved memory",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/memory_for_kernel_developers.html#interleaved-memory",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7722477316856384,
+          "distance": 0.22775226831436157,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1943,
+        "cached_input_tokens": 0,
+        "output_tokens": 156,
+        "reasoning_tokens": 62,
+        "total_tokens": 2099,
+        "cost_usd": 0.0002723,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 132.7,
+        "search": 8.3,
+        "generate": 1515.7,
+        "total": 1656.9
+      }
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "Why does matmul need compute_kernel_hw_startup with SrcOrder::Reverse?",
+      "expected_pages": [
+        "matmul_tiles"
+      ],
+      "reference_answer": "Because matmul maps in0 to SrcB and in1 to SrcA, the reverse of other operations.",
+      "status": "answered",
+      "answer": "Matmul uses `SrcOrder::Reverse` because it maps `in0` to `SrcB` and `in1` to `SrcA`, unlike other operations. Startup programs per-source state based on that mapping, so its source order must match matmul’s operand mapping. [S1][S4]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_block.html#matmul-block::0",
+          "page_title": "matmul_block",
+          "section_heading": "matmul_block",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_block.html#matmul-block",
+          "similarity": 0.848901629447937
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup::0",
+          "page_title": "compute_kernel_hw_startup",
+          "section_heading": "compute_kernel_hw_startup",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup",
+          "similarity": 0.7954384088516235
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_block.html#matmul-block::0",
+          "page_title": "matmul_block",
+          "section_heading": "matmul_block",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_block.html#matmul-block",
+          "category": "compute_apis",
+          "similarity": 0.848901629447937,
+          "distance": 0.151098370552063,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles::0",
+          "page_title": "matmul_tiles",
+          "section_heading": "matmul_tiles",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles",
+          "category": "compute_apis",
+          "similarity": 0.8437627553939819,
+          "distance": 0.15623724460601807,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup::1",
+          "page_title": "compute_kernel_hw_startup",
+          "section_heading": "compute_kernel_hw_startup",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup",
+          "category": "compute_apis",
+          "similarity": 0.7993801832199097,
+          "distance": 0.20061981678009033,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup::0",
+          "page_title": "compute_kernel_hw_startup",
+          "section_heading": "compute_kernel_hw_startup",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup",
+          "category": "compute_apis",
+          "similarity": 0.7954384088516235,
+          "distance": 0.20456159114837646,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/matmul_single_core.html#the-compute-kernel::3",
+          "page_title": "Matmul (Single Core)",
+          "section_heading": "The compute kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_single_core.html#the-compute-kernel",
+          "category": "compute_apis",
+          "similarity": 0.792921781539917,
+          "distance": 0.207078218460083,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1821,
+        "cached_input_tokens": 0,
+        "output_tokens": 68,
+        "reasoning_tokens": 0,
+        "total_tokens": 1889,
+        "cost_usd": 0.00021610000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 141.2,
+        "search": 7.1,
+        "generate": 846.6,
+        "total": 995.1
+      }
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "How many semaphores can each core have?",
+      "expected_pages": [
+        "CreateSemaphore"
+      ],
+      "reference_answer": "Up to eight 4-byte semaphores per core, aligned to L1_ALIGNMENT.",
+      "status": "answered",
+      "answer": "Each core can have up to eight semaphores, each 4 bytes and aligned to `L1_ALIGNMENT`.[S2]",
+      "citations": [
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CreateSemaphore.html#createsemaphore::0",
+          "page_title": "CreateSemaphore",
+          "section_heading": "CreateSemaphore",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CreateSemaphore.html#createsemaphore",
+          "similarity": 0.7279044389724731
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#semaphores::0",
+          "page_title": "Data Multicasting in matmul_multicore_reuse_mcast",
+          "section_heading": "Semaphores",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html#semaphores",
+          "category": "data_movement_noc",
+          "similarity": 0.7412861585617065,
+          "distance": 0.25871384143829346,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CreateSemaphore.html#createsemaphore::0",
+          "page_title": "CreateSemaphore",
+          "section_heading": "CreateSemaphore",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CreateSemaphore.html#createsemaphore",
+          "category": "host_apis",
+          "similarity": 0.7279044389724731,
+          "distance": 0.27209556102752686,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#semaphore::0",
+          "page_title": "Device 2.0 Data Movement API Migration Guide",
+          "section_heading": "`Semaphore`",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#semaphore",
+          "category": "data_movement_noc",
+          "similarity": 0.7025763988494873,
+          "distance": 0.2974236011505127,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/get_semaphore.html#get-semaphore::0",
+          "page_title": "get_semaphore",
+          "section_heading": "get_semaphore",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_semaphore.html#get-semaphore",
+          "category": "data_movement_noc",
+          "similarity": 0.6858267784118652,
+          "distance": 0.31417322158813477,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set.html#noc-semaphore-set::0",
+          "page_title": "noc_semaphore_set",
+          "section_heading": "noc_semaphore_set",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set.html#noc-semaphore-set",
+          "category": "data_movement_noc",
+          "similarity": 0.6761848330497742,
+          "distance": 0.32381516695022583,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1104,
+        "cached_input_tokens": 0,
+        "output_tokens": 31,
+        "reasoning_tokens": 0,
+        "total_tokens": 1135,
+        "cost_usd": 0.0001259,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 118.2,
+        "search": 7.4,
+        "generate": 1212.8,
+        "total": 1338.6
+      }
+    }
+  ]
+}

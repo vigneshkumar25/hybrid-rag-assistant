@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-12-19T15:31:34+00:00",
+  "answers_file": "data/evaluation/results/answers_20261213T152948Z.json",
+  "grader_model": "gpt-5.4-mini",
+  "max_cost_usd": 0.15,
+  "grader_spent_usd": 0.019143,
+  "stopped": null,
+  "summary": {
+    "answerable_graded": 7,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.676,
+    "context_precision": 0.662,
+    "context_recall": 0.619,
+    "correct": 3,
+    "partly": 2,
+    "incorrect": 2,
+    "wrongly_refused": [
+      "q38"
+    ],
+    "with_unsupported_claims": [],
+    "cites_expected_page": 2,
+    "out_of_scope_refused": "0/0",
+    "correct_ci95": [
+      0.158,
+      0.75
+    ],
+    "answer_latency_ms_p50": 1657,
+    "answer_latency_ms_p95": 4763,
+    "answer_cost_usd_mean": 0.000253
+  },
+  "per_question": [
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "How does a kernel read a per-core runtime argument?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8913995623588562,
+      "context_precision": 0.8875,
+      "context_recall": 1.0,
+      "correctness": "partly",
+      "correctness_reason": "The answer captures the read mechanism and per-core variation, but it omits that the value is the unique per-core runtime argument set by the host with SetRuntimeArgs.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 3163.8,
+      "answer_cost_usd": 0.00023180000000000002,
+      "grader_tokens": {
+        "input": 2041,
+        "output": 256
+      },
+      "grader_cost_usd": 0.002683
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "How do I asynchronously read data from DRAM into L1 in a kernel?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7950756549835205,
+      "context_precision": 0.75,
+      "context_recall": 0.3333333333333333,
+      "correctness": "partly",
+      "correctness_reason": "The answer mentions asynchronous reads and the barrier, but it misses the specific `noc_async_read(src_noc_addr, dst_local_l1_addr, size)` call and `get_noc_addr` source encoding from the reference.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "Call noc_async_read(src_noc_addr, dst_local_l1_addr, size),",
+        "with the source encoded by get_noc_addr,"
+      ],
+      "answer_latency_ms": 5449.0,
+      "answer_cost_usd": 0.000387,
+      "grader_tokens": {
+        "input": 1791,
+        "output": 410
+      },
+      "grader_cost_usd": 0.003188
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "How do I send the same data to a rectangular grid of cores?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6533253788948059,
+      "context_precision": 1.0,
+      "context_recall": 0.0,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer describes a matmul dataflow scheme, but it does not answer the question about the multicast API call used to send the same data to a rectangular grid of cores.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "Use noc_async_write_multicast(src_local_l1_addr, dst_noc_addr_multicast, size, num_dests, ...),",
+        "which writes from local L1 to a rectangle of destination cores."
+      ],
+      "answer_latency_ms": 2546.8,
+      "answer_cost_usd": 0.0003328,
+      "grader_tokens": {
+        "input": 1822,
+        "output": 352
+      },
+      "grader_cost_usd": 0.00295
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "Which circular buffer calls do the producer and the consumer make?",
+      "status": "not_covered",
+      "refused": true,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "correctness": "incorrect",
+      "correctness_reason": "The answer refuses to answer, while the reference gives the specific producer and consumer circular-buffer calls.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [
+        "Producer: cb_reserve_back, write the tiles, cb_push_back.",
+        "Consumer: cb_wait_front, read the tiles, cb_pop_front."
+      ],
+      "answer_latency_ms": 1634.0,
+      "answer_cost_usd": 0.0002075,
+      "grader_tokens": {
+        "input": 1779,
+        "output": 268
+      },
+      "grader_cost_usd": 0.00254
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "How is a 32x32 tile stored in memory?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7750251293182373,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the reference by stating that a 32x32 tile is split into four 16x16 contiguous faces laid out sequentially in memory.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1656.9,
+      "answer_cost_usd": 0.0002723,
+      "grader_tokens": {
+        "input": 2225,
+        "output": 344
+      },
+      "grader_cost_usd": 0.003217
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "Why does matmul need compute_kernel_hw_startup with SrcOrder::Reverse?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7588345408439636,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer states the same key reason as the reference and is supported by the excerpts.",
+      "cites_expected_page": false,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 995.1,
+      "answer_cost_usd": 0.00021610000000000002,
+      "grader_tokens": {
+        "input": 2072,
+        "output": 244
+      },
+      "grader_cost_usd": 0.002652
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "How many semaphores can each core have?",
+      "status": "answered",
+      "refused": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8550360798835754,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "correctness": "correct",
+      "correctness_reason": "The answer matches the excerpt and the reference answer exactly.",
+      "cites_expected_page": true,
+      "unsupported_claims": [],
+      "missing_from_context": [],
+      "answer_latency_ms": 1338.6,
+      "answer_cost_usd": 0.0001259,
+      "grader_tokens": {
+        "input": 1314,
+        "output": 206
+      },
+      "grader_cost_usd": 0.001912
+    }
+  ]
+}

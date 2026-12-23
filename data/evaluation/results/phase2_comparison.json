@@ -1,0 +1,172 @@
+{
+  "source_files": {
+    "compare": "data/evaluation/results/compare_20261219T155313Z.json",
+    "dense": [
+      "data/evaluation/results/answers_20261219T153337Z.json",
+      "data/evaluation/results/grades_20261219T153503Z.json"
+    ],
+    "bm25": [
+      "data/evaluation/results/answers_20261219T160721Z_bm25.json",
+      "data/evaluation/results/grades_20261219T161106Z_bm25.json"
+    ],
+    "hybrid": [
+      "data/evaluation/results/answers_20261219T160912Z_hybrid.json",
+      "data/evaluation/results/grades_20261219T161258Z_hybrid.json"
+    ]
+  },
+  "modes": {
+    "dense": {
+      "retrieval": {
+        "hit@1": 0.75,
+        "hit@5": 0.9,
+        "mrr@10": 0.825,
+        "recall@5": 0.875,
+        "recall@10": 0.887,
+        "precision@5": 0.44,
+        "precision@10": 0.315,
+        "ndcg@5": 0.825,
+        "ndcg@10": 0.83,
+        "answer@5": 0.925
+      },
+      "retrieval_ms_p50": 4.6,
+      "retrieval_ms_p95": 5.1,
+      "answers": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.786,
+        "context_precision": 0.886,
+        "context_recall": 0.852,
+        "correct": 23,
+        "partly": 13,
+        "incorrect": 4,
+        "cites_expected_page": 35,
+        "with_unsupported_claims": []
+      },
+      "refused_out_of_scope": "5/5",
+      "wrongly_refused": [
+        "q03",
+        "q38"
+      ],
+      "latency_ms": {
+        "search": {
+          "n": 45,
+          "p50": 10.3,
+          "p95": 11.3,
+          "max": 13.5,
+          "mean": 8.9
+        },
+        "total": {
+          "n": 45,
+          "p50": 1330.9,
+          "p95": 3089.2,
+          "max": 3745.5,
+          "mean": 1614.7
+        }
+      },
+      "cost_usd_mean": 0.000224
+    },
+    "bm25": {
+      "retrieval": {
+        "hit@1": 0.875,
+        "hit@5": 0.925,
+        "mrr@10": 0.897,
+        "recall@5": 0.9,
+        "recall@10": 0.925,
+        "precision@5": 0.47,
+        "precision@10": 0.343,
+        "ndcg@5": 0.882,
+        "ndcg@10": 0.89,
+        "answer@5": 0.925
+      },
+      "retrieval_ms_p50": 0.8,
+      "retrieval_ms_p95": 1.3,
+      "answers": {
+        "faithfulness": 0.972,
+        "answer_relevancy": 0.758,
+        "context_precision": 0.867,
+        "context_recall": 0.881,
+        "correct": 26,
+        "partly": 11,
+        "incorrect": 3,
+        "cites_expected_page": 36,
+        "with_unsupported_claims": [
+          "q02",
+          "q21",
+          "q26",
+          "q29",
+          "q37"
+        ]
+      },
+      "refused_out_of_scope": "4/5",
+      "wrongly_refused": [
+        "q01",
+        "q28"
+      ],
+      "latency_ms": {
+        "search": {
+          "n": 45,
+          "p50": 4.2,
+          "p95": 5.8,
+          "max": 6.4,
+          "mean": 4.0
+        },
+        "total": {
+          "n": 45,
+          "p50": 1493.0,
+          "p95": 3412.6,
+          "max": 4885.4,
+          "mean": 1851.0
+        }
+      },
+      "cost_usd_mean": 0.000228
+    },
+    "hybrid": {
+      "retrieval": {
+        "hit@1": 0.8,
+        "hit@5": 0.875,
+        "mrr@10": 0.84,
+        "recall@5": 0.85,
+        "recall@10": 0.887,
+        "precision@5": 0.465,
+        "precision@10": 0.338,
+        "ndcg@5": 0.823,
+        "ndcg@10": 0.837,
+        "answer@5": 0.9
+      },
+      "retrieval_ms_p50": 8.2,
+      "retrieval_ms_p95": 12.8,
+      "answers": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.769,
+        "context_precision": 0.823,
+        "context_recall": 0.833,
+        "correct": 23,
+        "partly": 15,
+        "incorrect": 2,
+        "cites_expected_page": 34,
+        "with_unsupported_claims": [
+          "q14"
+        ]
+      },
+      "refused_out_of_scope": "5/5",
+      "wrongly_refused": [],
+      "latency_ms": {
+        "search": {
+          "n": 45,
+          "p50": 36.1,
+          "p95": 39.7,
+          "max": 51.6,
+          "mean": 36.7
+        },
+        "total": {
+          "n": 45,
+          "p50": 1364.9,
+          "p95": 3200.7,
+          "max": 4397.2,
+          "mean": 1711.0
+        }
+      },
+      "cost_usd_mean": 0.000225
+    }
+  },
+  "generated_at": "2026-12-22T15:24:00+00:00"
+}

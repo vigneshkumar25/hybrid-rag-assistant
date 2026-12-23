@@ -1,0 +1,13 @@
+{
+  "notes": [
+    "Cross-encoder reranker (B). Used only when rerank_candidates in config/rag.json is above 0.",
+    "model_revision pins the exact model files; weights are loaded as safetensors, never with remote code; runs locally on the CPU.",
+    "max_length: tokens per (question, chunk) pair; longer pairs are truncated by the model.",
+    "Model choice: see docs/reranking.md (bake-off of MiniLM-L6 and gte-ModernBERT)."
+  ],
+  "model_name": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "max_length": 512,
+  "batch_size": 16,
+  "device": "cpu"
+}

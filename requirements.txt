@@ -1,0 +1,44 @@
+# Runtime dependencies. Direct dependencies pinned to exact versions
+# (update one at a time, then re-run the tests).
+# Added milestone by milestone; each line notes where it is first needed.
+#
+# Every transitive package is locked by constraints.txt (D-023); keep this line:
+-c constraints.txt
+
+# M1+: HTTP client for discovery and crawling (also used by the OpenAI SDK).
+httpx==0.29.0
+# M1+: HTML parsing.
+beautifulsoup4==4.15.0
+lxml==6.2.1
+# M4+: the embedding model's tokenizer; chunk sizes are measured in model tokens.
+# Pulls huggingface-hub, which downloads tokenizer.json once (pinned revision) and caches it.
+# If this pin changes, re-run the chunker and confirm that no chunk changed. Compatible with
+# transformers 5.24.1 below (checked in M5: pip check clean; 0 token-count mismatches).
+tokenizers==0.23.3
+# M5+: local embedding model (BAAI/bge-small-en-v1.5) through Sentence Transformers. Runs on
+# CPU; no external embedding API. On Linux the default torch wheel pulls NVIDIA CUDA
+# packages; install torch from https://download.pytorch.org/whl/cpu first to avoid them.
+sentence-transformers==6.3.0
+torch==2.15.0
+# A dependency of sentence-transformers, pinned directly: 5.25.0 and later require the
+# `kernels` package and its native extension, which this project does not need. 5.24.1 is
+# the newest version without that requirement.
+transformers==5.24.1
+# M5+: vectors and the embedding store (also a dependency of sentence-transformers).
+numpy==2.5.5
+# M6+: vector database, embedded mode (PersistentClient, storage/chroma). Telemetry is turned
+# off in code; no embedding function is configured (vectors come from M5). Its 17 native
+# dependencies were import-tested in a scratch venv first.
+chromadb==1.5.9
+# M7+: answer generation with the official OpenAI SDK (Responses API). Backend only; the key
+# comes from the server environment (.env locally) and never reaches the frontend.
+openai==3.66.0
+# M8+: backend API, server and settings (pydantic-settings reads .env through python-dotenv).
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+# M9+: chat frontend. It talks to the backend over HTTP and holds no OpenAI key.
+streamlit==1.68.0
+# Phase 2: BM25 keyword (sparse) retrieval, pure Python (numpy only).
+rank-bm25==0.2.2

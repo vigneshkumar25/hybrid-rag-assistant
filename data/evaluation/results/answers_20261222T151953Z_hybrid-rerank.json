@@ -1,0 +1,1653 @@
+{
+  "generated_at": "2026-12-22T15:19:53+00:00",
+  "model": "gpt-6-luna",
+  "retrieval_mode": "hybrid+rerank",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c44 (blended with first-stage order, k=60)",
+  "index_records": 850,
+  "max_cost_usd": 0.006,
+  "spent_usd": 0.004033,
+  "stopped": null,
+  "answers": [
+    {
+      "id": "q48",
+      "type": "single",
+      "question": "How do I apply ReLU to a tile in a compute kernel?",
+      "expected_pages": [
+        "relu_tile"
+      ],
+      "reference_answer": "Call relu_tile_init(), then relu_tile(idst) on a tile in the DST register; it sets negative elements to 0. DST must be acquired (tile_regs_acquire); the call is blocking and compute-engine only. relu_max_tile/relu_min_tile and int32 variants also exist.",
+      "status": "answered",
+      "answer": "Use `relu_tile_init()` and call `relu_tile(idst)` for the tile’s index in the DST register buffer:\n\n```cpp\nckernel::relu_tile_init();\nckernel::relu_tile(idst);\n```\n\n`relu_tile` applies ReLU element-wise. The DST register buffer must be acquired with `tile_regs_acquire`; the call is blocking and available only on the compute engine. [S1]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-tile::0",
+          "page_title": "relu_tile",
+          "section_heading": "relu_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-tile",
+          "similarity": 0.8424715995788574
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-tile::0",
+          "page_title": "relu_tile",
+          "section_heading": "relu_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-tile",
+          "category": "compute_apis",
+          "similarity": 0.8424715995788574,
+          "distance": 0.15752840042114258,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#leaky-relu-tile::0",
+          "page_title": "relu_tile",
+          "section_heading": "leaky_relu_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html#leaky-relu-tile",
+          "category": "compute_apis",
+          "similarity": 0.8069095015525818,
+          "distance": 0.1930904984474182,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-min-tile::0",
+          "page_title": "relu_tile",
+          "section_heading": "relu_min_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-min-tile",
+          "category": "compute_apis",
+          "similarity": 0.8178849220275879,
+          "distance": 0.1821150779724121,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-max-tile::0",
+          "page_title": "relu_tile",
+          "section_heading": "relu_max_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-max-tile",
+          "category": "compute_apis",
+          "similarity": 0.8040188550949097,
+          "distance": 0.19598114490509033,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/silu_tile.html#silu-tile::0",
+          "page_title": "silu_tile",
+          "section_heading": "silu_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/silu_tile.html#silu-tile",
+          "category": "compute_apis",
+          "similarity": 0.7469539046287537,
+          "distance": 0.25304609537124634,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1372,
+        "cached_input_tokens": 0,
+        "output_tokens": 349,
+        "reasoning_tokens": 258,
+        "total_tokens": 1721,
+        "cost_usd": 0.00031170000000000004,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 31.5,
+        "search": 18.3,
+        "rerank": 846.4,
+        "generate": 5689.5,
+        "total": 6586.1
+      }
+    },
+    {
+      "id": "q49",
+      "type": "single",
+      "question": "Which compute API takes the element-wise square root of a tile, and does it have a fast approximation option?",
+      "expected_pages": [
+        "sqrt_tile"
+      ],
+      "reference_answer": "sqrt_tile(idst) after sqrt_tile_init(), on a tile in the acquired DST register. Its template parameter FAST_APPROX (default false) selects the fast approximation.",
+      "status": "answered",
+      "answer": "`ckernel::sqrt_tile(uint32_t idst)` performs an element-wise square root on each tile element in the DST register. It has a `FAST_APPROX` template option, defaulting to `false`. [S1]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/sqrt_tile.html#sqrt-tile::0",
+          "page_title": "sqrt_tile",
+          "section_heading": "sqrt_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sqrt_tile.html#sqrt-tile",
+          "similarity": 0.7882296442985535
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/sqrt_tile.html#sqrt-tile::0",
+          "page_title": "sqrt_tile",
+          "section_heading": "sqrt_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sqrt_tile.html#sqrt-tile",
+          "category": "compute_apis",
+          "similarity": 0.7882296442985535,
+          "distance": 0.21177035570144653,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/square_tile.html#square-tile::0",
+          "page_title": "square_tile",
+          "section_heading": "square_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/square_tile.html#square-tile",
+          "category": "compute_apis",
+          "similarity": 0.7608519196510315,
+          "distance": 0.2391480803489685,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/erf_tile.html#erf-tile::0",
+          "page_title": "erf_tile",
+          "section_heading": "erf_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erf_tile.html#erf-tile",
+          "category": "compute_apis",
+          "similarity": 0.7479531764984131,
+          "distance": 0.2520468235015869,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/gelu_tile.html#gelu-tile::0",
+          "page_title": "gelu_tile",
+          "section_heading": "gelu_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gelu_tile.html#gelu-tile",
+          "category": "compute_apis",
+          "similarity": 0.7526072263717651,
+          "distance": 0.24739277362823486,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/recip_tile.html#recip-tile::1",
+          "page_title": "recip_tile",
+          "section_heading": "recip_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/recip_tile.html#recip-tile",
+          "category": "compute_apis",
+          "similarity": 0.7235553860664368,
+          "distance": 0.27644461393356323,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1372,
+        "cached_input_tokens": 0,
+        "output_tokens": 52,
+        "reasoning_tokens": 0,
+        "total_tokens": 1424,
+        "cost_usd": 0.0001632,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 24.8,
+        "search": 17.8,
+        "rerank": 752.8,
+        "generate": 1152.7,
+        "total": 1948.5
+      }
+    },
+    {
+      "id": "q50",
+      "type": "single",
+      "question": "How can I clamp every element of a tile between a minimum and a maximum value in a compute kernel?",
+      "expected_pages": [
+        "clamp_tile"
+      ],
+      "reference_answer": "Call clamp_tile_init(), then clamp_tile(idst, param0, param1), where param0 is the min and param1 the max; it works on a tile in the acquired DST register (float).",
+      "status": "answered",
+      "answer": "In a compute kernel, acquire the DST register buffer, initialize the clamp operation, then apply it to the tile:\n\n```cpp\nckernel::clamp_tile_init();\nckernel::clamp_tile(idst, min_value, max_value);\n```\n\n`clamp_tile` clamps each float element in the DST tile at `idst` between the supplied minimum and maximum. It is blocking and available only on the compute engine. [S1]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/clamp_tile.html#clamp-tile::0",
+          "page_title": "clamp_tile",
+          "section_heading": "clamp_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/clamp_tile.html#clamp-tile",
+          "similarity": 0.7866709232330322
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/clamp_tile.html#clamp-tile::0",
+          "page_title": "clamp_tile",
+          "section_heading": "clamp_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/clamp_tile.html#clamp-tile",
+          "category": "compute_apis",
+          "similarity": 0.7866709232330322,
+          "distance": 0.21332907676696777,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#library::6",
+          "page_title": "Low Level Kernels",
+          "section_heading": "Library",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/sfpu/llk.html#library",
+          "category": "compute_apis",
+          "similarity": 0.7137892246246338,
+          "distance": 0.2862107753753662,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/binary_min_tile.html#binary-min-tile::1",
+          "page_title": "binary_min_tile",
+          "section_heading": "binary_min_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_min_tile.html#binary-min-tile",
+          "category": "compute_apis",
+          "similarity": 0.706817626953125,
+          "distance": 0.293182373046875,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/binary_min_tile.html#binary-min-tile::0",
+          "page_title": "binary_min_tile",
+          "section_heading": "binary_min_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_min_tile.html#binary-min-tile",
+          "category": "compute_apis",
+          "similarity": 0.7260661125183105,
+          "distance": 0.27393388748168945,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/exp_tile.html#exp-tile::1",
+          "page_title": "exp_tile",
+          "section_heading": "exp_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/exp_tile.html#exp-tile",
+          "category": "compute_apis",
+          "similarity": 0.7132055759429932,
+          "distance": 0.28679442405700684,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1496,
+        "cached_input_tokens": 0,
+        "output_tokens": 467,
+        "reasoning_tokens": 370,
+        "total_tokens": 1963,
+        "cost_usd": 0.00038310000000000004,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 18.6,
+        "search": 17.5,
+        "rerank": 661.8,
+        "generate": 3857.7,
+        "total": 4556.0
+      }
+    },
+    {
+      "id": "q51",
+      "type": "single",
+      "question": "Can typecast_tile convert Float32 to Int32, and what does the Dest register need for that?",
+      "expected_pages": [
+        "typecast_tile"
+      ],
+      "reference_answer": "Yes, Float32 <-> Int32 is a supported typecast (typecast_tile<IN_DTYPE, OUT_DTYPE>(idst) after typecast_tile_init). For UInt32, Int32 or Float32 input or output, Dest must be in 32 bit mode.",
+      "status": "answered",
+      "answer": "Yes. `typecast_tile` supports Float32 ↔ Int32, including Float32 to Int32 [S2]. The Dest register must be in 32-bit mode when the input or output is Int32 or Float32 [S1].",
+      "citations": [
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::0",
+          "page_title": "typecast_tile",
+          "section_heading": "typecast_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile",
+          "similarity": 0.8118106722831726
+        },
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::1",
+          "page_title": "typecast_tile",
+          "section_heading": "typecast_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile",
+          "similarity": 0.8436160087585449
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::1",
+          "page_title": "typecast_tile",
+          "section_heading": "typecast_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile",
+          "category": "compute_apis",
+          "similarity": 0.8436160087585449,
+          "distance": 0.15638399124145508,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::0",
+          "page_title": "typecast_tile",
+          "section_heading": "typecast_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile",
+          "category": "compute_apis",
+          "similarity": 0.8118106722831726,
+          "distance": 0.1881893277168274,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::2",
+          "page_title": "typecast_tile",
+          "section_heading": "typecast_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile",
+          "category": "compute_apis",
+          "similarity": 0.8331124186515808,
+          "distance": 0.1668875813484192,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/binary_max_tile.html#binary-max-tile::1",
+          "page_title": "binary_max_tile",
+          "section_heading": "binary_max_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_max_tile.html#binary-max-tile",
+          "category": "compute_apis",
+          "similarity": 0.7749115824699402,
+          "distance": 0.22508841753005981,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/binary_shift_tile.html#right-shift::0",
+          "page_title": "binary_shift_tile",
+          "section_heading": "Right Shift",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_shift_tile.html#right-shift",
+          "category": "compute_apis",
+          "similarity": 0.7632502317428589,
+          "distance": 0.2367497682571411,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1813,
+        "cached_input_tokens": 0,
+        "output_tokens": 112,
+        "reasoning_tokens": 56,
+        "total_tokens": 1925,
+        "cost_usd": 0.00023730000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 51.6,
+        "search": 32.9,
+        "rerank": 804.7,
+        "generate": 1461.5,
+        "total": 2351.3
+      }
+    },
+    {
+      "id": "q52",
+      "type": "single",
+      "question": "How do I choose element-wise between two tiles based on a condition tile, like a where operation?",
+      "expected_pages": [
+        "where_tile"
+      ],
+      "reference_answer": "where_tile_init(), then where_tile<data_format>(idst0, idst1, idst2, odst): idst0 is the condition, idst1 and idst2 the two operands, and the result overwrites odst in DST (which must be acquired).",
+      "status": "not_covered",
+      "answer": "The documentation provided does not cover this. It describes bitwise operations between a tile and an immediate scalar, plus rounding operations, but does not document choosing elements between two tiles based on a condition tile [S1][S2][S3][S4][S5].",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/bitwise_or_tile.html#bitwise-or-tile::0",
+          "page_title": "bitwise_or_tile",
+          "section_heading": "bitwise_or_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_or_tile.html#bitwise-or-tile",
+          "similarity": 0.685856819152832
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/bitwise_and_tile.html#bitwise-and-tile::0",
+          "page_title": "bitwise_and_tile",
+          "section_heading": "bitwise_and_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_and_tile.html#bitwise-and-tile",
+          "similarity": 0.6798760890960693
+        },
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/bitwise_xor_tile.html#bitwise-xor-tile::0",
+          "page_title": "bitwise_xor_tile",
+          "section_heading": "bitwise_xor_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_xor_tile.html#bitwise-xor-tile",
+          "similarity": 0.6683351993560791
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/round_tile.html#ceil-tile::0",
+          "page_title": "Rounding operations",
+          "section_heading": "ceil_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/round_tile.html#ceil-tile",
+          "similarity": 0.6759591102600098
+        },
+        {
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/round_tile.html#round-tile::0",
+          "page_title": "Rounding operations",
+          "section_heading": "round_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/round_tile.html#round-tile",
+          "similarity": 0.6641536355018616
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/bitwise_or_tile.html#bitwise-or-tile::0",
+          "page_title": "bitwise_or_tile",
+          "section_heading": "bitwise_or_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_or_tile.html#bitwise-or-tile",
+          "category": "compute_apis",
+          "similarity": 0.685856819152832,
+          "distance": 0.31414318084716797,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/bitwise_and_tile.html#bitwise-and-tile::0",
+          "page_title": "bitwise_and_tile",
+          "section_heading": "bitwise_and_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_and_tile.html#bitwise-and-tile",
+          "category": "compute_apis",
+          "similarity": 0.6798760890960693,
+          "distance": 0.32012391090393066,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/bitwise_xor_tile.html#bitwise-xor-tile::0",
+          "page_title": "bitwise_xor_tile",
+          "section_heading": "bitwise_xor_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_xor_tile.html#bitwise-xor-tile",
+          "category": "compute_apis",
+          "similarity": 0.6683351993560791,
+          "distance": 0.3316648006439209,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/round_tile.html#ceil-tile::0",
+          "page_title": "Rounding operations",
+          "section_heading": "ceil_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/round_tile.html#ceil-tile",
+          "category": "compute_apis",
+          "similarity": 0.6759591102600098,
+          "distance": 0.32404088973999023,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/round_tile.html#round-tile::0",
+          "page_title": "Rounding operations",
+          "section_heading": "round_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/round_tile.html#round-tile",
+          "category": "compute_apis",
+          "similarity": 0.6641536355018616,
+          "distance": 0.3358463644981384,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1273,
+        "cached_input_tokens": 0,
+        "output_tokens": 148,
+        "reasoning_tokens": 87,
+        "total_tokens": 1421,
+        "cost_usd": 0.00020130000000000001,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 27.9,
+        "search": 15.6,
+        "rerank": 605.1,
+        "generate": 1628.1,
+        "total": 2277.1
+      }
+    },
+    {
+      "id": "q53",
+      "type": "single",
+      "question": "How do I multiply a tile by column 0 of another tile and accumulate the result into DST?",
+      "expected_pages": [
+        "mul_tiles_bcast"
+      ],
+      "reference_answer": "Initialize with mul_bcast_cols_init(icb0, icb1, acc_to_dest=true); each following mul_tiles_bcast_cols then computes DST[idst] += A * column 0 of B instead of overwriting.",
+      "status": "answered",
+      "answer": "Call `mul_bcast_cols_init` with the two operand circular buffers and `acc_to_dest = true`. The following `mul_tiles_bcast_cols` operation accumulates `A * column 0 of B` into its destination tile in DST rather than overwriting it. [S5]",
+      "citations": [
+        {
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast::0",
+          "page_title": "mul_tiles_bcast",
+          "section_heading": "mul_tiles_bcast",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast",
+          "similarity": 0.6970894932746887
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/cumsum_tile.html#cumsum-tile::1",
+          "page_title": "cumsum_tile",
+          "section_heading": "cumsum_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cumsum_tile.html#cumsum-tile",
+          "category": "compute_apis",
+          "similarity": 0.7211007475852966,
+          "distance": 0.27889925241470337,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/addcmul_tile.html#addcmul-tile::0",
+          "page_title": "addcmul_tile",
+          "section_heading": "addcmul_tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/addcmul_tile.html#addcmul-tile",
+          "category": "compute_apis",
+          "similarity": 0.721772313117981,
+          "distance": 0.27822768688201904,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#exercise-1-tiled-matrix-multiplication::1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Exercise 1: Tiled Matrix Multiplication",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#exercise-1-tiled-matrix-multiplication",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6976990699768066,
+          "distance": 0.30230093002319336,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/labs/matmul/lab2/lab2.html#blocked-matrix-multiplication-with-data-reuse-pseudocode::0",
+          "page_title": "Lab 2: Multi Core Matrix Multiplication",
+          "section_heading": "Blocked Matrix Multiplication with Data Reuse Pseudocode",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab2/lab2.html#blocked-matrix-multiplication-with-data-reuse-pseudocode",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6840320825576782,
+          "distance": 0.3159679174423218,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast::0",
+          "page_title": "mul_tiles_bcast",
+          "section_heading": "mul_tiles_bcast",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast",
+          "category": "compute_apis",
+          "similarity": 0.6970894932746887,
+          "distance": 0.3029105067253113,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2209,
+        "cached_input_tokens": 0,
+        "output_tokens": 249,
+        "reasoning_tokens": 184,
+        "total_tokens": 2458,
+        "cost_usd": 0.0003454,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 43.7,
+        "search": 29.6,
+        "rerank": 774.8,
+        "generate": 3994.3,
+        "total": 4842.7
+      }
+    },
+    {
+      "id": "q54",
+      "type": "single",
+      "question": "How do I convert row-major data in a circular buffer into tiles inside a compute kernel?",
+      "expected_pages": [
+        "tilize"
+      ],
+      "reference_answer": "Call tilize_init(icb, block, ocb) once at the beginning of the kernel, then tilize_block(icb, block, ocb) to tilize a block from the input CB into the output CB.",
+      "status": "not_covered",
+      "answer": "The documentation provided does not cover this. It describes `convert_layout` for converting aligned, tile-padded data in host memory, but not for converting row-major data from a circular buffer inside a compute kernel. [S5] It also says the reader places appropriate tiles in circular buffers in row-major order, without documenting an in-kernel conversion operation. [S1]",
+      "citations": [
+        {
+          "label": "S5",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::0",
+          "page_title": "Tiles",
+          "section_heading": "Conversion between tiles and row-major format",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format",
+          "similarity": 0.7767537832260132
+        },
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab2/lab2.html#exercise-2-multi-core-matrix-multiplication-with-data-reuse::3",
+          "page_title": "Lab 2: Multi Core Matrix Multiplication",
+          "section_heading": "Exercise 2: Multi Core Matrix Multiplication with Data Reuse",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab2/lab2.html#exercise-2-multi-core-matrix-multiplication-with-data-reuse",
+          "similarity": 0.7885746359825134
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab2/lab2.html#exercise-2-multi-core-matrix-multiplication-with-data-reuse::3",
+          "page_title": "Lab 2: Multi Core Matrix Multiplication",
+          "section_heading": "Exercise 2: Multi Core Matrix Multiplication with Data Reuse",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab2/lab2.html#exercise-2-multi-core-matrix-multiplication-with-data-reuse",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7885746359825134,
+          "distance": 0.21142536401748657,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::2",
+          "page_title": "Tiles",
+          "section_heading": "Internal structure of a Tile",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7771792411804199,
+          "distance": 0.22282075881958008,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/examples/matmul_single_core.html#the-reader-kernel::1",
+          "page_title": "Matmul (Single Core)",
+          "section_heading": "The reader kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_single_core.html#the-reader-kernel",
+          "category": "compute_apis",
+          "similarity": 0.7638754844665527,
+          "distance": 0.23612451553344727,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/examples/eltwise_binary.html#data-movement-and-compute-kernels::2",
+          "page_title": "Eltwise binary",
+          "section_heading": "Data movement and compute kernels",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_binary.html#data-movement-and-compute-kernels",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7578051090240479,
+          "distance": 0.24219489097595215,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::0",
+          "page_title": "Tiles",
+          "section_heading": "Conversion between tiles and row-major format",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7767537832260132,
+          "distance": 0.22324621677398682,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1934,
+        "cached_input_tokens": 0,
+        "output_tokens": 409,
+        "reasoning_tokens": 328,
+        "total_tokens": 2343,
+        "cost_usd": 0.00039789999999999997,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 22.7,
+        "search": 15.6,
+        "rerank": 836.5,
+        "generate": 3443.9,
+        "total": 4319.2
+      }
+    },
+    {
+      "id": "q55",
+      "type": "single",
+      "question": "Is there a read call for transfers small enough to fit in a single NoC packet?",
+      "expected_pages": [
+        "noc_async_read_one_packet"
+      ],
+      "reference_answer": "noc_async_read_one_packet(src_noc_addr, dst_local_l1_addr, size, ...) reads a single packet with size <= NOC_MAX_BURST_SIZE; otherwise it behaves like noc_async_read.",
+      "status": "answered",
+      "answer": "Yes. `noc_async_read_one_packet` initiates an asynchronous read for a single packet, with a transfer size no larger than `NOC_MAX_BURST_SIZE` [S1].",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html#noc-async-read-one-packet::0",
+          "page_title": "noc_async_read_one_packet",
+          "section_heading": "noc_async_read_one_packet",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html#noc-async-read-one-packet",
+          "similarity": 0.7776767015457153
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html#noc-async-read-one-packet::0",
+          "page_title": "noc_async_read_one_packet",
+          "section_heading": "noc_async_read_one_packet",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html#noc-async-read-one-packet",
+          "category": "data_movement_noc",
+          "similarity": 0.7776767015457153,
+          "distance": 0.22232329845428467,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_set_state.html#noc-async-read-one-packet-set-state::0",
+          "page_title": "noc_async_read_one_packet_set_state",
+          "section_heading": "noc_async_read_one_packet_set_state",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_set_state.html#noc-async-read-one-packet-set-state",
+          "category": "data_movement_noc",
+          "similarity": 0.7568113803863525,
+          "distance": 0.24318861961364746,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_with_state.html#noc-async-read-one-packet-with-state::0",
+          "page_title": "noc_async_read_one_packet_with_state",
+          "section_heading": "noc_async_read_one_packet_with_state",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_with_state.html#noc-async-read-one-packet-with-state",
+          "category": "data_movement_noc",
+          "similarity": 0.7445621490478516,
+          "distance": 0.25543785095214844,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet.html#noc-async-write-one-packet::0",
+          "page_title": "noc_async_write_one_packet",
+          "section_heading": "noc_async_write_one_packet",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet.html#noc-async-write-one-packet",
+          "category": "data_movement_noc",
+          "similarity": 0.7470846176147461,
+          "distance": 0.2529153823852539,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code::2",
+          "page_title": "Lab 1: Single Core Matrix Multiplication",
+          "section_heading": "Reader Kernel Code",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html#reader-kernel-code",
+          "category": "getting_started_programming_model",
+          "similarity": 0.6854332685470581,
+          "distance": 0.3145667314529419,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1414,
+        "cached_input_tokens": 0,
+        "output_tokens": 43,
+        "reasoning_tokens": 0,
+        "total_tokens": 1457,
+        "cost_usd": 0.0001629,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 23.8,
+        "search": 14.5,
+        "rerank": 793.0,
+        "generate": 902.6,
+        "total": 1734.3
+      }
+    },
+    {
+      "id": "q56",
+      "type": "single",
+      "question": "How can a kernel wait until a semaphore is at least a given value rather than exactly equal to it?",
+      "expected_pages": [
+        "noc_semaphore_wait_min"
+      ],
+      "reference_answer": "noc_semaphore_wait_min(sem_addr, val) blocks until the 4-byte semaphore in local L1 is equal to or greater than val.",
+      "status": "answered",
+      "answer": "Use `noc_semaphore_wait_min` with the semaphore’s local L1 address and the target value. It blocks until the semaphore is equal to or greater than that value. [S2]\n\n```cpp\nvoid noc_semaphore_wait_min(volatile uint32_t *sem_addr, uint32_t val)\n```\n\nThe `Semaphore` class also provides `sem.wait_min(value)` for waiting until a minimum value. [S3]",
+      "citations": [
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html#noc-semaphore-wait-min::0",
+          "page_title": "noc_semaphore_wait_min",
+          "section_heading": "noc_semaphore_wait_min",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html#noc-semaphore-wait-min",
+          "similarity": 0.7739028930664062
+        },
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#semaphore::0",
+          "page_title": "Device 2.0 Data Movement API Migration Guide",
+          "section_heading": "`Semaphore`",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#semaphore",
+          "similarity": 0.7707719802856445
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait.html#noc-semaphore-wait::0",
+          "page_title": "noc_semaphore_wait",
+          "section_heading": "noc_semaphore_wait",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait.html#noc-semaphore-wait",
+          "category": "data_movement_noc",
+          "similarity": 0.7810441851615906,
+          "distance": 0.21895581483840942,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html#noc-semaphore-wait-min::0",
+          "page_title": "noc_semaphore_wait_min",
+          "section_heading": "noc_semaphore_wait_min",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html#noc-semaphore-wait-min",
+          "category": "data_movement_noc",
+          "similarity": 0.7739028930664062,
+          "distance": 0.22609710693359375,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#semaphore::0",
+          "page_title": "Device 2.0 Data Movement API Migration Guide",
+          "section_heading": "`Semaphore`",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#semaphore",
+          "category": "data_movement_noc",
+          "similarity": 0.7707719802856445,
+          "distance": 0.22922801971435547,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::0",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "High-Level Multicast Protocol",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol",
+          "category": "getting_started_programming_model",
+          "similarity": 0.699042797088623,
+          "distance": 0.30095720291137695,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#semaphores-local-vs-remote-access::0",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "Semaphores: Local vs. Remote Access",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#semaphores-local-vs-remote-access",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7336466312408447,
+          "distance": 0.2663533687591553,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1275,
+        "cached_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_tokens": 49,
+        "total_tokens": 1418,
+        "cost_usd": 0.000199,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 43.8,
+        "search": 25.9,
+        "rerank": 703.2,
+        "generate": 1586.5,
+        "total": 2359.8
+      }
+    },
+    {
+      "id": "q57",
+      "type": "single",
+      "question": "How do I write a single 32-bit value to a register on another core without staging it in L1?",
+      "expected_pages": [
+        "noc_inline_dw_write"
+      ],
+      "reference_answer": "noc_inline_dw_write(addr, val, ...) asynchronously writes a 32-bit value to a 64-bit NOC address; the value goes directly into a register, no L1 source buffer and no alignment concerns. Use noc_async_write_barrier to wait.",
+      "status": "answered",
+      "answer": "Use `noc_inline_dw_write` to write the 32-bit value directly, without a source buffer in L1:\n\n```cpp\nnoc_inline_dw_write(addr, value);\n```\n\nHere, `addr` is the 64-bit NoC destination address and `value` is the 32-bit value to write. This API is typically used for registers and writes the value directly into a register rather than sourcing it from Tensix L1. [S3]\n\nThe destination can be a Tensix core’s L1 address or a PCIe controller; DRAM addresses are not supported. [S3]",
+      "citations": [
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html#noc-inline-dw-write::0",
+          "page_title": "noc_inline_dw_write",
+          "section_heading": "noc_inline_dw_write",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html#noc-inline-dw-write",
+          "similarity": 0.6966114044189453
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_set_state.html#noc-inline-dw-write-set-state::0",
+          "page_title": "noc_inline_dw_write_set_state",
+          "section_heading": "noc_inline_dw_write_set_state",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_set_state.html#noc-inline-dw-write-set-state",
+          "category": "data_movement_noc",
+          "similarity": 0.7220498323440552,
+          "distance": 0.2779501676559448,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet_with_state.html#noc-async-write-one-packet-with-state::0",
+          "page_title": "noc_async_write_one_packet_with_state",
+          "section_heading": "noc_async_write_one_packet_with_state",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet_with_state.html#noc-async-write-one-packet-with-state",
+          "category": "data_movement_noc",
+          "similarity": 0.7073723077774048,
+          "distance": 0.2926276922225952,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html#noc-inline-dw-write::0",
+          "page_title": "noc_inline_dw_write",
+          "section_heading": "noc_inline_dw_write",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html#noc-inline-dw-write",
+          "category": "data_movement_noc",
+          "similarity": 0.6966114044189453,
+          "distance": 0.3033885955810547,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_with_state.html#noc-inline-dw-write-with-state::0",
+          "page_title": "noc_inline_dw_write_with_state",
+          "section_heading": "noc_inline_dw_write_with_state",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_with_state.html#noc-inline-dw-write-with-state",
+          "category": "data_movement_noc",
+          "similarity": 0.7086714506149292,
+          "distance": 0.2913285493850708,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#local-to-local-copies-noc-loopback::0",
+          "page_title": "Device 2.0 Data Movement API Migration Guide",
+          "section_heading": "Local-to-Local Copies (NoC Loopback)",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#local-to-local-copies-noc-loopback",
+          "category": "data_movement_noc",
+          "similarity": 0.731151282787323,
+          "distance": 0.268848717212677,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2044,
+        "cached_input_tokens": 0,
+        "output_tokens": 383,
+        "reasoning_tokens": 255,
+        "total_tokens": 2427,
+        "cost_usd": 0.0003959,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 27.3,
+        "search": 15.4,
+        "rerank": 839.8,
+        "generate": 3341.6,
+        "total": 4224.5
+      }
+    },
+    {
+      "id": "q58",
+      "type": "single",
+      "question": "How does a kernel get the L1 address of a common runtime argument set with SetCommonRuntimeArgs?",
+      "expected_pages": [
+        "get_common_arg_addr"
+      ],
+      "reference_answer": "get_common_arg_addr(arg_idx) returns the L1 address of the common (all cores) runtime argument at that index.",
+      "status": "answered",
+      "answer": "In the kernel, call `get_common_arg_addr(arg_idx)`, where `arg_idx` is the common runtime argument’s index. It returns that argument’s associated L1 address; common arguments are set with `SetCommonRuntimeArgs`. [S1][S2]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html#get-common-arg-addr::0",
+          "page_title": "get_common_arg_addr",
+          "section_heading": "get_common_arg_addr",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html#get-common-arg-addr",
+          "similarity": 0.8447984457015991
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::4",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "similarity": 0.8444415926933289
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html#get-common-arg-addr::0",
+          "page_title": "get_common_arg_addr",
+          "section_heading": "get_common_arg_addr",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html#get-common-arg-addr",
+          "category": "common_kernel_apis",
+          "similarity": 0.8447984457015991,
+          "distance": 0.15520155429840088,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::4",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "category": "host_apis",
+          "similarity": 0.8444415926933289,
+          "distance": 0.15555840730667114,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_arg_addr.html#get-arg-addr::0",
+          "page_title": "get_arg_addr",
+          "section_heading": "get_arg_addr",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_arg_addr.html#get-arg-addr",
+          "category": "common_kernel_apis",
+          "similarity": 0.8094660043716431,
+          "distance": 0.19053399562835693,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::3",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "category": "host_apis",
+          "similarity": 0.8155694007873535,
+          "distance": 0.18443059921264648,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/dram_loopback.html#setting-runtime-arguments-for-the-data-movement-kernel::0",
+          "page_title": "DRAM Loopback",
+          "section_heading": "Setting runtime arguments for the data movement kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html#setting-runtime-arguments-for-the-data-movement-kernel",
+          "category": "host_apis",
+          "similarity": 0.8152797818183899,
+          "distance": 0.1847202181816101,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1297,
+        "cached_input_tokens": 0,
+        "output_tokens": 59,
+        "reasoning_tokens": 0,
+        "total_tokens": 1356,
+        "cost_usd": 0.00015920000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 28.1,
+        "search": 15.4,
+        "rerank": 757.3,
+        "generate": 1089.1,
+        "total": 1890.2
+      }
+    },
+    {
+      "id": "q59",
+      "type": "single",
+      "question": "When do I need to set TT_METAL_RUNTIME_ROOT?",
+      "expected_pages": [
+        "Environment Variables"
+      ],
+      "reference_answer": "Only when running a C++ application (not ttnn Python) that does not use the metalium prebuilt binary package and does not run from a repository clone; it tells libtt_metal.so where to find runtime artifacts such as firmware blobs.",
+      "status": "answered",
+      "answer": "Set `TT_METAL_RUNTIME_ROOT` when running a C++ application that links against `libtt_metal.so`, if you are **not** using the prebuilt Metalium package and **not** running from a repository clone. Point it to the directory containing runtime artifacts such as firmware blobs and kernel binaries. [S1]\n\nYou generally do not need to set it for `ttnn` Python applications or when running from a repository clone; the runtime root is determined automatically in those cases. [S1]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/environment_variables/index.html#tt-metal-runtime-root::0",
+          "page_title": "Environment Variables",
+          "section_heading": "TT_METAL_RUNTIME_ROOT",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/environment_variables/index.html#tt-metal-runtime-root",
+          "similarity": 0.8847728967666626
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/environment_variables/index.html#tt-metal-runtime-root::0",
+          "page_title": "Environment Variables",
+          "section_heading": "TT_METAL_RUNTIME_ROOT",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/environment_variables/index.html#tt-metal-runtime-root",
+          "category": "host_apis",
+          "similarity": 0.8847728967666626,
+          "distance": 0.1152271032333374,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/environment_variables/index.html#tt-metal-home::0",
+          "page_title": "Environment Variables",
+          "section_heading": "TT_METAL_HOME",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/environment_variables/index.html#tt-metal-home",
+          "category": "host_apis",
+          "similarity": 0.8129833340644836,
+          "distance": 0.18701666593551636,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::1",
+          "page_title": "DRAM Loopback",
+          "section_heading": "Creating a data movement kernel",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel",
+          "category": "host_apis",
+          "similarity": 0.7620425820350647,
+          "distance": 0.2379574179649353,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::0",
+          "page_title": "Runtime Arguments",
+          "section_heading": "Runtime Arguments",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments",
+          "category": "host_apis",
+          "similarity": 0.7662042379379272,
+          "distance": 0.23379576206207275,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "installing.html#container-based-setup::0",
+          "page_title": "Install",
+          "section_heading": "Container-Based Setup",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/installing.html#container-based-setup",
+          "category": "getting_started_programming_model",
+          "similarity": 0.781412661075592,
+          "distance": 0.21858733892440796,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1479,
+        "cached_input_tokens": 0,
+        "output_tokens": 147,
+        "reasoning_tokens": 37,
+        "total_tokens": 1626,
+        "cost_usd": 0.00022140000000000001,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 27.2,
+        "search": 15.2,
+        "rerank": 644.0,
+        "generate": 1581.2,
+        "total": 2267.8
+      }
+    },
+    {
+      "id": "q60",
+      "type": "single",
+      "question": "Which settings do I need to get full FP32 accuracy in a compute kernel?",
+      "expected_pages": [
+        "Achieving FP32 Accuracy for Computation"
+      ],
+      "reference_answer": "On the host, set fp32_dest_acc_en = true and math_approx_mode = false in DeviceComputeKernelConfig; in the kernel, compute on the vector engine (SFPU) and call copy_init() before unpacking and pack_reconfig_data_format() before packing.",
+      "status": "answered",
+      "answer": "To target the highest FP32 accuracy documented:\n\n- Set `fp32_dest_acc_en = true` and `math_approx_mode = false` in `DeviceComputeKernelConfig`. The first gives `Dst` registers 32-bit storage; the second disables math approximations. [S1]\n- Create circular buffers carrying FP32 data with `DataFormat::Float32`. [S1]\n- Use the vector engine (SFPU) for computations. Before unpacking from a circular buffer, call `copy_init()`; before packing to an output buffer, call `pack_reconfig_data_format()`. Repeat these configuration calls when switching between buffers with different formats. [S2]\n\nThese settings do not guarantee full FP32 computation in every operation: the matrix engine may compute at lower precision, and some vector functions have accuracy limitations. Validate results for your inputs and use case. [S3][S4]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration::0",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Host-Side Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration",
+          "similarity": 0.866260290145874
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation::0",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Kernel-Side Implementation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation",
+          "similarity": 0.8317230343818665
+        },
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration::1",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Host-Side Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration",
+          "similarity": 0.7687567472457886
+        },
+        {
+          "label": "S4",
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#dst-register::5",
+          "page_title": "Compute Engines and Data Flow within Tensix",
+          "section_heading": "Dst register",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#dst-register",
+          "similarity": 0.7273646593093872
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration::0",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Host-Side Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration",
+          "category": "getting_started_programming_model",
+          "similarity": 0.866260290145874,
+          "distance": 0.13373970985412598,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation::0",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Kernel-Side Implementation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8317230343818665,
+          "distance": 0.16827696561813354,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration::1",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Host-Side Configuration",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7687567472457886,
+          "distance": 0.23124325275421143,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#dst-register::5",
+          "page_title": "Compute Engines and Data Flow within Tensix",
+          "section_heading": "Dst register",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#dst-register",
+          "category": "getting_started_programming_model",
+          "similarity": 0.7273646593093872,
+          "distance": 0.2726353406906128,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation::1",
+          "page_title": "Achieving FP32 Accuracy for Computation",
+          "section_heading": "Kernel-Side Implementation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8259820938110352,
+          "distance": 0.17401790618896484,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1769,
+        "cached_input_tokens": 0,
+        "output_tokens": 341,
+        "reasoning_tokens": 152,
+        "total_tokens": 2110,
+        "cost_usd": 0.0003474,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 18.3,
+        "search": 14.1,
+        "rerank": 933.6,
+        "generate": 3022.8,
+        "total": 3989.1
+      }
+    },
+    {
+      "id": "q61",
+      "type": "single",
+      "question": "In the Lab 3 multicast example, how do the sender and receiver cores use semaphores to hand off a tile?",
+      "expected_pages": [
+        "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+      ],
+      "reference_answer": "Receivers reserve CB space and increment the sender's receivers_ready semaphore with noc_semaphore_inc; the sender waits until it equals the number of receivers, multicasts the tile with noc_async_write_multicast, resets receivers_ready to 0 and sets the receivers' tile_sent semaphore to VALID with noc_semaphore_set_multicast; each receiver waits for VALID, consumes the tile and sets tile_sent back to INVALID.",
+      "status": "answered",
+      "answer": "1. Each receiver allocates space in its input CB, then increments `receivers_ready` in the sender’s SRAM to signal that it is ready. [S3]\n2. The sender waits until the expected number of receivers are ready, then multicasts the tile and resets `receivers_ready` to `0` for the next tile. [S2]\n3. After sending the tile, the sender sets `tile_sent` on the receivers’ cores to `VALID`. Each receiver waits on its local `tile_sent` semaphore for that signal. [S2][S3]",
+      "citations": [
+        {
+          "label": "S3",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::1",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "High-Level Multicast Protocol",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol",
+          "similarity": 0.8380140066146851
+        },
+        {
+          "label": "S2",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::2",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "High-Level Multicast Protocol",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol",
+          "similarity": 0.8449308276176453
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#synchronization-with-semaphores::0",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "Synchronization with Semaphores",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#synchronization-with-semaphores",
+          "category": "getting_started_programming_model",
+          "similarity": 0.871959388256073,
+          "distance": 0.128040611743927,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::2",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "High-Level Multicast Protocol",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8449308276176453,
+          "distance": 0.15506917238235474,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::1",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "High-Level Multicast Protocol",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8380140066146851,
+          "distance": 0.16198599338531494,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#multicast-operation::2",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "Multicast Operation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#multicast-operation",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8484889268875122,
+          "distance": 0.1515110731124878,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#synchronization-with-semaphores::1",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication",
+          "section_heading": "Synchronization with Semaphores",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html#synchronization-with-semaphores",
+          "category": "getting_started_programming_model",
+          "similarity": 0.8426178693771362,
+          "distance": 0.15738213062286377,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1776,
+        "cached_input_tokens": 0,
+        "output_tokens": 225,
+        "reasoning_tokens": 100,
+        "total_tokens": 2001,
+        "cost_usd": 0.0002901,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 25.2,
+        "search": 16.1,
+        "rerank": 771.9,
+        "generate": 2330.9,
+        "total": 3144.4
+      }
+    },
+    {
+      "id": "q62",
+      "type": "single",
+      "question": "How wide are SFPU vectors and which arithmetic types does the SFPU support when writing custom SFPI code?",
+      "expected_pages": [
+        "Writing Custom SFPU Operations using SFPI"
+      ],
+      "reference_answer": "The SFPU operates on 32-wide vectors and supports FP32 and INT32 arithmetic with full instruction predication (FP32 is not fully IEEE compliant).",
+      "status": "answered",
+      "answer": "The SFPU operates on **32-wide vectors** and supports **FP32 and INT32 arithmetic**. [S1]",
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/custom_sfpi.html#writing-custom-sfpu-operations-using-sfpi::0",
+          "page_title": "Writing Custom SFPU Operations using SFPI",
+          "section_heading": "Writing Custom SFPU Operations using SFPI",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi.html#writing-custom-sfpu-operations-using-sfpi",
+          "similarity": 0.859977662563324
+        }
+      ],
+      "chunks": [
+        {
+          "rank": 1,
+          "label": "S1",
+          "chunk_id": "tt_metal/examples/custom_sfpi.html#writing-custom-sfpu-operations-using-sfpi::0",
+          "page_title": "Writing Custom SFPU Operations using SFPI",
+          "section_heading": "Writing Custom SFPU Operations using SFPI",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi.html#writing-custom-sfpu-operations-using-sfpi",
+          "category": "compute_apis",
+          "similarity": 0.859977662563324,
+          "distance": 0.14002233743667603,
+          "above_threshold": true
+        },
+        {
+          "rank": 2,
+          "label": "S2",
+          "chunk_id": "tt_metal/examples/custom_sfpi_add.html#custom-sfpi-implementation::4",
+          "page_title": "Vector addition using SFPI",
+          "section_heading": "Custom SFPI Implementation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_add.html#custom-sfpi-implementation",
+          "category": "compute_apis",
+          "similarity": 0.8315364122390747,
+          "distance": 0.1684635877609253,
+          "above_threshold": true
+        },
+        {
+          "rank": 3,
+          "label": "S3",
+          "chunk_id": "tt_metal/examples/custom_sfpi_add.html#conclusion::0",
+          "page_title": "Vector addition using SFPI",
+          "section_heading": "Conclusion",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_add.html#conclusion",
+          "category": "compute_apis",
+          "similarity": 0.818952202796936,
+          "distance": 0.18104779720306396,
+          "above_threshold": true
+        },
+        {
+          "rank": 4,
+          "label": "S4",
+          "chunk_id": "tt_metal/examples/custom_sfpi_add.html#custom-sfpi-implementation::3",
+          "page_title": "Vector addition using SFPI",
+          "section_heading": "Custom SFPI Implementation",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_add.html#custom-sfpi-implementation",
+          "category": "compute_apis",
+          "similarity": 0.7943320274353027,
+          "distance": 0.20566797256469727,
+          "above_threshold": true
+        },
+        {
+          "rank": 5,
+          "label": "S5",
+          "chunk_id": "tt_metal/examples/custom_sfpi_smoothstep.html#custom-sfpi-implementation-of-smoothstep::0",
+          "page_title": "Smoothstep using SFPI",
+          "section_heading": "Custom SFPI Implementation of Smoothstep",
+          "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_smoothstep.html#custom-sfpi-implementation-of-smoothstep",
+          "category": "compute_apis",
+          "similarity": 0.7676430344581604,
+          "distance": 0.2323569655418396,
+          "above_threshold": true
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2031,
+        "cached_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_tokens": 0,
+        "total_tokens": 2060,
+        "cost_usd": 0.00021760000000000003,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "unknown_citation_labels": [],
+      "min_similarity": 0.6,
+      "timings_ms": {
+        "embed": 24.2,
+        "search": 15.8,
+        "rerank": 825.8,
+        "generate": 986.2,
+        "total": 1852.4
+      }
+    }
+  ]
+}

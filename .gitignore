@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# Secrets: never commit. Only the placeholder template is tracked.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Python environment, caches, build and test artifacts
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Generated data: reproducible from the ingestion pipeline.
+# Not committed because it is regenerable, can be large, and raw HTML is
+# third-party content we should not redistribute. Curated files stay tracked:
+# data/page_manifest.json and data/evaluation/ are NOT ignored.
+# ---------------------------------------------------------------------------
+data/raw/
+data/processed/
+storage/
+
+# ---------------------------------------------------------------------------
+# Local model caches and logs
+# ---------------------------------------------------------------------------
+.cache/
+logs/
+*.log
+
+# ---------------------------------------------------------------------------
+# Private working notes: kept locally for reference, never pushed
+# ---------------------------------------------------------------------------
+handover/
+
+# ---------------------------------------------------------------------------
+# OS and editor files
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

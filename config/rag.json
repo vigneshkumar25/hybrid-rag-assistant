@@ -1,0 +1,24 @@
+{
+  "notes": [
+    "RAG settings (M7; retrieval modes added in Phase 2). retrieval_mode: dense (ChromaDB only, Phase 1), bm25 (keyword search only) or hybrid (both, merged with reciprocal rank fusion). rrf_k: the RRF constant (60 is the usual value; smaller = top ranks count more). candidate_k: chunks each retriever contributes to the fusion. See docs/hybrid_retrieval.md. rerank_candidates: hybrid chunks re-scored by the cross-encoder in config/reranker.json before the top 5 are kept (0 = off); see docs/reranking.md. rerank_fusion_k: 0 = use the reranker's order; > 0 = blend it with the hybrid order by reciprocal rank fusion with this constant (60 since 2026-12-22, because the reranker alone hurt short API pages).",
+    "min_similarity: chunks below this cosine similarity are not sent to the LLM; with none left, the answer is 'not found' and OpenAI is not called. 0.60 is provisional: on 2026-12-10 relevant questions scored 0.76-0.85 and an off-topic one 0.46. To be calibrated on the evaluation set (M12).",
+    "max_context_chars: upper bound on documentation text sent per question (about 3,000 tokens).",
+    "model and prices: see config/openai_pricing.json. temperature null = the model's default (some models accept no other value).",
+    "max_output_tokens caps the answer, including any reasoning tokens the model uses."
+  ],
+  "top_k": 5,
+  "max_top_k": 10,
+  "min_similarity": 0.6,
+  "max_context_chars": 12000,
+  "max_question_chars": 1000,
+  "model": "gpt-6-luna",
+  "max_output_tokens": 1200,
+  "temperature": null,
+  "timeout_seconds": 30,
+  "max_retries": 2,
+  "retrieval_mode": "hybrid",
+  "rrf_k": 60,
+  "candidate_k": 50,
+  "rerank_candidates": 20,
+  "rerank_fusion_k": 60
+}

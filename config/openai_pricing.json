@@ -1,0 +1,20 @@
+{
+  "notes": [
+    "USD per 1 million tokens, Standard tier, short context, copied from OpenAI's official pricing page on the as_of date. The page shows no date of its own.",
+    "Used only to estimate the cost reported with each answer. OpenAI's invoice is authoritative. Update this file, including as_of, whenever prices are re-checked.",
+    "A model missing here still works; its cost is reported as unknown."
+  ],
+  "as_of": "2026-12-10",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "currency": "USD",
+  "per_million_tokens": {
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
+    "gpt-5.6-luna": {"input": 0.20, "cached_input": 0.02, "output": 1.20},
+    "gpt-5.4-mini": {"input": 0.75, "cached_input": 0.075, "output": 4.50},
+    "gpt-5.4-nano": {"input": 0.20, "cached_input": 0.02, "output": 1.25},
+    "gpt-5-mini": {"input": 0.25, "cached_input": 0.025, "output": 2.00},
+    "gpt-5-nano": {"input": 0.05, "cached_input": 0.005, "output": 0.40},
+    "gpt-4.1-mini": {"input": 0.40, "cached_input": 0.10, "output": 1.60},
+    "gpt-4o-mini": {"input": 0.15, "cached_input": 0.075, "output": 0.60}
+  }
+}

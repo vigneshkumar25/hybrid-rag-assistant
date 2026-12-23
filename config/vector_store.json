@@ -1,0 +1,15 @@
+{
+  "notes": [
+    "ChromaDB vector index (M6, D-024). Embedded mode: a local folder, no server, no network port.",
+    "The distance is fixed to cosine in code: the vectors are unit length (D-020), so cosine distance = 1 - dot product.",
+    "hnsw_* are ChromaDB's HNSW index parameters, written out so that a library upgrade cannot change them silently. Changing one requires: python -m ingestion.indexer --rebuild",
+    "Measured on the 491 real chunks with these values: the approximate top-5 and top-10 equal the exact ranking for all 982 test queries.",
+    "write_batch_size: records per ChromaDB write call (ChromaDB 1.5.9 allows at most 5461)."
+  ],
+  "persist_directory": "storage/chroma",
+  "collection_name": "tt_metalium_docs",
+  "hnsw_ef_construction": 100,
+  "hnsw_ef_search": 100,
+  "hnsw_max_neighbors": 16,
+  "write_batch_size": 256
+}

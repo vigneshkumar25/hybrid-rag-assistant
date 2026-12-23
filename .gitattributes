@@ -1,0 +1,11 @@
+# Line-ending policy, committed so it applies to every clone regardless of each
+# machine's core.autocrlf setting.
+#
+# Text files are stored AND checked out with LF on every operating system, so files
+# copied into Linux containers (docker build, bind mounts) never contain CR characters.
+
+* text=auto eol=lf
+
+# Shell scripts run inside Linux containers: always LF.
+*.sh text eol=lf
+

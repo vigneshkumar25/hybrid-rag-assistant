@@ -1,0 +1,36 @@
+# Streamlit settings for the chat UI (read when started from the project root).
+[server]
+# Skip the first-run email prompt in the terminal; open http://localhost:8501 yourself.
+headless = true
+port = 8501
+# This computer only: others on the same network cannot use the chatbot (or your key's credit).
+address = "127.0.0.1"
+
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[client]
+# An app for asking questions, not for editing: hide the developer menu.
+toolbarMode = "minimal"
+
+# Dark chat theme: near-black surfaces, blue accents. Custom CSS in frontend/streamlit_app.py
+# handles the chat layout (bubbles, input pill, source chips).
+[theme]
+base = "dark"
+primaryColor = "#3B82F6"
+backgroundColor = "#0A0A0B"
+secondaryBackgroundColor = "#17181C"
+textColor = "#E8EAED"
+linkColor = "#60A5FA"
+borderColor = "#26282E"
+codeBackgroundColor = "#111318"
+baseRadius = "0.75rem"
+font = "'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif"
+codeFont = "'Cascadia Code', Consolas, 'Courier New', monospace"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#111214"
+secondaryBackgroundColor = "#1A1C21"
+borderColor = "#22242A"

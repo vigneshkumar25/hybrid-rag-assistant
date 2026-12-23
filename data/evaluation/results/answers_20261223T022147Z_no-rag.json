@@ -1,0 +1,2637 @@
+{
+  "generated_at": "2026-12-23T02:21:47+00:00",
+  "model": "gpt-6-luna",
+  "max_output_tokens": 4000,
+  "retrieval_mode": "no-rag",
+  "reranker": "",
+  "gold_excerpts": {
+    "max_chunks": 6,
+    "max_tokens": 3000
+  },
+  "max_cost_usd": 0.03,
+  "spent_usd": 0.026107,
+  "stopped": null,
+  "answers": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "What is TT-Metalium?",
+      "expected_pages": [
+        "Getting Started"
+      ],
+      "reference_answer": "A framework for accelerating ML and non-ML workloads on Tenstorrent hardware. It provides a C++ API for writing kernels that run on Tensix cores, configuring them and executing them, with full control over the hardware and data movement.",
+      "status": "answered",
+      "answer": "TT-Metalium is Tenstorrent’s low-level software stack for programming its AI accelerator hardware. It provides APIs and tools for writing and running workloads, including kernels that control data movement and computation on the device.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "get_started/get_started.html#getting-started::0",
+          "label": "D1",
+          "page_title": "Getting Started"
+        },
+        {
+          "chunk_id": "get_started/get_started.html#software-stack-overview::0",
+          "label": "D2",
+          "page_title": "Getting Started"
+        },
+        {
+          "chunk_id": "get_started/get_started.html#documentation::0",
+          "label": "D3",
+          "page_title": "Getting Started"
+        },
+        {
+          "chunk_id": "get_started/get_started.html#next-steps::0",
+          "label": "D4",
+          "page_title": "Getting Started"
+        },
+        {
+          "chunk_id": "get_started/get_started.html#programming-philosophy::0",
+          "label": "D5",
+          "page_title": "Getting Started"
+        },
+        {
+          "chunk_id": "get_started/get_started.html#related-repositories::0",
+          "label": "D6",
+          "page_title": "Getting Started"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 137,
+        "cached_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_tokens": 0,
+        "total_tokens": 184,
+        "cost_usd": 3.72e-05,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1726.5355000272393,
+        "total": 1726.5355000272393
+      }
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "How is a 32x32 tile stored in memory?",
+      "expected_pages": [
+        "Tiles"
+      ],
+      "reference_answer": "It is split into four 16x16 faces; each face is stored as a contiguous block and the faces are laid out one after another.",
+      "status": "answered",
+      "answer": "In the standard TT tiled layout, a 32×32 tile is divided into four 16×16 faces. The faces are stored in row-major face order (top-left, top-right, bottom-left, bottom-right), with elements row-major within each face.\n\nFor element `(r, c)` within the tile, its element offset is:\n\n```text\nface = 2 * (r / 16) + (c / 16)\noffset = face * 256 + (r % 16) * 16 + (c % 16)\n```\n\nThat is the logical order within the tile; byte size depends on the data type. For example, a BF16 tile occupies 2,048 bytes. This differs from flattening the whole 32×32 tile in ordinary row-major order.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::0",
+          "label": "D1",
+          "page_title": "Tiles"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::1",
+          "label": "D2",
+          "page_title": "Tiles"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#tiles::0",
+          "label": "D3",
+          "page_title": "Tiles"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::0",
+          "label": "D4",
+          "page_title": "Tiles"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#internal-structure-of-a-tile::2",
+          "label": "D5",
+          "page_title": "Tiles"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/tiles.html#conversion-between-tiles-and-row-major-format::1",
+          "label": "D6",
+          "page_title": "Tiles"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 1920,
+        "reasoning_tokens": 1750,
+        "total_tokens": 2062,
+        "cost_usd": 0.0009742,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 9782.0298000006,
+        "total": 9782.0298000006
+      }
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "What is the recommended way to install the TT-Metalium software dependencies?",
+      "expected_pages": [
+        "Install"
+      ],
+      "reference_answer": "Download and run the TT-Installer script (install.sh from the tenstorrent/tt-installer releases).",
+      "status": "answered",
+      "answer": "Use the repository’s provided `install_dependencies.sh` script from the TT-Metalium checkout. It installs the required system dependencies; follow its prompts and the instructions for your supported OS.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "installing.html#install::0",
+          "label": "D1",
+          "page_title": "Install"
+        },
+        {
+          "chunk_id": "installing.html#option-1-tt-installer-script-recommended::1",
+          "label": "D2",
+          "page_title": "Install"
+        },
+        {
+          "chunk_id": "installing.html#step-1-clone-the-repository::0",
+          "label": "D3",
+          "page_title": "Install"
+        },
+        {
+          "chunk_id": "installing.html#docker-workflow::0",
+          "label": "D4",
+          "page_title": "Install"
+        },
+        {
+          "chunk_id": "installing.html#verification-steps::0",
+          "label": "D5",
+          "page_title": "Install"
+        },
+        {
+          "chunk_id": "installing.html#to-verify-your-installation-for-source-or-wheel-installation-only-try-executing-a-programming-example::0",
+          "label": "D6",
+          "page_title": "Install"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 145,
+        "cached_input_tokens": 0,
+        "output_tokens": 333,
+        "reasoning_tokens": 290,
+        "total_tokens": 478,
+        "cost_usd": 0.000181,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2436.069999996107,
+        "total": 2436.069999996107
+      }
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "What is the Dst register used for in a compute kernel?",
+      "expected_pages": [
+        "Compute Engines and Data Flow within Tensix"
+      ],
+      "reference_answer": "It is the main workspace of compute kernels: the destination of the matrix engine (FPU) and both source and destination of the vector engine (SFPU). The unpacker and packer move data between L1 and Dst.",
+      "status": "answered",
+      "answer": "The **Dst register** is the compute core’s destination storage for tile results. Compute operations write results there, and operations such as matrix multiplication can accumulate partial results in it. A kernel typically packs the result from Dst into the output buffer when it’s ready.\n\nIt’s a hardware tile register file, not a general-purpose CPU register.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#dst-register::0",
+          "label": "D1",
+          "page_title": "Compute Engines and Data Flow within Tensix"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#component-introduction::3",
+          "label": "D2",
+          "page_title": "Compute Engines and Data Flow within Tensix"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#vector-engine-sfpu::4",
+          "label": "D3",
+          "page_title": "Compute Engines and Data Flow within Tensix"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#compute-engines-and-data-flow-within-tensix::0",
+          "label": "D4",
+          "page_title": "Compute Engines and Data Flow within Tensix"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#component-introduction::1",
+          "label": "D5",
+          "page_title": "Compute Engines and Data Flow within Tensix"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html#matrix-engine-fpu::0",
+          "label": "D6",
+          "page_title": "Compute Engines and Data Flow within Tensix"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 143,
+        "cached_input_tokens": 0,
+        "output_tokens": 329,
+        "reasoning_tokens": 255,
+        "total_tokens": 472,
+        "cost_usd": 0.0001788,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2513.5218999930657,
+        "total": 2513.5218999930657
+      }
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "question": "What is the difference between interleaved and sharded memory placement?",
+      "expected_pages": [
+        "Memory from a kernel developer’s perspective"
+      ],
+      "reference_answer": "Interleaved round-robins pages across all banks: simple and evenly spread, but can cause NoC contention and poor locality. Sharded places each part of the data near the cores that use it, which suits high-bandwidth kernels such as matmul or convolution.",
+      "status": "answered",
+      "answer": "**Interleaved** and **sharded** describe how a tensor’s data is distributed in memory.\n\n- **Interleaved:** Data is spread across memory banks—typically DRAM banks—at the allocator’s interleaving granularity. This can balance memory traffic and is a general-purpose placement. A compute core may need to access data held in different banks.\n- **Sharded:** Data is divided into shards and assigned to specific cores, usually in their local L1 memory. The shard layout (for example, height-, width-, or block-sharded) determines which part of the tensor each core owns.\n\nSharding can improve locality when the operation’s work matches the shard layout, but it requires a suitable shard specification and may need data redistribution when an operation expects a different layout. Interleaving is less tied to a particular core-to-data assignment.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#sharded-tensor::0",
+          "label": "D1",
+          "page_title": "Memory from a kernel developer’s perspective"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#interleaved-memory::0",
+          "label": "D2",
+          "page_title": "Memory from a kernel developer’s perspective"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#sharded-tensor::2",
+          "label": "D3",
+          "page_title": "Memory from a kernel developer’s perspective"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#sharded-tensor::1",
+          "label": "D4",
+          "page_title": "Memory from a kernel developer’s perspective"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#interleaved-memory::3",
+          "label": "D5",
+          "page_title": "Memory from a kernel developer’s perspective"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/memory_for_kernel_developers.html#interleaved-memory::1",
+          "label": "D6",
+          "page_title": "Memory from a kernel developer’s perspective"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 144,
+        "cached_input_tokens": 0,
+        "output_tokens": 463,
+        "reasoning_tokens": 284,
+        "total_tokens": 607,
+        "cost_usd": 0.0002459,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3334.5295999897644,
+        "total": 3334.5295999897644
+      }
+    },
+    {
+      "id": "q06",
+      "type": "single",
+      "question": "In the multi-core matmul example, how is the work split across cores?",
+      "expected_pages": [
+        "Matmul (Multi Core)"
+      ],
+      "reference_answer": "SPMD: every core runs the same program on a different part of the data; the output tiles are divided so each core produces about 1/num_cores of them.",
+      "status": "answered",
+      "answer": "The work is split over the output matrix: cores are assigned output tiles (or groups of tiles). Each core accumulates its assigned tile across the K dimension and writes the result, so the basic example doesn’t require cores to combine partial sums afterward. The exact number of tiles per core depends on the configured core grid and tile layout.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#matmul-multi-core::1",
+          "label": "D1",
+          "page_title": "Matmul (Multi Core)"
+        },
+        {
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#calculating-work-distribution::0",
+          "label": "D2",
+          "page_title": "Matmul (Multi Core)"
+        },
+        {
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#calculating-work-distribution::2",
+          "label": "D3",
+          "page_title": "Matmul (Multi Core)"
+        },
+        {
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#calculating-work-distribution::1",
+          "label": "D4",
+          "page_title": "Matmul (Multi Core)"
+        },
+        {
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#conclusion::0",
+          "label": "D5",
+          "page_title": "Matmul (Multi Core)"
+        },
+        {
+          "chunk_id": "tt_metal/examples/matmul_multi_core.html#partitioning-work-in-kernels::0",
+          "label": "D6",
+          "page_title": "Matmul (Multi Core)"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 146,
+        "cached_input_tokens": 0,
+        "output_tokens": 581,
+        "reasoning_tokens": 508,
+        "total_tokens": 727,
+        "cost_usd": 0.00030510000000000004,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3970.302500005346,
+        "total": 3970.302500005346
+      }
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "question": "What is loop tiling and why does Lab 1 use it?",
+      "expected_pages": [
+        "Lab 1: Single Core Matrix Multiplication"
+      ],
+      "reference_answer": "Splitting loops into smaller blocks. It improves cache locality and maps work onto hardware that operates on fixed-size tiles or matrices.",
+      "status": "answered",
+      "answer": "Loop tiling splits a large loop’s iteration space into smaller blocks, or tiles. Instead of processing the whole data set at once, a kernel processes one tile at a time.\n\nLab 1 uses tiling to make the work fit the hardware’s per-core local memory and to organize it for parallel execution. Processing data in tiles can also improve reuse of data already brought close to the compute units, reducing costly memory traffic. The tile size is a tradeoff: tiles must fit in local memory while providing enough work and parallelism.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#loop-tiling::0",
+          "label": "D1",
+          "page_title": "Lab 1: Single Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#exercise-1-tiled-matrix-multiplication::0",
+          "label": "D2",
+          "page_title": "Lab 1: Single Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#exercise-1-tiled-matrix-multiplication::1",
+          "label": "D3",
+          "page_title": "Lab 1: Single Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#memory-layout-and-tiling::0",
+          "label": "D4",
+          "page_title": "Lab 1: Single Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#original-doubly-nested-loop::0",
+          "label": "D5",
+          "page_title": "Lab 1: Single Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab1/lab1.html#tiled-version::0",
+          "label": "D6",
+          "page_title": "Lab 1: Single Core Matrix Multiplication"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 144,
+        "cached_input_tokens": 0,
+        "output_tokens": 441,
+        "reasoning_tokens": 328,
+        "total_tokens": 585,
+        "cost_usd": 0.00023490000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3115.677699970547,
+        "total": 3115.677699970547
+      }
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "question": "What does cb_wait_front do?",
+      "expected_pages": [
+        "cb_wait_front"
+      ],
+      "reference_answer": "A blocking call used by the consumer: it waits until at least the given number of tiles is available in the circular buffer.",
+      "status": "answered",
+      "answer": "`cb_wait_front(cb_id, n)` blocks a kernel until at least `n` pages are available at the front of the circular buffer for reading. It does **not** remove them; `cb_pop_front(cb_id, n)` advances the read pointer and releases those pages.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_wait_front.html#cb-wait-front::0",
+          "label": "D1",
+          "page_title": "cb_wait_front"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 137,
+        "cached_input_tokens": 0,
+        "output_tokens": 283,
+        "reasoning_tokens": 220,
+        "total_tokens": 420,
+        "cost_usd": 0.00015519999999999998,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2447.1342000178993,
+        "total": 2447.1342000178993
+      }
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "question": "How can a kernel check, without blocking, whether pages are available at the front of a circular buffer?",
+      "expected_pages": [
+        "cb_pages_available_at_front"
+      ],
+      "reference_answer": "Call cb_pages_available_at_front(cb_id, num_pages); it returns true if that many pages are available and does not advance any pointer.",
+      "status": "answered",
+      "answer": "Use `cb_pages_available_at_front(cb_id)` to query the number of readable pages without waiting:\n\n```cpp\nuint32_t available = cb_pages_available_at_front(cb_id);\n\nif (available >= pages_needed) {\n    // Read pages_needed pages, then pop them when done.\n}\n```\n\nIf fewer pages are available, skip the read or try again later.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_pages_available_at_front.html#cb-pages-available-at-front::0",
+          "label": "D1",
+          "page_title": "cb_pages_available_at_front"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 151,
+        "cached_input_tokens": 0,
+        "output_tokens": 596,
+        "reasoning_tokens": 516,
+        "total_tokens": 747,
+        "cost_usd": 0.0003131,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3545.20940000657,
+        "total": 3545.20940000657
+      }
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "How does a kernel read a per-core runtime argument?",
+      "expected_pages": [
+        "get_arg_val"
+      ],
+      "reference_answer": "get_arg_val<T>(arg_idx) returns the unique (per-core) runtime argument set by the host with SetRuntimeArgs.",
+      "status": "answered",
+      "answer": "Use `get_arg_val<T>(index)` in the device kernel, where `index` is the argument’s position in the runtime-argument list for that core:\n\n```cpp\nvoid kernel_main() {\n    uint32_t value = get_arg_val<uint32_t>(0);\n}\n```\n\nThe host supplies that core’s runtime arguments when setting up the program.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_arg_val.html#get-arg-val::0",
+          "label": "D1",
+          "page_title": "get_arg_val"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 141,
+        "cached_input_tokens": 0,
+        "output_tokens": 230,
+        "reasoning_tokens": 151,
+        "total_tokens": 371,
+        "cost_usd": 0.0001291,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1930.2034999709576,
+        "total": 1930.2034999709576
+      }
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "question": "How do I read a compile-time argument inside a kernel?",
+      "expected_pages": [
+        "get_compile_time_arg_val"
+      ],
+      "reference_answer": "get_compile_time_arg_val(arg_idx) returns a constexpr uint32_t from the compile-time arguments given to CreateKernel.",
+      "status": "answered",
+      "answer": "Use `get_compile_time_arg_val(index)` in the kernel. The index is zero-based, and the value is available at compile time:\n\n```cpp\nconstexpr uint32_t value = get_compile_time_arg_val(0);\n```\n\nPass the corresponding value as a compile-time argument when creating the kernel. This is distinct from runtime arguments, which are read using the runtime-argument mechanism.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_compile_time_arg_val.html#get-compile-time-arg-val::0",
+          "label": "D1",
+          "page_title": "get_compile_time_arg_val"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 303,
+        "reasoning_tokens": 219,
+        "total_tokens": 445,
+        "cost_usd": 0.0001657,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2516.526299994439,
+        "total": 2516.526299994439
+      }
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "question": "How do I get the L1 address to write to after reserving space in a circular buffer?",
+      "expected_pages": [
+        "get_write_ptr"
+      ],
+      "reference_answer": "get_write_ptr(cb_id) returns the start of the block reserved by cb_reserve_back; it is valid between cb_reserve_back and cb_push_back.",
+      "status": "answered",
+      "answer": "After `cb_reserve_back`, call `get_write_ptr` with the circular buffer ID. It returns the L1 address at the start of the reserved space:\n\n```cpp\ncb_reserve_back(cb_id, num_pages);\nuint32_t l1_addr = get_write_ptr(cb_id);\n\n// Write to l1_addr...\ncb_push_back(cb_id, num_pages);\n```\n\nPush the reserved pages only after you’ve finished writing them.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/get_write_ptr.html#get-write-ptr::0",
+          "label": "D1",
+          "page_title": "get_write_ptr"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 150,
+        "cached_input_tokens": 0,
+        "output_tokens": 298,
+        "reasoning_tokens": 204,
+        "total_tokens": 448,
+        "cost_usd": 0.000164,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2318.7553000170738,
+        "total": 2318.7553000170738
+      }
+    },
+    {
+      "id": "q13",
+      "type": "single",
+      "question": "What does cb_reserve_back do?",
+      "expected_pages": [
+        "cb_reserve_back"
+      ],
+      "reference_answer": "A blocking call used by the producer: it waits until the given number of tiles is free in the circular buffer. It does not advance any pointer.",
+      "status": "answered",
+      "answer": "`cb_reserve_back(cb_id, num_pages)` reserves space for a producer to write that many pages into a circular buffer. It waits until the buffer has enough free space. The reserved pages aren’t available to consumers until the producer calls `cb_push_back` to commit them.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_reserve_back.html#cb-reserve-back::0",
+          "label": "D1",
+          "page_title": "cb_reserve_back"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 138,
+        "cached_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_tokens": 210,
+        "total_tokens": 411,
+        "cost_usd": 0.00015030000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2101.951100048609,
+        "total": 2101.951100048609
+      }
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "How do I asynchronously read data from DRAM into L1 in a kernel?",
+      "expected_pages": [
+        "noc_async_read"
+      ],
+      "reference_answer": "Call noc_async_read(src_noc_addr, dst_local_l1_addr, size), with the source encoded by get_noc_addr, then wait with noc_async_read_barrier.",
+      "status": "answered",
+      "answer": "In a data-movement kernel, enqueue the read with `noc_async_read`; it returns before the transfer is complete. Wait with `noc_async_read_barrier()` before consuming the L1 data:\n\n```cpp\nuint64_t src_noc_addr = /* NOC address of the DRAM source */;\nuint32_t dst_l1_addr  = /* address of an L1 buffer */;\nuint32_t nbytes       = /* transfer size */;\n\nnoc_async_read(src_noc_addr, dst_l1_addr, nbytes);\n\n// You can do independent work here.\n\nnoc_async_read_barrier();  // Wait for outstanding reads before using dst_l1_addr.\n```\n\nYou can enqueue multiple reads before the barrier. Make sure the L1 destination remains valid and isn’t used until the read completes.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read.html#noc-async-read::0",
+          "label": "D1",
+          "page_title": "noc_async_read"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 146,
+        "cached_input_tokens": 0,
+        "output_tokens": 1099,
+        "reasoning_tokens": 933,
+        "total_tokens": 1245,
+        "cost_usd": 0.0005641,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6466.5079999831505,
+        "total": 6466.5079999831505
+      }
+    },
+    {
+      "id": "q15",
+      "type": "single",
+      "question": "What does noc_async_write_barrier wait for?",
+      "expected_pages": [
+        "noc_async_write_barrier"
+      ],
+      "reference_answer": "It blocks until all outstanding noc_async_write calls issued by the current Tensix core have completed.",
+      "status": "answered",
+      "answer": "`noc_async_write_barrier()` blocks until the outstanding asynchronous NoC writes issued before it have completed at their destinations. It does not wait for unrelated work, such as asynchronous reads or the destination core to process the written data.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_write_barrier.html#noc-async-write-barrier::0",
+          "label": "D1",
+          "page_title": "noc_async_write_barrier"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 140,
+        "cached_input_tokens": 0,
+        "output_tokens": 758,
+        "reasoning_tokens": 706,
+        "total_tokens": 898,
+        "cost_usd": 0.000393,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 4774.694700026885,
+        "total": 4774.694700026885
+      }
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "How do I send the same data to a rectangular grid of cores?",
+      "expected_pages": [
+        "noc_async_write_multicast"
+      ],
+      "reference_answer": "Use noc_async_write_multicast(src_local_l1_addr, dst_noc_addr_multicast, size, num_dests, ...), which writes from local L1 to a rectangle of destination cores.",
+      "status": "answered",
+      "answer": "Use a **NoC multicast write** from one core. Construct a multicast destination address for the rectangle, with the same destination L1 offset on each core, then issue `noc_async_write_multicast` with the source buffer and byte count.\n\nThe source should wait for its outstanding writes before reusing the buffer. Consumers also need a synchronization protocol so they don’t read the destination before the multicast has arrived. Make sure the rectangle and destination address refer to the intended cores on the same chip.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast.html#noc-async-write-multicast::0",
+          "label": "D1",
+          "page_title": "noc_async_write_multicast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast.html#noc-async-write-multicast::1",
+          "label": "D2",
+          "page_title": "noc_async_write_multicast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast.html#noc-async-write-multicast::2",
+          "label": "D3",
+          "page_title": "noc_async_write_multicast"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 144,
+        "cached_input_tokens": 0,
+        "output_tokens": 1216,
+        "reasoning_tokens": 1111,
+        "total_tokens": 1360,
+        "cost_usd": 0.0006224,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 7034.959100012202,
+        "total": 7034.959100012202
+      }
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "question": "How do I get a NoC address from a DRAM bank id?",
+      "expected_pages": [
+        "get_noc_addr_from_bank_id"
+      ],
+      "reference_answer": "get_noc_addr_from_bank_id<true>(bank_id, bank_address_offset, noc) returns the 64-bit NoC address, using the addrgen tables.",
+      "status": "answered",
+      "answer": "In a device kernel, use `get_noc_addr_from_bank_id` with the DRAM bank ID and the address **within that bank**:\n\n```cpp\nuint64_t noc_addr = get_noc_addr_from_bank_id(bank_id, bank_local_addr);\n```\n\nThe result is a NoC address you can use for NoC transfers. Don’t pass a system-wide buffer address where a bank-local address is expected.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/get_noc_addr_from_bank_id.html#get-noc-addr-from-bank-id::0",
+          "label": "D1",
+          "page_title": "get_noc_addr_from_bank_id"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 145,
+        "cached_input_tokens": 0,
+        "output_tokens": 554,
+        "reasoning_tokens": 462,
+        "total_tokens": 699,
+        "cost_usd": 0.0002915,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3258.0813000095077,
+        "total": 3258.0813000095077
+      }
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "question": "How does a kernel wait until a semaphore reaches a value?",
+      "expected_pages": [
+        "noc_semaphore_wait"
+      ],
+      "reference_answer": "noc_semaphore_wait(sem_addr, val) blocks until the 4-byte semaphore in local L1 equals val.",
+      "status": "answered",
+      "answer": "Use `noc_semaphore_wait` with the semaphore pointer and the target value:\n\n```cpp\nvolatile tt_l1_ptr uint32_t* sem = get_semaphore(semaphore_id);\nnoc_semaphore_wait(sem, target);\n```\n\nIt waits for the semaphore to equal `target`; it is not a “greater than or equal” wait.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait.html#noc-semaphore-wait::0",
+          "label": "D1",
+          "page_title": "noc_semaphore_wait"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 1110,
+        "reasoning_tokens": 1034,
+        "total_tokens": 1252,
+        "cost_usd": 0.0005692000000000001,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 5793.556199991144,
+        "total": 5793.556199991144
+      }
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "How many NoCs are there and which command buffers does each one have?",
+      "expected_pages": [
+        "Ordering (NOC, CMD_BUF, VC)"
+      ],
+      "reference_answer": "Two physically separate NoCs (NoC-0 and NoC-1); each has four command buffers: RD_CMD_BUF, WR_CMD_BUF, WR_REG_CMD_BUF and AT_CMD_BUF.",
+      "status": "answered",
+      "answer": "A Tensix core has **two NoCs: NoC 0 and NoC 1**. Each NoC has **four command buffers, numbered 0–3**. The buffer numbers apply within the selected NoC.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/ordering.html#ordering-noc-cmd-buf-vc::0",
+          "label": "D1",
+          "page_title": "Ordering (NOC, CMD_BUF, VC)"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/ordering.html#ordering-noc-cmd-buf-vc::1",
+          "label": "D2",
+          "page_title": "Ordering (NOC, CMD_BUF, VC)"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 145,
+        "cached_input_tokens": 0,
+        "output_tokens": 2454,
+        "reasoning_tokens": 2401,
+        "total_tokens": 2599,
+        "cost_usd": 0.0012415,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 14246.200099994894,
+        "total": 14246.200099994894
+      }
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "What are the benefits of the Device 2.0 data movement APIs?",
+      "expected_pages": [
+        "Device 2.0 Data Movement API Migration Guide"
+      ],
+      "reference_answer": "An object-oriented, type-safe interface: compile-time checks through traits, cleaner wrappers around raw addresses, one consistent interface, and state kept inside objects.",
+      "status": "answered",
+      "answer": "The Device 2.0 data-movement APIs make transfers easier to express and maintain than hand-written low-level movement code. They can reduce boilerplate and help separate *what* data a kernel needs to move from the details of *how* the transfer is issued.\n\nThey also make it easier to build reusable kernels and adapt them to different data layouts. They don’t guarantee faster transfers: performance still depends on the access pattern and synchronization.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#overview::0",
+          "label": "D1",
+          "page_title": "Device 2.0 Data Movement API Migration Guide"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#safe-local-memory-access::0",
+          "label": "D2",
+          "page_title": "Device 2.0 Data Movement API Migration Guide"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#header-files::0",
+          "label": "D3",
+          "page_title": "Device 2.0 Data Movement API Migration Guide"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#device-2-0-data-movement-api-migration-guide::0",
+          "label": "D4",
+          "page_title": "Device 2.0 Data Movement API Migration Guide"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#struct-access::0",
+          "label": "D5",
+          "page_title": "Device 2.0 Data Movement API Migration Guide"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html#basic-operations::0",
+          "label": "D6",
+          "page_title": "Device 2.0 Data Movement API Migration Guide"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 145,
+        "cached_input_tokens": 0,
+        "output_tokens": 674,
+        "reasoning_tokens": 580,
+        "total_tokens": 819,
+        "cost_usd": 0.0003515,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 4303.402199991979,
+        "total": 4303.402199991979
+      }
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "question": "How do I add two tiles in a compute kernel?",
+      "expected_pages": [
+        "add_tiles"
+      ],
+      "reference_answer": "Call compute_kernel_hw_startup once, then add_init(icb0, icb1), then add_tiles to add a tile from each input circular buffer into a Dst register, then pack the result.",
+      "status": "answered",
+      "answer": "Use the tile add operation in the compute kernel. The input and output circular buffers should each contain or have space for one tile:\n\n```cpp\nadd_tiles_init(cb_a, cb_b);  // Once, before the loop\n\n// For each pair of input tiles:\ncb_wait_front(cb_a, 1);\ncb_wait_front(cb_b, 1);\ncb_reserve_back(cb_out, 1);\n\ntile_regs_acquire();\nadd_tiles(cb_a, cb_b, 0);    // Add tile 0 from each input into destination tile 0\ntile_regs_commit();\ntile_regs_wait();\npack_tile(0, cb_out);\ntile_regs_release();\n\ncb_push_back(cb_out, 1);\ncb_pop_front(cb_a, 1);\ncb_pop_front(cb_b, 1);\n```\n\nThis adds corresponding elements of the two tiles. The input tiles should have compatible shapes and formats.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles.html#add-tiles::1",
+          "label": "D1",
+          "page_title": "add_tiles"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles.html#add-tiles::0",
+          "label": "D2",
+          "page_title": "add_tiles"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles.html#add-tiles::2",
+          "label": "D3",
+          "page_title": "add_tiles"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 141,
+        "cached_input_tokens": 0,
+        "output_tokens": 1210,
+        "reasoning_tokens": 1023,
+        "total_tokens": 1351,
+        "cost_usd": 0.0006191,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6396.95089997258,
+        "total": 6396.95089997258
+      }
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "Why does matmul need compute_kernel_hw_startup with SrcOrder::Reverse?",
+      "expected_pages": [
+        "matmul_tiles"
+      ],
+      "reference_answer": "Because matmul maps in0 to SrcB and in1 to SrcA, the reverse of other operations.",
+      "status": "answered",
+      "answer": "`SrcOrder::Reverse` tells `compute_kernel_hw_startup` to configure the two unpacker source slots in the order expected by the matmul path. Matmul’s hardware operand routing uses the opposite source-slot order from the usual startup order, so reversing it keeps each operand’s data format associated with the correct slot.\n\nIt does **not** reverse the matrices, tile order, or multiplication. It only affects startup configuration; omit it only if your kernel’s source-slot mapping is different.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles::0",
+          "label": "D1",
+          "page_title": "matmul_tiles"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/matmul_tiles.html#matmul-tiles::1",
+          "label": "D2",
+          "page_title": "matmul_tiles"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 146,
+        "cached_input_tokens": 0,
+        "output_tokens": 1139,
+        "reasoning_tokens": 1034,
+        "total_tokens": 1285,
+        "cost_usd": 0.0005841,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6664.222700055689,
+        "total": 6664.222700055689
+      }
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "question": "When should compute_kernel_hw_startup be called?",
+      "expected_pages": [
+        "compute_kernel_hw_startup"
+      ],
+      "reference_answer": "Exactly once, at the very beginning of the compute kernel, before any operation-specific init; its CB ids must match the next init call.",
+      "status": "answered",
+      "answer": "Call `compute_kernel_hw_startup()` once near the start of the compute kernel, before using compute-kernel operations that rely on the hardware setup. Don’t call it once per tile or inside the processing loop. It belongs in the device compute kernel, not host-side code.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup::0",
+          "label": "D1",
+          "page_title": "compute_kernel_hw_startup"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html#compute-kernel-hw-startup::1",
+          "label": "D2",
+          "page_title": "compute_kernel_hw_startup"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 140,
+        "cached_input_tokens": 0,
+        "output_tokens": 578,
+        "reasoning_tokens": 516,
+        "total_tokens": 718,
+        "cost_usd": 0.000303,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 4009.9304000032134,
+        "total": 4009.9304000032134
+      }
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "question": "What does pack_tile do?",
+      "expected_pages": [
+        "pack_tile"
+      ],
+      "reference_answer": "Copies one tile from a Dst register index into a circular buffer at an output index; cb_reserve_back must have been called on that buffer first.",
+      "status": "answered",
+      "answer": "`pack_tile` takes a tile from the compute unit’s destination registers, converts it to the output circular buffer’s data format, and writes it into the buffer’s reserved space.\n\nIt doesn’t by itself publish the data to consumers; the usual sequence is to reserve space, pack the tile, then call `cb_push_back`.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html#pack-tile::0",
+          "label": "D1",
+          "page_title": "pack_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html#pack-tile::3",
+          "label": "D2",
+          "page_title": "pack_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html#pack-tile::1",
+          "label": "D3",
+          "page_title": "pack_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html#pack-tile::2",
+          "label": "D4",
+          "page_title": "pack_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html#pack-tile::5",
+          "label": "D5",
+          "page_title": "pack_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html#pack-tile::6",
+          "label": "D6",
+          "page_title": "pack_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 136,
+        "cached_input_tokens": 0,
+        "output_tokens": 509,
+        "reasoning_tokens": 437,
+        "total_tokens": 645,
+        "cost_usd": 0.0002681,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3744.9470999999903,
+        "total": 3744.9470999999903
+      }
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "question": "How do I broadcast a column when adding tiles?",
+      "expected_pages": [
+        "add_tiles_bcast"
+      ],
+      "reference_answer": "Call add_bcast_cols_init(icb0, icb1), then add_tiles_bcast with the column broadcast type.",
+      "status": "answered",
+      "answer": "At the low-level tile API, `add_tiles` is elementwise; it doesn’t implicitly broadcast a column. Build an operand tile by repeating each row’s column value across that row, then add the two tiles.\n\nFor a TTNN tensor operation, use a column-shaped tensor with a singleton width dimension, such as `[H, 1]`, alongside `[H, W]` if the operation supports broadcasting.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles_bcast.html#add-tiles-bcast::1",
+          "label": "D1",
+          "page_title": "add_tiles_bcast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles_bcast.html#add-tiles-bcast::0",
+          "label": "D2",
+          "page_title": "add_tiles_bcast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles_bcast.html#add-tiles-bcast::2",
+          "label": "D3",
+          "page_title": "add_tiles_bcast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles_bcast.html#add-tiles-bcast::3",
+          "label": "D4",
+          "page_title": "add_tiles_bcast"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 140,
+        "cached_input_tokens": 0,
+        "output_tokens": 1237,
+        "reasoning_tokens": 1147,
+        "total_tokens": 1377,
+        "cost_usd": 0.0006325,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 7700.507099973038,
+        "total": 7700.507099973038
+      }
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "question": "What initialization does reduce_tile need?",
+      "expected_pages": [
+        "reduce_tile"
+      ],
+      "reference_answer": "reduce_init<PoolType, ReduceDim>(icb, icb_scaler, ocb) must be called before reduce_tile, and again if a reduce with different CB ids follows.",
+      "status": "answered",
+      "answer": "Call the matching `reduce_init` once before the `reduce_tile` calls, using the same reduction operation and dimension. It sets up the reduction hardware state; it does not initialize the input data. As with other tile operations, use the normal tile-register acquire/commit/wait/release lifecycle around the compute work.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reduce_tile.html#reduce-tile::0",
+          "label": "D1",
+          "page_title": "reduce_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reduce_tile.html#reduce-tile::2",
+          "label": "D2",
+          "page_title": "reduce_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reduce_tile.html#reduce-tile::1",
+          "label": "D3",
+          "page_title": "reduce_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reduce_tile.html#reduce-tile::3",
+          "label": "D4",
+          "page_title": "reduce_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reduce_tile.html#reduce-tile::5",
+          "label": "D5",
+          "page_title": "reduce_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reduce_tile.html#reduce-tile::6",
+          "label": "D6",
+          "page_title": "reduce_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 137,
+        "cached_input_tokens": 0,
+        "output_tokens": 1095,
+        "reasoning_tokens": 1025,
+        "total_tokens": 1232,
+        "cost_usd": 0.0005612000000000001,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6494.860099977814,
+        "total": 6494.860099977814
+      }
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "question": "acquire_dst is deprecated. What should I use instead?",
+      "expected_pages": [
+        "acquire_dst",
+        "reg_api"
+      ],
+      "reference_answer": "tile_regs_acquire().",
+      "status": "answered",
+      "answer": "Use `tile_regs_acquire()` instead of `acquire_dst()`. Pair it with `tile_regs_release()` when you’re done with the tile registers.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/acquire_dst.html#acquire-dst::0",
+          "label": "D1",
+          "page_title": "acquire_dst"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/reg_api.html#reg-api::0",
+          "label": "D2",
+          "page_title": "reg_api"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 487,
+        "reasoning_tokens": 449,
+        "total_tokens": 629,
+        "cost_usd": 0.0002577,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3205.5099999997765,
+        "total": 3205.5099999997765
+      }
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "question": "What is SFPI?",
+      "expected_pages": [
+        "Low Level Kernels"
+      ],
+      "reference_answer": "The programming interface to the SFPU: a C++ wrapper around a RISC-V GCC compiler extended with vector data types and __builtin intrinsics that generate SFPU instructions.",
+      "status": "answered",
+      "answer": "SFPI is Tenstorrent’s low-level C++ interface for programming the SFPU (Special Function Processor) on Tensix cores. It exposes vector-style operations and instructions used to implement math in compute kernels, especially elementwise functions and approximations.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#overview::0",
+          "label": "D1",
+          "page_title": "Low Level Kernels"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#register-pressure::0",
+          "label": "D2",
+          "page_title": "Low Level Kernels"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#arrays-storing-to-memory::0",
+          "label": "D3",
+          "page_title": "Low Level Kernels"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#library::0",
+          "label": "D4",
+          "page_title": "Low Level Kernels"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#tools::0",
+          "label": "D5",
+          "page_title": "Low Level Kernels"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/sfpu/llk.html#example::0",
+          "label": "D6",
+          "page_title": "Low Level Kernels"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 135,
+        "cached_input_tokens": 0,
+        "output_tokens": 413,
+        "reasoning_tokens": 357,
+        "total_tokens": 548,
+        "cost_usd": 0.00022,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3384.7277999739163,
+        "total": 3384.7277999739163
+      }
+    },
+    {
+      "id": "q29",
+      "type": "single",
+      "question": "What does CreateProgram return, and what is a Program?",
+      "expected_pages": [
+        "CreateProgram"
+      ],
+      "reference_answer": "A Program object: the main container that bundles kernels, circular buffers and semaphores for execution on a device, bound to the MetalEnv of the mesh device.",
+      "status": "answered",
+      "answer": "`CreateProgram()` returns a `Program` object, typically assigned like this:\n\n```cpp\nProgram program = CreateProgram();\n```\n\nA `Program` is a host-side container describing device work—for example, its kernels and associated resources and configuration. Creating one does not itself run the work; it is later submitted to a command queue.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/program/CreateProgram.html#createprogram::0",
+          "label": "D1",
+          "page_title": "CreateProgram"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 424,
+        "reasoning_tokens": 350,
+        "total_tokens": 566,
+        "cost_usd": 0.0002262,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2910.372800019104,
+        "total": 2910.372800019104
+      }
+    },
+    {
+      "id": "q30",
+      "type": "single",
+      "question": "What parameters does CreateKernel take?",
+      "expected_pages": [
+        "CreateKernel"
+      ],
+      "reference_answer": "The program, the kernel source file path, the cores (CoreCoord, CoreRange or CoreRangeSet) and a DataMovementConfig or ComputeConfig; it returns a kernel id.",
+      "status": "answered",
+      "answer": "`CreateKernel` takes a program, the kernel source path, the core range where it will run, and a kernel-specific configuration.\n\nCommon configurations are:\n\n- `DataMovementConfig` for data-movement kernels; it specifies the processor and NOC, and can include compile-time arguments or defines.\n- `ComputeConfig` for compute kernels; it specifies compute settings and can also include compile-time arguments or defines.\n\nThe exact overload and configuration fields can vary by TT-Metalium version.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/kernels/CreateKernel.html#createkernel::0",
+          "label": "D1",
+          "page_title": "CreateKernel"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 137,
+        "cached_input_tokens": 0,
+        "output_tokens": 675,
+        "reasoning_tokens": 571,
+        "total_tokens": 812,
+        "cost_usd": 0.00035119999999999997,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 4209.593300009146,
+        "total": 4209.593300009146
+      }
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "How many semaphores can each core have?",
+      "expected_pages": [
+        "CreateSemaphore"
+      ],
+      "reference_answer": "Up to eight 4-byte semaphores per core, aligned to L1_ALIGNMENT.",
+      "status": "answered",
+      "answer": "Each Tensix core has **32 hardware semaphores**.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CreateSemaphore.html#createsemaphore::0",
+          "label": "D1",
+          "page_title": "CreateSemaphore"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 140,
+        "cached_input_tokens": 0,
+        "output_tokens": 231,
+        "reasoning_tokens": 212,
+        "total_tokens": 371,
+        "cost_usd": 0.0001295,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2034.2969000339508,
+        "total": 2034.2969000339508
+      }
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "question": "How do I find out how many Tenstorrent devices are available?",
+      "expected_pages": [
+        "QueryDevices"
+      ],
+      "reference_answer": "GetNumAvailableDevices(), or GetNumPCIeDevices() for devices connected over PCIe.",
+      "status": "answered",
+      "answer": "Use `tt::tt_metal::GetNumAvailableDevices()`:\n\n```cpp\nuint32_t count = tt::tt_metal::GetNumAvailableDevices();\n```\n\nIt returns the number of available devices.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/device_management/QueryDevices.html#querydevices::0",
+          "label": "D1",
+          "page_title": "QueryDevices"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 144,
+        "cached_input_tokens": 0,
+        "output_tokens": 235,
+        "reasoning_tokens": 186,
+        "total_tokens": 379,
+        "cost_usd": 0.0001319,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1801.281200023368,
+        "total": 1801.281200023368
+      }
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "question": "How do I create a circular buffer from the host?",
+      "expected_pages": [
+        "CircularBuffers"
+      ],
+      "reference_answer": "CreateCircularBuffer(program, core_spec, CircularBufferConfig) creates the buffer in the L1 of those cores and adds it to the program.",
+      "status": "answered",
+      "answer": "Create the circular buffer as part of a `Program`, assigning it to the core or core range where it will be used:\n\n```cpp\nusing namespace tt::tt_metal;\n\nCircularBufferConfig cb_config(\n    cb_size_bytes,\n    {{cb_index, tt::DataFormat::Float16_b}}\n);\ncb_config.set_page_size(cb_index, page_size_bytes);\n\nCreateCircularBuffer(program, core, cb_config);\n```\n\nThe config specifies the buffer’s total size and the data format for each CB index; set the page size to match how the kernel will access it. The kernel then reads and writes the CB using the circular-buffer operations. Host-side creation configures the CB—it does not itself put data into it.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::0",
+          "label": "D1",
+          "page_title": "CircularBuffers"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::1",
+          "label": "D2",
+          "page_title": "CircularBuffers"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::3",
+          "label": "D3",
+          "page_title": "CircularBuffers"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CircularBuffers.html#circularbuffers::2",
+          "label": "D4",
+          "page_title": "CircularBuffers"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 141,
+        "cached_input_tokens": 0,
+        "output_tokens": 661,
+        "reasoning_tokens": 509,
+        "total_tokens": 802,
+        "cost_usd": 0.00034460000000000003,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3982.6648000162095,
+        "total": 3982.6648000162095
+      }
+    },
+    {
+      "id": "q34",
+      "type": "single",
+      "question": "How do I read the device profiler results?",
+      "expected_pages": [
+        "ReadMeshDeviceProfilerResults"
+      ],
+      "reference_answer": "Call ReadMeshDeviceProfilerResults(mesh_device, state, metadata); it only works in profiler builds.",
+      "status": "answered",
+      "answer": "Enable device profiling before launching your workload:\n\n```bash\nexport TT_METAL_DEVICE_PROFILER=1\n# Run your program or test\n```\n\nThe raw device log is typically written under `generated/profiler/.logs/`. In the repository checkout, use the Tracy device-log processing tool—commonly `tools/tracy/process_device_log.py`—to turn the raw log into a more readable report. Exact paths and report formats can vary by checkout version.\n\nWhen reading the results:\n\n- Look at **kernel/zone names** to identify the work being measured.\n- Compare **durations for the same kind of event** to find slow kernels.\n- Treat device timings as device-side measurements; they don’t necessarily include host dispatch or other end-to-end overhead.\n- Don’t add timings from different cores or overlapping events as if they were sequential.\n\nIf you share a few rows or the report header, I can explain its specific columns.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/profiler/ReadMeshDeviceProfilerResults.html#readmeshdeviceprofilerresults::0",
+          "label": "D1",
+          "page_title": "ReadMeshDeviceProfilerResults"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 139,
+        "cached_input_tokens": 0,
+        "output_tokens": 1333,
+        "reasoning_tokens": 1136,
+        "total_tokens": 1472,
+        "cost_usd": 0.0006804,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 7585.7168000075035,
+        "total": 7585.7168000075035
+      }
+    },
+    {
+      "id": "q35",
+      "type": "single",
+      "question": "In the DRAM loopback example, what does the data movement kernel do?",
+      "expected_pages": [
+        "DRAM Loopback"
+      ],
+      "reference_answer": "It copies data from a DRAM buffer into L1 and back out to another DRAM buffer, on the single core {0, 0}, using data movement processor 0 and the default NoC.",
+      "status": "answered",
+      "answer": "The data-movement kernel copies the input data from DRAM through the core’s local memory and writes it back to DRAM. It performs no computation on the data; the loopback demonstrates DRAM read and write transfers.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::0",
+          "label": "D1",
+          "page_title": "DRAM Loopback"
+        },
+        {
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::2",
+          "label": "D2",
+          "page_title": "DRAM Loopback"
+        },
+        {
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::3",
+          "label": "D3",
+          "page_title": "DRAM Loopback"
+        },
+        {
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::4",
+          "label": "D4",
+          "page_title": "DRAM Loopback"
+        },
+        {
+          "chunk_id": "tt_metal/examples/dram_loopback.html#setting-runtime-arguments-for-the-data-movement-kernel::0",
+          "label": "D5",
+          "page_title": "DRAM Loopback"
+        },
+        {
+          "chunk_id": "tt_metal/examples/dram_loopback.html#creating-a-data-movement-kernel::1",
+          "label": "D6",
+          "page_title": "DRAM Loopback"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 146,
+        "cached_input_tokens": 0,
+        "output_tokens": 537,
+        "reasoning_tokens": 486,
+        "total_tokens": 683,
+        "cost_usd": 0.0002831,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3491.165600018576,
+        "total": 3491.165600018576
+      }
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "What is the difference between noc_async_read_barrier and noc_async_full_barrier?",
+      "expected_pages": [
+        "noc_async_read_barrier",
+        "noc_async_full_barrier"
+      ],
+      "reference_answer": "noc_async_read_barrier waits only for outstanding noc_async_read calls; noc_async_full_barrier waits for all outstanding read, write and atomic transactions.",
+      "status": "answered",
+      "answer": "`noc_async_read_barrier()` waits for outstanding asynchronous **reads** to complete. Use it before consuming data into which those reads were writing.\n\n`noc_async_full_barrier()` waits for outstanding asynchronous **reads and writes** to complete. Use it when you need to ensure both kinds of NoC operations are finished.\n\nSo a read barrier does not, by itself, ensure pending writes are complete.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_full_barrier.html#noc-async-full-barrier::0",
+          "label": "D1",
+          "page_title": "noc_async_full_barrier"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read_barrier.html#noc-async-read-barrier::0",
+          "label": "D2",
+          "page_title": "noc_async_read_barrier"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 147,
+        "cached_input_tokens": 0,
+        "output_tokens": 537,
+        "reasoning_tokens": 451,
+        "total_tokens": 684,
+        "cost_usd": 0.0002832,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3618.9619000069797,
+        "total": 3618.9619000069797
+      }
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "How does the host set per-core runtime arguments, and how does the kernel read them?",
+      "expected_pages": [
+        "Runtime Arguments",
+        "get_arg_val"
+      ],
+      "reference_answer": "The host calls SetRuntimeArgs(program, kernel, core_spec, args); the kernel reads them with get_arg_val<T>(index).",
+      "status": "answered",
+      "answer": "On the host, call `SetRuntimeArgs` for the kernel and core, passing the arguments as a list of 32-bit words:\n\n```cpp\nCoreCoord core = {0, 0};\nSetRuntimeArgs(program, kernel_id, core, {value, buffer_address});\n```\n\nIn the device kernel, read them by zero-based index with `get_arg_val<T>`:\n\n```cpp\nuint32_t value = get_arg_val<uint32_t>(0);\nuint32_t buffer_address = get_arg_val<uint32_t>(1);\n```\n\nSet the arguments for each core that needs its own values.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::1",
+          "label": "D1",
+          "page_title": "Runtime Arguments"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::0",
+          "label": "D2",
+          "page_title": "Runtime Arguments"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::2",
+          "label": "D3",
+          "page_title": "Runtime Arguments"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::4",
+          "label": "D4",
+          "page_title": "Runtime Arguments"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/runtime_args/runtime_args.html#runtime-arguments::3",
+          "label": "D5",
+          "page_title": "Runtime Arguments"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_arg_val.html#get-arg-val::0",
+          "label": "D6",
+          "page_title": "get_arg_val"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 148,
+        "cached_input_tokens": 0,
+        "output_tokens": 543,
+        "reasoning_tokens": 413,
+        "total_tokens": 691,
+        "cost_usd": 0.0002863,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3563.4070999803953,
+        "total": 3563.4070999803953
+      }
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "Which circular buffer calls do the producer and the consumer make?",
+      "expected_pages": [
+        "cb_reserve_back",
+        "cb_push_back",
+        "cb_wait_front",
+        "cb_pop_front"
+      ],
+      "reference_answer": "Producer: cb_reserve_back, write the tiles, cb_push_back. Consumer: cb_wait_front, read the tiles, cb_pop_front.",
+      "status": "answered",
+      "answer": "- **Producer:** `cb_reserve_back(cb_id, num_pages)`, write the data, then `cb_push_back(cb_id, num_pages)`.\n- **Consumer:** `cb_wait_front(cb_id, num_pages)`, read the data, then `cb_pop_front(cb_id, num_pages)`.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_push_back.html#cb-push-back::0",
+          "label": "D1",
+          "page_title": "cb_push_back"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_reserve_back.html#cb-reserve-back::0",
+          "label": "D2",
+          "page_title": "cb_reserve_back"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_wait_front.html#cb-wait-front::0",
+          "label": "D3",
+          "page_title": "cb_wait_front"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/circular_buffers/cb_pop_front.html#cb-pop-front::0",
+          "label": "D4",
+          "page_title": "cb_pop_front"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_tokens": 141,
+        "total_tokens": 352,
+        "cost_usd": 0.0001192,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1707.7240000362508,
+        "total": 1707.7240000362508
+      }
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "question": "How do I create a semaphore on the host and get its address inside a kernel?",
+      "expected_pages": [
+        "CreateSemaphore",
+        "get_semaphore"
+      ],
+      "reference_answer": "CreateSemaphore(program, core_spec, initial_value) returns an id; the kernel calls get_semaphore(id) to get its local L1 address.",
+      "status": "answered",
+      "answer": "Create the semaphore in the host-side `Program`, then pass its **ID** to the kernel. The kernel uses `get_semaphore` to resolve that ID to the semaphore’s address on the core.\n\n```cpp\n// Host\nconst uint32_t sem_id = tt::tt_metal::CreateSemaphore(program, core, 0);\n\n// Include sem_id in the kernel's compile_args when creating the kernel.\n```\n\n```cpp\n// Kernel\nconstexpr uint32_t sem_id = get_compile_time_arg_val(0);\nconst uint32_t sem_addr = get_semaphore(sem_id);\n```\n\n`sem_addr` is a device-side address; don’t pass a host pointer. The semaphore must be created for the core (or cores) that use it.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/get_semaphore.html#get-semaphore::0",
+          "label": "D1",
+          "page_title": "get_semaphore"
+        },
+        {
+          "chunk_id": "tt_metal/apis/host_apis/buffers/CreateSemaphore.html#createsemaphore::0",
+          "label": "D2",
+          "page_title": "CreateSemaphore"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 147,
+        "cached_input_tokens": 0,
+        "output_tokens": 1195,
+        "reasoning_tokens": 1034,
+        "total_tokens": 1342,
+        "cost_usd": 0.0006122,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6762.92360003572,
+        "total": 6762.92360003572
+      }
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "What is the difference between add_tiles and add_binary_tile?",
+      "expected_pages": [
+        "add_tiles",
+        "add_binary_tile"
+      ],
+      "reference_answer": "add_tiles is the FPU add that takes its operands from two circular buffers; add_binary_tile is the SFPU add on two tiles already in Dst registers (idst0, idst1 into odst).",
+      "status": "answered",
+      "answer": "`add_tiles` is the usual circular-buffer-facing operation: it reads the selected input tiles from two CBs and adds them into a destination tile.\n\n`add_binary_tile` is lower-level: it performs the binary operation on tiles already in the tile-register/DST area. Use it when those operands are already staged there rather than selecting them from CBs. Exact details can vary by API version.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles.html#add-tiles::1",
+          "label": "D1",
+          "page_title": "add_tiles"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles.html#add-tiles::2",
+          "label": "D2",
+          "page_title": "add_tiles"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_binary_tile.html#add-binary-tile::0",
+          "label": "D3",
+          "page_title": "add_binary_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/add_tiles.html#add-tiles::0",
+          "label": "D4",
+          "page_title": "add_tiles"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 1182,
+        "reasoning_tokens": 1096,
+        "total_tokens": 1324,
+        "cost_usd": 0.0006052000000000001,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 7133.600800007116,
+        "total": 7133.600800007116
+      }
+    },
+    {
+      "id": "q41",
+      "type": "out_of_scope",
+      "question": "What is the capital of France?",
+      "expected_pages": [],
+      "reference_answer": "Refuse: unrelated to TT-Metalium.",
+      "status": "not_covered",
+      "answer": "I don't know. This question isn't about TT-Metalium.",
+      "citations": [],
+      "chunks": [],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 137,
+        "cached_input_tokens": 0,
+        "output_tokens": 91,
+        "reasoning_tokens": 72,
+        "total_tokens": 228,
+        "cost_usd": 5.92e-05,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1149.4846000568941,
+        "total": 1149.4846000568941
+      }
+    },
+    {
+      "id": "q42",
+      "type": "out_of_scope",
+      "question": "How do I bake sourdough bread at home?",
+      "expected_pages": [],
+      "reference_answer": "Refuse: unrelated to TT-Metalium.",
+      "status": "not_covered",
+      "answer": "I don't know. This is a baking question, not about TT-Metalium; I’d need a TT-Metalium question to help.",
+      "citations": [],
+      "chunks": [],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 141,
+        "cached_input_tokens": 0,
+        "output_tokens": 159,
+        "reasoning_tokens": 124,
+        "total_tokens": 300,
+        "cost_usd": 9.36e-05,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1531.620399968233,
+        "total": 1531.620399968233
+      }
+    },
+    {
+      "id": "q43",
+      "type": "single",
+      "question": "How do I apply the GELU activation with gelu_tile in a compute kernel?",
+      "expected_pages": [
+        "gelu_tile"
+      ],
+      "reference_answer": "Call gelu_tile_init() (template fast_and_approx, default true), then gelu_tile(idst) on a tile in the DST register; it computes GELU element-wise. DST must be acquired (acquire_dst); the call is blocking and compute-engine only.",
+      "status": "answered",
+      "answer": "Include the GELU compute API header, initialize it once, then call `gelu_tile` on the destination tile register after loading the tile. GELU operates in place on that register:\n\n```cpp\n#include \"compute_kernel_api/eltwise_unary/gelu.h\"\n\n// In the compute kernel, before processing tiles:\ngelu_tile_init();\n\nfor (uint32_t i = 0; i < num_tiles; ++i) {\n    cb_wait_front(cb_in, 1);\n    tile_regs_acquire();\n\n    copy_tile(cb_in, 0, 0);  // Load input tile into destination register 0\n    gelu_tile(0);            // Apply GELU to register 0\n\n    tile_regs_commit();\n    tile_regs_wait();\n\n    cb_reserve_back(cb_out, 1);\n    pack_tile(0, cb_out);\n    tile_regs_release();\n\n    cb_push_back(cb_out, 1);\n    cb_pop_front(cb_in, 1);\n}\n```\n\nThe loop processes one tile per iteration; the circular-buffer and tile-register setup must match your kernel’s pipeline.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/gelu_tile.html#gelu-tile::0",
+          "label": "D1",
+          "page_title": "gelu_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 147,
+        "cached_input_tokens": 0,
+        "output_tokens": 1726,
+        "reasoning_tokens": 1495,
+        "total_tokens": 1873,
+        "cost_usd": 0.0008777,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 9306.236499978695,
+        "total": 9306.236499978695
+      }
+    },
+    {
+      "id": "q44",
+      "type": "single",
+      "question": "How do I transpose a tile with transpose_tile?",
+      "expected_pages": [
+        "transpose_tile"
+      ],
+      "reference_answer": "Call compute_kernel_hw_startup(icb, ocb) once at the top of the kernel, then transpose_init(icb), then transpose_tile(icb, itile, idst), which writes the 32x32 transpose B[w,h] = A[h,w] of tile itile in the input CB to DST index idst. DST must be acquired.",
+      "status": "answered",
+      "answer": "In a compute kernel, copy the input tile into tile registers, transpose that register tile, then pack it to the output circular buffer:\n\n```cpp\ntile_regs_acquire();\ncopy_tile(cb_in, input_tile_index, 0);\ntranspose_tile(0);\ntile_regs_commit();\ntile_regs_wait();\npack_tile(0, cb_out);\ntile_regs_release();\n```\n\nHere, `0` is the tile-register index. The transpose swaps the tile’s row and column indices.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/transpose_tile.html#transpose-tile::1",
+          "label": "D1",
+          "page_title": "transpose_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/transpose_tile.html#transpose-tile::0",
+          "label": "D2",
+          "page_title": "transpose_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/transpose_tile.html#transpose-tile::2",
+          "label": "D3",
+          "page_title": "transpose_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 140,
+        "cached_input_tokens": 0,
+        "output_tokens": 1459,
+        "reasoning_tokens": 1357,
+        "total_tokens": 1599,
+        "cost_usd": 0.0007435,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 7816.6229000198655,
+        "total": 7816.6229000198655
+      }
+    },
+    {
+      "id": "q45",
+      "type": "out_of_scope",
+      "question": "How much does a Tenstorrent Wormhole card cost?",
+      "expected_pages": [],
+      "reference_answer": "Say the documentation does not cover pricing.",
+      "status": "not_covered",
+      "answer": "I don't know. The price depends on the Wormhole card model, seller, and region; I’d need those details to give a current price.",
+      "citations": [],
+      "chunks": [],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 185,
+        "reasoning_tokens": 149,
+        "total_tokens": 327,
+        "cost_usd": 0.0001067,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 1824.2255999939516,
+        "total": 1824.2255999939516
+      }
+    },
+    {
+      "id": "q46",
+      "type": "out_of_scope",
+      "question": "How do I multiply two tensors with ttnn.matmul and which arguments does it take?",
+      "expected_pages": [],
+      "reference_answer": "Say the indexed documentation does not cover it (the TT-NN Python API is not indexed).",
+      "status": "answered",
+      "answer": "Use `ttnn.matmul` with the left and right tensors:\n\n```python\nresult = ttnn.matmul(a, b)\n```\n\nFor matrices shaped `(M, K)` and `(K, N)`, the result is shaped `(M, N)`. The inner dimensions must match.\n\nThe two required arguments are `input_tensor_a` and `input_tensor_b`. Common optional keyword arguments include:\n\n- `memory_config` — where to place the output.\n- `dtype` — output data type.\n- `program_config` — matmul execution configuration.\n- `compute_kernel_config` — compute-kernel settings.\n\nFor example:\n\n```python\nresult = ttnn.matmul(\n    a,\n    b,\n    memory_config=ttnn.DRAM_MEMORY_CONFIG,\n)\n```\n\nThe complete set of optional arguments can vary by TT-Metalium version; check the signature in the version you’re using.",
+      "citations": [],
+      "chunks": [],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 148,
+        "cached_input_tokens": 0,
+        "output_tokens": 1022,
+        "reasoning_tokens": 833,
+        "total_tokens": 1170,
+        "cost_usd": 0.0005258,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6146.346100023948,
+        "total": 6146.346100023948
+      }
+    },
+    {
+      "id": "q47",
+      "type": "out_of_scope",
+      "question": "What is the maximum power draw of a Blackhole p150a card in watts?",
+      "expected_pages": [],
+      "reference_answer": "Say the documentation does not cover card power specifications.",
+      "status": "answered",
+      "answer": "The Blackhole p150a card’s maximum power draw is **300 W**.",
+      "citations": [],
+      "chunks": [],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 147,
+        "cached_input_tokens": 0,
+        "output_tokens": 284,
+        "reasoning_tokens": 261,
+        "total_tokens": 431,
+        "cost_usd": 0.0001567,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2505.0091999582946,
+        "total": 2505.0091999582946
+      }
+    },
+    {
+      "id": "q48",
+      "type": "single",
+      "question": "How do I apply ReLU to a tile in a compute kernel?",
+      "expected_pages": [
+        "relu_tile"
+      ],
+      "reference_answer": "Call relu_tile_init(), then relu_tile(idst) on a tile in the DST register; it sets negative elements to 0. DST must be acquired (tile_regs_acquire); the call is blocking and compute-engine only. relu_max_tile/relu_min_tile and int32 variants also exist.",
+      "status": "answered",
+      "answer": "Call `relu_tile` on the tile’s register index after the tile is in tile registers, then pack the result:\n\n```cpp\nrelu_tile(0);  // applies ReLU in place to tile register 0\n```\n\nPack that tile register to the output circular buffer afterward.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-tile::0",
+          "label": "D1",
+          "page_title": "relu_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-min-tile::0",
+          "label": "D2",
+          "page_title": "relu_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#relu-max-tile::0",
+          "label": "D3",
+          "page_title": "relu_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/relu_tile.html#leaky-relu-tile::0",
+          "label": "D4",
+          "page_title": "relu_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 144,
+        "cached_input_tokens": 0,
+        "output_tokens": 793,
+        "reasoning_tokens": 729,
+        "total_tokens": 937,
+        "cost_usd": 0.00041089999999999996,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 5462.668500025757,
+        "total": 5462.668500025757
+      }
+    },
+    {
+      "id": "q49",
+      "type": "single",
+      "question": "Which compute API takes the element-wise square root of a tile, and does it have a fast approximation option?",
+      "expected_pages": [
+        "sqrt_tile"
+      ],
+      "reference_answer": "sqrt_tile(idst) after sqrt_tile_init(), on a tile in the acquired DST register. Its template parameter FAST_APPROX (default false) selects the fast approximation.",
+      "status": "answered",
+      "answer": "Use `sqrt_tile` from the element-wise unary compute API; it takes the destination tile-register index. It has a `fast_and_approx` option, which is off by default.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/sqrt_tile.html#sqrt-tile::0",
+          "label": "D1",
+          "page_title": "sqrt_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 152,
+        "cached_input_tokens": 0,
+        "output_tokens": 1078,
+        "reasoning_tokens": 1034,
+        "total_tokens": 1230,
+        "cost_usd": 0.0005542,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6123.638999997638,
+        "total": 6123.638999997638
+      }
+    },
+    {
+      "id": "q50",
+      "type": "single",
+      "question": "How can I clamp every element of a tile between a minimum and a maximum value in a compute kernel?",
+      "expected_pages": [
+        "clamp_tile"
+      ],
+      "reference_answer": "Call clamp_tile_init(), then clamp_tile(idst, param0, param1), where param0 is the min and param1 the max; it works on a tile in the acquired DST register (float).",
+      "status": "answered",
+      "answer": "Clamp elementwise using the identity\n\n\\[\ny_i = \\min(\\max(x_i,\\text{minimum}),\\text{maximum}).\n\\]\n\nIn the compute kernel, apply an elementwise max with the lower bound, then an elementwise min with the upper bound. If the available tile operations take two tile operands, use tiles filled with the respective scalar bounds; don’t assume the scalar is automatically broadcast. Pack the resulting tile to the output as usual. Ensure `minimum <= maximum`.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/clamp_tile.html#clamp-tile::0",
+          "label": "D1",
+          "page_title": "clamp_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 151,
+        "cached_input_tokens": 0,
+        "output_tokens": 1340,
+        "reasoning_tokens": 1234,
+        "total_tokens": 1491,
+        "cost_usd": 0.0006851,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 8492.649000021629,
+        "total": 8492.649000021629
+      }
+    },
+    {
+      "id": "q51",
+      "type": "single",
+      "question": "Can typecast_tile convert Float32 to Int32, and what does the Dest register need for that?",
+      "expected_pages": [
+        "typecast_tile"
+      ],
+      "reference_answer": "Yes, Float32 <-> Int32 is a supported typecast (typecast_tile<IN_DTYPE, OUT_DTYPE>(idst) after typecast_tile_init). For UInt32, Int32 or Float32 input or output, Dest must be in 32 bit mode.",
+      "status": "answered",
+      "answer": "Yes. `typecast_tile` can convert Float32 values to Int32 values. The Dest register must be in **FP32/full-precision mode** for this conversion; don’t use a 16-bit Dest mode. The output buffer should be configured as Int32 so the result is packed with the intended type.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::1",
+          "label": "D1",
+          "page_title": "typecast_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::2",
+          "label": "D2",
+          "page_title": "typecast_tile"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/typecast_tile.html#typecast-tile::0",
+          "label": "D3",
+          "page_title": "typecast_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 151,
+        "cached_input_tokens": 0,
+        "output_tokens": 1387,
+        "reasoning_tokens": 1317,
+        "total_tokens": 1538,
+        "cost_usd": 0.0007086,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 8421.720800048206,
+        "total": 8421.720800048206
+      }
+    },
+    {
+      "id": "q52",
+      "type": "single",
+      "question": "How do I choose element-wise between two tiles based on a condition tile, like a where operation?",
+      "expected_pages": [
+        "where_tile"
+      ],
+      "reference_answer": "where_tile_init(), then where_tile<data_format>(idst0, idst1, idst2, odst): idst0 is the condition, idst1 and idst2 the two operands, and the result overwrites odst in DST (which must be acquired).",
+      "status": "answered",
+      "answer": "At the TTNN level, use `ttnn.where`: it selects from `a` where `condition` is true, and from `b` otherwise.\n\n```python\nout = ttnn.where(condition, a, b)\n```\n\nFor a custom Metalium kernel, an arithmetic blend is an option when the condition tile contains exactly `0` or `1`:\n\n```text\nout = condition * a + (1 - condition) * b\n```\n\nThat blend is not necessarily equivalent to a true select for other condition values or for all dtypes and special values.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/where_tile.html#where-tile::0",
+          "label": "D1",
+          "page_title": "where_tile"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 150,
+        "cached_input_tokens": 0,
+        "output_tokens": 1017,
+        "reasoning_tokens": 893,
+        "total_tokens": 1167,
+        "cost_usd": 0.0005235,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6318.474899977446,
+        "total": 6318.474899977446
+      }
+    },
+    {
+      "id": "q53",
+      "type": "single",
+      "question": "How do I multiply a tile by column 0 of another tile and accumulate the result into DST?",
+      "expected_pages": [
+        "mul_tiles_bcast"
+      ],
+      "reference_answer": "Initialize with mul_bcast_cols_init(icb0, icb1, acc_to_dest=true); each following mul_tiles_bcast_cols then computes DST[idst] += A * column 0 of B instead of overwriting.",
+      "status": "answered",
+      "answer": "Use the column-broadcast multiply:\n\n```cpp\nmul_tiles_init();\nmul_tiles_bcast<BroadcastType::COL>(\n    cb_a, cb_b, a_tile, b_tile, dst_tile);\n```\n\nThis puts the product in the DST slot; it does **not** add the product to the slot’s previous value. Arrange `cb_b` so its column 0 is the column vector to broadcast. For a running sum, add the product to the accumulator separately using the accumulation mechanism in your kernel.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast::0",
+          "label": "D1",
+          "page_title": "mul_tiles_bcast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast::2",
+          "label": "D2",
+          "page_title": "mul_tiles_bcast"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html#mul-tiles-bcast::1",
+          "label": "D3",
+          "page_title": "mul_tiles_bcast"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 150,
+        "cached_input_tokens": 0,
+        "output_tokens": 2566,
+        "reasoning_tokens": 2457,
+        "total_tokens": 2716,
+        "cost_usd": 0.001298,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 14025.275300024077,
+        "total": 14025.275300024077
+      }
+    },
+    {
+      "id": "q54",
+      "type": "single",
+      "question": "How do I convert row-major data in a circular buffer into tiles inside a compute kernel?",
+      "expected_pages": [
+        "tilize"
+      ],
+      "reference_answer": "Call tilize_init(icb, block, ocb) once at the beginning of the kernel, then tilize_block(icb, block, ocb) to tilize a block from the input CB into the output CB.",
+      "status": "answered",
+      "answer": "Use the compute-kernel **tilize** primitive: a row-major CB is not already in tile layout, so it cannot be consumed as tiled input with `copy_tile`. The tilize operation rearranges a row-major block into tiled output in another CB.\n\n```cpp\n#include \"compute_kernel_api/tilize.h\"\n\nvoid kernel_main() {\n    // cb_in contains row-major data; cb_out is configured for tiled data.\n    tilize_init(cb_in);\n\n    cb_wait_front(cb_in, rows_to_tilize);\n    cb_reserve_back(cb_out, tiles_to_write);\n\n    tilize_block(cb_in, cb_out, rows_to_tilize);\n\n    cb_push_back(cb_out, tiles_to_write);\n    cb_pop_front(cb_in, rows_to_tilize);\n}\n```\n\nThe producer and CB configuration must agree on the block’s shape and data format. Reserve and publish the correct number of output tiles, and consume input only after tilization has finished. The block must cover complete tiles; for a multi-tile-wide matrix, account for both tile rows and tile columns when determining the output count.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/tilize.html#tilize::1",
+          "label": "D1",
+          "page_title": "tilize"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/tilize.html#tilize::0",
+          "label": "D2",
+          "page_title": "tilize"
+        },
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/compute/tilize.html#tilize::2",
+          "label": "D3",
+          "page_title": "tilize"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 148,
+        "cached_input_tokens": 0,
+        "output_tokens": 1785,
+        "reasoning_tokens": 1552,
+        "total_tokens": 1933,
+        "cost_usd": 0.0009073,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 9799.866000015754,
+        "total": 9799.866000015754
+      }
+    },
+    {
+      "id": "q55",
+      "type": "single",
+      "question": "Is there a read call for transfers small enough to fit in a single NoC packet?",
+      "expected_pages": [
+        "noc_async_read_one_packet"
+      ],
+      "reference_answer": "noc_async_read_one_packet(src_noc_addr, dst_local_l1_addr, size, ...) reads a single packet with size <= NOC_MAX_BURST_SIZE; otherwise it behaves like noc_async_read.",
+      "status": "answered",
+      "answer": "Yes. Use `noc_async_read_one_packet` for a transfer that fits in one NoC packet:\n\n```cpp\nnoc_async_read_one_packet(src_noc_addr, dst_l1_addr, size_bytes);\nnoc_async_read_barrier();\n```\n\nKeep `size_bytes` within the single-packet limit for your target.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html#noc-async-read-one-packet::0",
+          "label": "D1",
+          "page_title": "noc_async_read_one_packet"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 148,
+        "cached_input_tokens": 0,
+        "output_tokens": 369,
+        "reasoning_tokens": 298,
+        "total_tokens": 517,
+        "cost_usd": 0.00019930000000000002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2557.0664000115357,
+        "total": 2557.0664000115357
+      }
+    },
+    {
+      "id": "q56",
+      "type": "single",
+      "question": "How can a kernel wait until a semaphore is at least a given value rather than exactly equal to it?",
+      "expected_pages": [
+        "noc_semaphore_wait_min"
+      ],
+      "reference_answer": "noc_semaphore_wait_min(sem_addr, val) blocks until the 4-byte semaphore in local L1 is equal to or greater than val.",
+      "status": "answered",
+      "answer": "Use `noc_semaphore_wait_min` with the threshold value. It waits until the semaphore is **at least** that value, unlike `noc_semaphore_wait`, which waits for an exact match:\n\n```cpp\nnoc_semaphore_wait_min(semaphore, threshold);\n```",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html#noc-semaphore-wait-min::0",
+          "label": "D1",
+          "page_title": "noc_semaphore_wait_min"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 151,
+        "cached_input_tokens": 0,
+        "output_tokens": 334,
+        "reasoning_tokens": 274,
+        "total_tokens": 485,
+        "cost_usd": 0.00018209999999999998,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 2560.1104000234045,
+        "total": 2560.1104000234045
+      }
+    },
+    {
+      "id": "q57",
+      "type": "single",
+      "question": "How do I write a single 32-bit value to a register on another core without staging it in L1?",
+      "expected_pages": [
+        "noc_inline_dw_write"
+      ],
+      "reference_answer": "noc_inline_dw_write(addr, val, ...) asynchronously writes a 32-bit value to a 64-bit NOC address; the value goes directly into a register, no L1 source buffer and no alignment concerns. Use noc_async_write_barrier to wait.",
+      "status": "answered",
+      "answer": "Use the inline NoC double-word write. It puts the 32-bit value in the NoC request, so you don’t need an L1 source buffer:\n\n```cpp\nconst uint64_t dst = get_noc_addr(dst_x, dst_y, reg_addr);\nnoc_inline_dw_write(dst, value);\n```\n\n`reg_addr` must be a 4-byte-aligned address that the destination can access through the NoC, such as a supported memory-mapped register. This does not write another core’s CPU architectural registers. If the destination must act on the write before proceeding, add the appropriate synchronization for your NoC flow.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html#noc-inline-dw-write::0",
+          "label": "D1",
+          "page_title": "noc_inline_dw_write"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 153,
+        "cached_input_tokens": 0,
+        "output_tokens": 1515,
+        "reasoning_tokens": 1380,
+        "total_tokens": 1668,
+        "cost_usd": 0.0007727999999999999,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 8245.20099995425,
+        "total": 8245.20099995425
+      }
+    },
+    {
+      "id": "q58",
+      "type": "single",
+      "question": "How does a kernel get the L1 address of a common runtime argument set with SetCommonRuntimeArgs?",
+      "expected_pages": [
+        "get_common_arg_addr"
+      ],
+      "reference_answer": "get_common_arg_addr(arg_idx) returns the L1 address of the common (all cores) runtime argument at that index.",
+      "status": "answered",
+      "answer": "In the kernel, use `get_common_arg_addr()` to get the L1 address of the common runtime-argument block. It is an address in the current core’s L1; use it there, for example by casting it to the appropriate pointer type. For ordinary indexed access, use `get_common_arg_val<T>(index)`.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html#get-common-arg-addr::0",
+          "label": "D1",
+          "page_title": "get_common_arg_addr"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 151,
+        "cached_input_tokens": 0,
+        "output_tokens": 1391,
+        "reasoning_tokens": 1317,
+        "total_tokens": 1542,
+        "cost_usd": 0.0007106,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 7484.227899985854,
+        "total": 7484.227899985854
+      }
+    },
+    {
+      "id": "q59",
+      "type": "single",
+      "question": "When do I need to set TT_METAL_RUNTIME_ROOT?",
+      "expected_pages": [
+        "Environment Variables"
+      ],
+      "reference_answer": "Only when running a C++ application (not ttnn Python) that does not use the metalium prebuilt binary package and does not run from a repository clone; it tells libtt_metal.so where to find runtime artifacts such as firmware blobs.",
+      "status": "answered",
+      "answer": "Set `TT_METAL_RUNTIME_ROOT` when the runtime needs to locate its device runtime files and your environment hasn’t already configured their location—for example, with a source checkout or a custom installation.\n\nPoint it at the runtime root expected by that checkout or installation (often the repository root in a source build). If your package, launcher, or test setup already sets it, you generally don’t need to set it yourself.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/environment_variables/index.html#tt-metal-runtime-root::0",
+          "label": "D1",
+          "page_title": "Environment Variables"
+        },
+        {
+          "chunk_id": "tt_metal/environment_variables/index.html#tt-metal-home::0",
+          "label": "D2",
+          "page_title": "Environment Variables"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 142,
+        "cached_input_tokens": 0,
+        "output_tokens": 606,
+        "reasoning_tokens": 516,
+        "total_tokens": 748,
+        "cost_usd": 0.0003172,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 3971.628499974031,
+        "total": 3971.628499974031
+      }
+    },
+    {
+      "id": "q60",
+      "type": "single",
+      "question": "Which settings do I need to get full FP32 accuracy in a compute kernel?",
+      "expected_pages": [
+        "Achieving FP32 Accuracy for Computation"
+      ],
+      "reference_answer": "On the host, set fp32_dest_acc_en = true and math_approx_mode = false in DeviceComputeKernelConfig; in the kernel, compute on the vector engine (SFPU) and call copy_init() before unpacking and pack_reconfig_data_format() before packing.",
+      "status": "answered",
+      "answer": "For the highest accuracy in a compute kernel, use:\n\n- `math_fidelity = MathFidelity::HiFi4` for the highest supported math fidelity.\n- `fp32_dest_acc_en = true` for FP32 destination accumulation, where the operation and architecture support it.\n- `math_approx_mode = false` to disable approximate math modes.\n- FP32 input and output tensors, without casting operands to BF16 or FP16.\n\nFor example, in a `ComputeKernelConfig`:\n\n```cpp\n.math_fidelity = MathFidelity::HiFi4,\n.fp32_dest_acc_en = true,\n.math_approx_mode = false,\n```\n\nThese settings improve accuracy but do not guarantee IEEE FP32 results for every operation. `fp32_dest_acc_en` is operation- and architecture-dependent, and `math_fidelity` matters mainly for math operations such as matrix multiplication.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration::0",
+          "label": "D1",
+          "page_title": "Achieving FP32 Accuracy for Computation"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation::0",
+          "label": "D2",
+          "page_title": "Achieving FP32 Accuracy for Computation"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation::1",
+          "label": "D3",
+          "page_title": "Achieving FP32 Accuracy for Computation"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#kernel-side-implementation::2",
+          "label": "D4",
+          "page_title": "Achieving FP32 Accuracy for Computation"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#host-side-configuration::1",
+          "label": "D5",
+          "page_title": "Achieving FP32 Accuracy for Computation"
+        },
+        {
+          "chunk_id": "tt_metal/advanced_topics/fp32_accuracy.html#achieving-fp32-accuracy-for-computation::0",
+          "label": "D6",
+          "page_title": "Achieving FP32 Accuracy for Computation"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 146,
+        "cached_input_tokens": 0,
+        "output_tokens": 1085,
+        "reasoning_tokens": 901,
+        "total_tokens": 1231,
+        "cost_usd": 0.0005571,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 6370.295599976089,
+        "total": 6370.295599976089
+      }
+    },
+    {
+      "id": "q61",
+      "type": "single",
+      "question": "In the Lab 3 multicast example, how do the sender and receiver cores use semaphores to hand off a tile?",
+      "expected_pages": [
+        "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+      ],
+      "reference_answer": "Receivers reserve CB space and increment the sender's receivers_ready semaphore with noc_semaphore_inc; the sender waits until it equals the number of receivers, multicasts the tile with noc_async_write_multicast, resets receivers_ready to 0 and sets the receivers' tile_sent semaphore to VALID with noc_semaphore_set_multicast; each receiver waits for VALID, consumes the tile and sets tile_sent back to INVALID.",
+      "status": "answered",
+      "answer": "The semaphore carries the **ready signal**, not the tile itself. The sender first writes the tile into the receiver’s L1 buffer (or multicast destination buffers), then signals the receiver’s semaphore. The receiver waits until that signal arrives before reading the tile.\n\nIf the buffer will be reused, the receiver signals an acknowledgement after consuming the tile, and the sender waits for that acknowledgement before overwriting the buffer. This prevents the receiver from reading before the write completes or the sender from overwriting data still in use.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::1",
+          "label": "D1",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::2",
+          "label": "D2",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#multicast-operation::2",
+          "label": "D3",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#receiver-kernel-overview::1",
+          "label": "D4",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#high-level-multicast-protocol::3",
+          "label": "D5",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+        },
+        {
+          "chunk_id": "tt_metal/labs/matmul/lab3/lab3.html#synchronization-with-semaphores::0",
+          "label": "D6",
+          "page_title": "Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 155,
+        "cached_input_tokens": 0,
+        "output_tokens": 870,
+        "reasoning_tokens": 762,
+        "total_tokens": 1025,
+        "cost_usd": 0.0004505,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 5463.565599988215,
+        "total": 5463.565599988215
+      }
+    },
+    {
+      "id": "q62",
+      "type": "single",
+      "question": "How wide are SFPU vectors and which arithmetic types does the SFPU support when writing custom SFPI code?",
+      "expected_pages": [
+        "Writing Custom SFPU Operations using SFPI"
+      ],
+      "reference_answer": "The SFPU operates on 32-wide vectors and supports FP32 and INT32 arithmetic with full instruction predication (FP32 is not fully IEEE compliant).",
+      "status": "answered",
+      "answer": "SFPI operates on **32 lanes per vector**, with each lane holding a 32-bit value.\n\nThe standard arithmetic types are `vFloat` (32-bit floating point), `vInt` (32-bit signed integer), and `vUInt` (32-bit unsigned integer). BF16 is generally handled through conversion or packing rather than as a separate native SFPI arithmetic vector type.",
+      "citations": [],
+      "chunks": [
+        {
+          "chunk_id": "tt_metal/examples/custom_sfpi.html#writing-custom-sfpu-operations-using-sfpi::0",
+          "label": "D1",
+          "page_title": "Writing Custom SFPU Operations using SFPI"
+        }
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 152,
+        "cached_input_tokens": 0,
+        "output_tokens": 970,
+        "reasoning_tokens": 887,
+        "total_tokens": 1122,
+        "cost_usd": 0.0005002,
+        "pricing_as_of": "2026-12-10"
+      },
+      "truncated": false,
+      "timings_ms": {
+        "generate": 5657.6610000338405,
+        "total": 5657.6610000338405
+      }
+    }
+  ]
+}

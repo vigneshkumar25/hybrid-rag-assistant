@@ -1,0 +1,24 @@
+{
+  "notes": [
+    "Chunking configuration (M4, Gate 2). Read by python -m ingestion.chunker.",
+    "All sizes are tokens of the embedding model's tokenizer, measured on the exact text that is embedded (context line included, [CLS]/[SEP] excluded).",
+    "chunk_size_tokens is the packing target; max_chunk_tokens is the hard limit (at most 510 for bge-small-en-v1.5). A group or block between the two keeps a chunk of its own instead of being split.",
+    "chunk_overlap_tokens: up to this many tokens of trailing units are repeated at the start of the next chunk of the same section.",
+    "min_chunk_tokens: a chunk whose own content is smaller is merged into a neighbour in the same section when the result fits max_chunk_tokens.",
+    "Separators are regular expressions tried in order; the text is cut after each match, so no character is lost. The last one must be \"\" (characters).",
+    "text: paragraphs, top-level list items or table rows, lines, sentences, words. code: blank lines, top-level statements, lines, words.",
+    "tokenizer_revision pins the exact model files; M5 must embed with the same model and revision.",
+    "Why 384/48: most chunks stay focused (median 278 tokens) while API entries and code examples stay whole; 256 split them about twice as often, 510 gave long, unfocused chunks."
+  ],
+  "tokenizer_model": "BAAI/bge-small-en-v1.5",
+  "tokenizer_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "chunk_size_tokens": 384,
+  "chunk_overlap_tokens": 48,
+  "min_chunk_tokens": 48,
+  "max_chunk_tokens": 510,
+  "text_separators": ["\n\n", "\n(?=\\S)", "\n", "(?<=[.!?])\\s+", " ", ""],
+  "code_separators": ["\n\n", "\n(?=\\S)", "\n", " ", ""],
+  "context_header": true,
+  "keep_intro_with_next": true,
+  "keep_code_with_explanation": true
+}

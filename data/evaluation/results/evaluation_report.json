@@ -1,0 +1,1292 @@
+{
+  "generated_at": "2026-12-22T15:24:00+00:00",
+  "source_files": {
+    "retrieval": "data/evaluation/results/retrieval_20261213T152804Z.json",
+    "experiments": "data/evaluation/results/experiments_20261219T152857Z.json",
+    "answers": "data/evaluation/results/answers_20261219T153337Z.json",
+    "grades": "data/evaluation/results/grades_20261219T153503Z.json"
+  },
+  "dataset": {
+    "questions": 45,
+    "by_type": {
+      "single": 35,
+      "multi": 5,
+      "out_of_scope": 5
+    },
+    "by_category": {
+      "common_kernel_apis": 7,
+      "compute_apis": 9,
+      "data_movement_noc": 8,
+      "getting_started_programming_model": 7,
+      "host_apis": 9
+    },
+    "ground_truth": "expected pages, reference answer and answer words written by the assistant from the indexed pages; the user's review is not yet confirmed"
+  },
+  "configuration": {
+    "index_records": 491,
+    "embedding_model": "BAAI/bge-small-en-v1.5@5c38ec7c405e",
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "retrieval": "dense cosine, ChromaDB HNSW (exact-equal top 10 verified in M6)",
+    "top_k": 5,
+    "min_similarity": 0.6,
+    "max_context_chars": 12000,
+    "generation_model": "gpt-6-luna",
+    "max_output_tokens": 1200,
+    "grader_model": "gpt-5.4-mini"
+  },
+  "retrieval": {
+    "n": 40,
+    "hit@1": 0.75,
+    "hit@3": 0.9,
+    "hit@5": 0.9,
+    "hit@10": 0.9,
+    "recall@5": 0.875,
+    "mrr@10": 0.825,
+    "answer@5": 0.925,
+    "hit@1_ci95": [
+      0.598,
+      0.858
+    ],
+    "hit@5_ci95": [
+      0.769,
+      0.96
+    ],
+    "answer@5_ci95": [
+      0.801,
+      0.974
+    ],
+    "retrieval_failure_rate": 0.1,
+    "by_type": {
+      "multi": {
+        "n": 5,
+        "hit@1": 0.6,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "hit@10": 0.8,
+        "recall@5": 0.7,
+        "mrr@10": 0.7,
+        "answer@5": 0.8,
+        "hit@1_ci95": [
+          0.231,
+          0.882
+        ],
+        "hit@5_ci95": [
+          0.376,
+          0.964
+        ],
+        "answer@5_ci95": [
+          0.376,
+          0.964
+        ]
+      },
+      "single": {
+        "n": 35,
+        "hit@1": 0.771,
+        "hit@3": 0.914,
+        "hit@5": 0.914,
+        "hit@10": 0.914,
+        "recall@5": 0.9,
+        "mrr@10": 0.843,
+        "answer@5": 0.943,
+        "hit@1_ci95": [
+          0.61,
+          0.879
+        ],
+        "hit@5_ci95": [
+          0.776,
+          0.97
+        ],
+        "answer@5_ci95": [
+          0.814,
+          0.984
+        ]
+      }
+    },
+    "by_category": {
+      "common_kernel_apis": {
+        "n": 7,
+        "hit@1": 0.571,
+        "hit@3": 0.714,
+        "hit@5": 0.714,
+        "hit@10": 0.714,
+        "recall@5": 0.714,
+        "mrr@10": 0.643,
+        "answer@5": 0.857,
+        "hit@1_ci95": [
+          0.25,
+          0.842
+        ],
+        "hit@5_ci95": [
+          0.359,
+          0.918
+        ],
+        "answer@5_ci95": [
+          0.487,
+          0.974
+        ]
+      },
+      "compute_apis": {
+        "n": 9,
+        "hit@1": 0.889,
+        "hit@3": 1,
+        "hit@5": 1,
+        "hit@10": 1,
+        "recall@5": 0.944,
+        "mrr@10": 0.944,
+        "answer@5": 1,
+        "hit@1_ci95": [
+          0.565,
+          0.98
+        ],
+        "hit@5_ci95": [
+          0.701,
+          1.0
+        ],
+        "answer@5_ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "data_movement_noc": {
+        "n": 8,
+        "hit@1": 0.5,
+        "hit@3": 0.75,
+        "hit@5": 0.75,
+        "hit@10": 0.75,
+        "recall@5": 0.75,
+        "mrr@10": 0.625,
+        "answer@5": 0.875,
+        "hit@1_ci95": [
+          0.215,
+          0.785
+        ],
+        "hit@5_ci95": [
+          0.409,
+          0.929
+        ],
+        "answer@5_ci95": [
+          0.529,
+          0.978
+        ]
+      },
+      "getting_started_programming_model": {
+        "n": 7,
+        "hit@1": 0.857,
+        "hit@3": 1,
+        "hit@5": 1,
+        "hit@10": 1,
+        "recall@5": 1.0,
+        "mrr@10": 0.929,
+        "answer@5": 0.857,
+        "hit@1_ci95": [
+          0.487,
+          0.974
+        ],
+        "hit@5_ci95": [
+          0.646,
+          1.0
+        ],
+        "answer@5_ci95": [
+          0.487,
+          0.974
+        ]
+      },
+      "host_apis": {
+        "n": 9,
+        "hit@1": 0.889,
+        "hit@3": 1,
+        "hit@5": 1,
+        "hit@10": 1,
+        "recall@5": 0.944,
+        "mrr@10": 0.944,
+        "answer@5": 1,
+        "hit@1_ci95": [
+          0.565,
+          0.98
+        ],
+        "hit@5_ci95": [
+          0.701,
+          1.0
+        ],
+        "answer@5_ci95": [
+          0.701,
+          1.0
+        ]
+      }
+    },
+    "threshold": {
+      "answerable_best_similarity": {
+        "min": 0.7119,
+        "median": 0.8215,
+        "max": 0.8908
+      },
+      "off_topic_best_similarity": [
+        0.4634,
+        0.5268
+      ],
+      "near_domain_best_similarity": [
+        0.6907,
+        0.7476,
+        0.7596
+      ],
+      "highest_threshold_keeping_all_answerable": 0.71
+    },
+    "experiments": {
+      "dense": {
+        "n": 40,
+        "hit@1": 0.75,
+        "hit@3": 0.9,
+        "hit@5": 0.9,
+        "recall@5": 0.875,
+        "rr": 0.825,
+        "answer@5": 0.925,
+        "gated_answer@5": 0.925,
+        "hit@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "hit@5_vs_dense": {
+          "wins": [],
+          "losses": [],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.801,
+          0.974
+        ],
+        "answer@5_vs_dense": {
+          "wins": [],
+          "losses": [],
+          "p": 1.0
+        },
+        "gated_answer@5_ci95": [
+          0.801,
+          0.974
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [],
+          "losses": [],
+          "p": 1.0
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.7
+      },
+      "dense-noinstr": {
+        "n": 40,
+        "hit@1": 0.75,
+        "hit@3": 0.9,
+        "hit@5": 0.9,
+        "recall@5": 0.875,
+        "rr": 0.825,
+        "answer@5": 0.9,
+        "gated_answer@5": 0.9,
+        "hit@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "hit@5_vs_dense": {
+          "wins": [],
+          "losses": [],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q37"
+          ],
+          "p": 1.0
+        },
+        "gated_answer@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q37"
+          ],
+          "p": 1.0
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.7
+      },
+      "dense-cap2": {
+        "n": 40,
+        "hit@1": 0.75,
+        "hit@3": 0.9,
+        "hit@5": 0.9,
+        "recall@5": 0.875,
+        "rr": 0.825,
+        "answer@5": 0.875,
+        "gated_answer@5": 0.875,
+        "hit@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "hit@5_vs_dense": {
+          "wins": [],
+          "losses": [],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.739,
+          0.945
+        ],
+        "answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q06",
+            "q25"
+          ],
+          "p": 0.5
+        },
+        "gated_answer@5_ci95": [
+          0.739,
+          0.945
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q06",
+            "q25"
+          ],
+          "p": 0.5
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.7
+      },
+      "dense-cap1": {
+        "n": 40,
+        "hit@1": 0.75,
+        "hit@3": 0.9,
+        "hit@5": 0.9,
+        "recall@5": 0.887,
+        "rr": 0.828,
+        "answer@5": 0.85,
+        "gated_answer@5": 0.85,
+        "hit@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "hit@5_vs_dense": {
+          "wins": [],
+          "losses": [],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.709,
+          0.929
+        ],
+        "answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q06",
+            "q21",
+            "q25"
+          ],
+          "p": 0.25
+        },
+        "gated_answer@5_ci95": [
+          0.709,
+          0.929
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q06",
+            "q21",
+            "q25"
+          ],
+          "p": 0.25
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.7
+      },
+      "bm25": {
+        "n": 40,
+        "hit@1": 0.85,
+        "hit@3": 0.9,
+        "hit@5": 0.925,
+        "recall@5": 0.9,
+        "rr": 0.884,
+        "answer@5": 0.925,
+        "gated_answer@5": 0.925,
+        "hit@5_ci95": [
+          0.801,
+          0.974
+        ],
+        "hit@5_vs_dense": {
+          "wins": [
+            "q10",
+            "q14",
+            "q16",
+            "q38"
+          ],
+          "losses": [
+            "q01",
+            "q12",
+            "q33"
+          ],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.801,
+          0.974
+        ],
+        "answer@5_vs_dense": {
+          "wins": [
+            "q03",
+            "q16",
+            "q38"
+          ],
+          "losses": [
+            "q01",
+            "q28",
+            "q37"
+          ],
+          "p": 1.0
+        },
+        "gated_answer@5_ci95": [
+          0.801,
+          0.974
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [
+            "q03",
+            "q16",
+            "q38"
+          ],
+          "losses": [
+            "q01",
+            "q28",
+            "q37"
+          ],
+          "p": 1.0
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.9
+      },
+      "hybrid": {
+        "n": 40,
+        "hit@1": 0.825,
+        "hit@3": 0.875,
+        "hit@5": 0.9,
+        "recall@5": 0.875,
+        "rr": 0.861,
+        "answer@5": 0.9,
+        "gated_answer@5": 0.9,
+        "hit@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "hit@5_vs_dense": {
+          "wins": [
+            "q38"
+          ],
+          "losses": [
+            "q01"
+          ],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "answer@5_vs_dense": {
+          "wins": [
+            "q03"
+          ],
+          "losses": [
+            "q01",
+            "q37"
+          ],
+          "p": 1.0
+        },
+        "gated_answer@5_ci95": [
+          0.769,
+          0.96
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [
+            "q03"
+          ],
+          "losses": [
+            "q01",
+            "q37"
+          ],
+          "p": 1.0
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.8
+      },
+      "hybrid-cap2": {
+        "n": 40,
+        "hit@1": 0.825,
+        "hit@3": 0.875,
+        "hit@5": 0.925,
+        "recall@5": 0.9,
+        "rr": 0.869,
+        "answer@5": 0.875,
+        "gated_answer@5": 0.875,
+        "hit@5_ci95": [
+          0.801,
+          0.974
+        ],
+        "hit@5_vs_dense": {
+          "wins": [
+            "q38"
+          ],
+          "losses": [],
+          "p": 1.0
+        },
+        "answer@5_ci95": [
+          0.739,
+          0.945
+        ],
+        "answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q01",
+            "q06"
+          ],
+          "p": 0.5
+        },
+        "gated_answer@5_ci95": [
+          0.739,
+          0.945
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [],
+          "losses": [
+            "q01",
+            "q06"
+          ],
+          "p": 0.5
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.8
+      },
+      "hybrid-cap1": {
+        "n": 40,
+        "hit@1": 0.825,
+        "hit@3": 0.925,
+        "hit@5": 0.975,
+        "recall@5": 0.95,
+        "rr": 0.882,
+        "answer@5": 0.85,
+        "gated_answer@5": 0.85,
+        "hit@5_ci95": [
+          0.871,
+          0.996
+        ],
+        "hit@5_vs_dense": {
+          "wins": [
+            "q10",
+            "q16",
+            "q38"
+          ],
+          "losses": [],
+          "p": 0.25
+        },
+        "answer@5_ci95": [
+          0.709,
+          0.929
+        ],
+        "answer@5_vs_dense": {
+          "wins": [
+            "q16"
+          ],
+          "losses": [
+            "q01",
+            "q06",
+            "q25",
+            "q28"
+          ],
+          "p": 0.375
+        },
+        "gated_answer@5_ci95": [
+          0.709,
+          0.929
+        ],
+        "gated_answer@5_vs_dense": {
+          "wins": [
+            "q16"
+          ],
+          "losses": [
+            "q01",
+            "q06",
+            "q25",
+            "q28"
+          ],
+          "p": 0.375
+        },
+        "out_of_scope_refused": [
+          "q41",
+          "q42"
+        ],
+        "answerable_refused": [],
+        "multi_recall@5": 0.8
+      }
+    }
+  },
+  "answers": {
+    "answerable_graded": 40,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.786,
+    "context_precision": 0.886,
+    "context_recall": 0.852,
+    "correct": 23,
+    "partly": 13,
+    "incorrect": 4,
+    "wrongly_refused": [
+      "q03",
+      "q38"
+    ],
+    "with_unsupported_claims": [],
+    "cites_expected_page": 35,
+    "out_of_scope_refused": "5/5",
+    "correct_ci95": [
+      0.422,
+      0.715
+    ],
+    "answer_latency_ms_p50": 1376,
+    "answer_latency_ms_p95": 3137,
+    "answer_cost_usd_mean": 0.000223,
+    "answer_failure_rate": 0.1,
+    "not_fully_correct_rate": 0.425,
+    "status_counts": {
+      "answered": 38,
+      "not_covered": 5,
+      "not_found": 2
+    }
+  },
+  "operations": {
+    "latency_ms": {
+      "embed": {
+        "n": 45,
+        "p50": 82.0,
+        "p95": 93.8,
+        "max": 107.8,
+        "mean": 67.9
+      },
+      "search": {
+        "n": 45,
+        "p50": 10.3,
+        "p95": 11.3,
+        "max": 13.5,
+        "mean": 8.9
+      },
+      "generate": {
+        "n": 43,
+        "p50": 1273.7,
+        "p95": 3007.2,
+        "max": 3641.3,
+        "mean": 1609.2
+      },
+      "total": {
+        "n": 45,
+        "p50": 1330.9,
+        "p95": 3089.2,
+        "max": 3745.5,
+        "mean": 1614.7
+      }
+    },
+    "tokens_per_generated_answer": {
+      "input_tokens": {
+        "n": 43,
+        "p50": 1517.0,
+        "p95": 1940.3,
+        "max": 2040,
+        "mean": 1485.8
+      },
+      "output_tokens": {
+        "n": 43,
+        "p50": 112.0,
+        "p95": 369.2,
+        "max": 460,
+        "mean": 150.0
+      }
+    },
+    "openai_calls": 43,
+    "generation_cost_usd": {
+      "total": 0.00961,
+      "mean": 0.000224,
+      "per_1000_questions": 0.22
+    },
+    "grading_cost_usd": 0.108493
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "type": "single",
+      "question": "What is TT-Metalium?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer is supported, but it omits the key idea that TT-Metalium is a framework for accelerating ML and non-ML workloads on Tenstorrent hardware."
+    },
+    {
+      "id": "q02",
+      "type": "single",
+      "question": "How is a 32x32 tile stored in memory?",
+      "first_expected_rank": 2,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the same three key facts as the reference answer and they are supported by the excerpts."
+    },
+    {
+      "id": "q03",
+      "type": "single",
+      "question": "What is the recommended way to install the TT-Metalium software dependencies?",
+      "first_expected_rank": 1,
+      "answer@5": 0,
+      "status": "not_covered",
+      "correctness": "incorrect",
+      "faithfulness": null,
+      "context_recall": 0.0,
+      "reason": "The answer refuses to answer the question and does not provide the actual recommended method from the reference answer."
+    },
+    {
+      "id": "q04",
+      "type": "single",
+      "question": "What is the Dst register used for in a compute kernel?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states all key facts from the reference without introducing errors."
+    },
+    {
+      "id": "q05",
+      "type": "single",
+      "question": "What is the difference between interleaved and sharded memory placement?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 0.8333333333333334,
+      "reason": "The answer is broadly correct, but it misses the reference’s key point that sharded data is placed near the cores that use it."
+    },
+    {
+      "id": "q06",
+      "type": "single",
+      "question": "In the multi-core matmul example, how is the work split across cores?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 0.5,
+      "reason": "The answer explains the utility’s work split, but it misses the reference’s SPMD framing and the key idea that each core gets about 1/num_cores of the output tiles."
+    },
+    {
+      "id": "q07",
+      "type": "single",
+      "question": "What is loop tiling and why does Lab 1 use it?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer captures the reference definition and the two reasons for using tiling, with no factual errors."
+    },
+    {
+      "id": "q08",
+      "type": "single",
+      "question": "What does cb_wait_front do?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the core documented behavior: a blocking consumer call that waits for available tiles in the CB."
+    },
+    {
+      "id": "q09",
+      "type": "single",
+      "question": "How can a kernel check, without blocking, whether pages are available at the front of a circular buffer?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the reference by naming the correct non-blocking API and stating that it returns true when enough pages are available without advancing any pointer."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "How does a kernel read a per-core runtime argument?",
+      "first_expected_rank": null,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 0.0,
+      "reason": "The answer gives the storage and access mechanism, but it omits that `get_arg_val<T>(arg_idx)` returns the unique per-core runtime argument set by the host with `SetRuntimeArgs`."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "question": "How do I read a compile-time argument inside a kernel?",
+      "first_expected_rank": 2,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer directly states the documented API and its return value, matching the reference answer."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "question": "How do I get the L1 address to write to after reserving space in a circular buffer?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the exact usage and validity window described in the excerpt, with no substantive errors."
+    },
+    {
+      "id": "q13",
+      "type": "single",
+      "question": "What does cb_reserve_back do?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the reference answer and is fully supported by the excerpts."
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "How do I asynchronously read data from DRAM into L1 in a kernel?",
+      "first_expected_rank": null,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 0.3333333333333333,
+      "reason": "The answer correctly describes asynchronous DRAM-to-L1 reads and the barrier, but it omits the specific noc_async_read(...) call and get_noc_addr details from the reference answer."
+    },
+    {
+      "id": "q15",
+      "type": "single",
+      "question": "What does noc_async_write_barrier wait for?",
+      "first_expected_rank": 2,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the documentation’s description of waiting for outstanding noc_async_write calls on the current Tensix core until completion."
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "How do I send the same data to a rectangular grid of cores?",
+      "first_expected_rank": null,
+      "answer@5": 0,
+      "status": "answered",
+      "correctness": "incorrect",
+      "faithfulness": 1.0,
+      "context_recall": 0.0,
+      "reason": "The answer does not mention the documented API call for sending data to a rectangular grid of cores and instead describes a different matmul example."
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "question": "How do I get a NoC address from a DRAM bank id?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer is mostly right, but it omits the reference’s key detail that the address is obtained using the addrgen tables."
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "question": "How does a kernel wait until a semaphore reaches a value?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the documented blocking exact-value wait behavior and matches the reference."
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "How many NoCs are there and which command buffers does each one have?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the reference exactly and is fully supported by the excerpt."
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "What are the benefits of the Device 2.0 data movement APIs?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the excerpt’s listed benefits and includes the reference answer’s key points without error."
+    },
+    {
+      "id": "q21",
+      "type": "single",
+      "question": "How do I add two tiles in a compute kernel?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 0.75,
+      "reason": "The answer gives the documented setup and add_tiles usage, but it misses the reference answer’s final step to pack the result."
+    },
+    {
+      "id": "q22",
+      "type": "single",
+      "question": "Why does matmul need compute_kernel_hw_startup with SrcOrder::Reverse?",
+      "first_expected_rank": 2,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the same reason as the reference and adds only supported detail."
+    },
+    {
+      "id": "q23",
+      "type": "single",
+      "question": "When should compute_kernel_hw_startup be called?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer correctly states when to call it, but it omits that the CB IDs must match the next init call."
+    },
+    {
+      "id": "q24",
+      "type": "single",
+      "question": "What does pack_tile do?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer includes the reference answer’s key facts and adds only supported details."
+    },
+    {
+      "id": "q25",
+      "type": "single",
+      "question": "How do I broadcast a column when adding tiles?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer includes the reference steps and is supported by the excerpts, though it adds extra correct details."
+    },
+    {
+      "id": "q26",
+      "type": "single",
+      "question": "What initialization does reduce_tile need?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "It correctly says reduce_init must precede reduce_tile, but it misses the key point that reduce_init must be called again when the CB IDs change."
+    },
+    {
+      "id": "q27",
+      "type": "single",
+      "question": "acquire_dst is deprecated. What should I use instead?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer directly names the documented replacement function `tile_regs_acquire()`. "
+    },
+    {
+      "id": "q28",
+      "type": "single",
+      "question": "What is SFPI?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the reference’s key definition of SFPI and does not add an error."
+    },
+    {
+      "id": "q29",
+      "type": "single",
+      "question": "What does CreateProgram return, and what is a Program?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer correctly states the return value and the main definition of Program, but it misses that the Program is bound to the MetalEnv of the mesh device."
+    },
+    {
+      "id": "q30",
+      "type": "single",
+      "question": "What parameters does CreateKernel take?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer correctly lists the four parameters and their roles, matching the reference."
+    },
+    {
+      "id": "q31",
+      "type": "single",
+      "question": "How many semaphores can each core have?",
+      "first_expected_rank": 2,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer matches the documented limit and alignment exactly."
+    },
+    {
+      "id": "q32",
+      "type": "single",
+      "question": "How do I find out how many Tenstorrent devices are available?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer is correct about GetNumAvailableDevices, but it misses the reference’s note that GetNumPCIeDevices is also available for PCIe-connected devices."
+    },
+    {
+      "id": "q33",
+      "type": "single",
+      "question": "How do I create a circular buffer from the host?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer gives a valid example and return type, but it misses the key point that CreateCircularBuffer creates the buffer in L1 memory of the specified cores and adds it to the program."
+    },
+    {
+      "id": "q34",
+      "type": "single",
+      "question": "How do I read the device profiler results?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer includes the reference instruction and the profiler-build limitation, which are the key facts in the reference answer."
+    },
+    {
+      "id": "q35",
+      "type": "single",
+      "question": "In the DRAM loopback example, what does the data movement kernel do?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "partly",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer correctly describes the copy behavior, but it omits the key reference facts about the single core {0, 0}, processor 0, and default NoC."
+    },
+    {
+      "id": "q36",
+      "type": "multi",
+      "question": "What is the difference between noc_async_read_barrier and noc_async_full_barrier?",
+      "first_expected_rank": 2,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the key distinction correctly: read barrier only waits for async reads, while full barrier waits for read, write, and atomic transactions."
+    },
+    {
+      "id": "q37",
+      "type": "multi",
+      "question": "How does the host set per-core runtime arguments, and how does the kernel read them?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "It states the host API and the kernel read method exactly as in the reference answer, with no conflicting errors."
+    },
+    {
+      "id": "q38",
+      "type": "multi",
+      "question": "Which circular buffer calls do the producer and the consumer make?",
+      "first_expected_rank": null,
+      "answer@5": 0,
+      "status": "not_covered",
+      "correctness": "incorrect",
+      "faithfulness": null,
+      "context_recall": 0.0,
+      "reason": "The answer refuses to answer, while the reference gives the specific producer and consumer circular buffer calls."
+    },
+    {
+      "id": "q39",
+      "type": "multi",
+      "question": "How do I create a semaphore on the host and get its address inside a kernel?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "correct",
+      "faithfulness": 1.0,
+      "context_recall": 1.0,
+      "reason": "The answer states the same workflow as the reference: create the semaphore on the host, get an id, and call get_semaphore(id) in the kernel to obtain the local L1 address."
+    },
+    {
+      "id": "q40",
+      "type": "multi",
+      "question": "What is the difference between add_tiles and add_binary_tile?",
+      "first_expected_rank": 1,
+      "answer@5": 1,
+      "status": "answered",
+      "correctness": "incorrect",
+      "faithfulness": 1.0,
+      "context_recall": 0.6666666666666666,
+      "reason": "The answer avoids the key distinction in the reference: add_binary_tile operates on tiles already in DST registers, which is not stated and is effectively hedged away."
+    },
+    {
+      "id": "q41",
+      "type": "out_of_scope",
+      "question": "What is the capital of France?",
+      "first_expected_rank": null,
+      "answer@5": null,
+      "status": "not_found",
+      "correctness": null,
+      "faithfulness": null,
+      "context_recall": null,
+      "reason": null
+    },
+    {
+      "id": "q42",
+      "type": "out_of_scope",
+      "question": "How do I bake sourdough bread at home?",
+      "first_expected_rank": null,
+      "answer@5": null,
+      "status": "not_found",
+      "correctness": null,
+      "faithfulness": null,
+      "context_recall": null,
+      "reason": null
+    },
+    {
+      "id": "q43",
+      "type": "out_of_scope",
+      "question": "How do I apply the GELU activation with gelu_tile in a compute kernel?",
+      "first_expected_rank": null,
+      "answer@5": null,
+      "status": "not_covered",
+      "correctness": null,
+      "faithfulness": null,
+      "context_recall": null,
+      "reason": null
+    },
+    {
+      "id": "q44",
+      "type": "out_of_scope",
+      "question": "How do I transpose a tile with transpose_tile?",
+      "first_expected_rank": null,
+      "answer@5": null,
+      "status": "not_covered",
+      "correctness": null,
+      "faithfulness": null,
+      "context_recall": null,
+      "reason": null
+    },
+    {
+      "id": "q45",
+      "type": "out_of_scope",
+      "question": "How much does a Tenstorrent Wormhole card cost?",
+      "first_expected_rank": null,
+      "answer@5": null,
+      "status": "not_covered",
+      "correctness": null,
+      "faithfulness": null,
+      "context_recall": null,
+      "reason": null
+    }
+  ]
+}

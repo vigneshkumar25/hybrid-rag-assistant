@@ -1,0 +1,8 @@
+# Development tools only (minimal set for a personal project, 2026-12-10).
+# Runtime dependencies are in requirements.txt.
+#
+# Direct dependencies are pinned to exact versions; update one at a time and re-run the tests.
+-r requirements.txt
+
+pytest==9.2.0
+ruff==0.17.6

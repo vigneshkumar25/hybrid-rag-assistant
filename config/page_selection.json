@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "description": "Human-curated page selection for ingestion (M1). Facts such as title, size and content hash come from data/discovery/inventory.json; only judgment lives here. Regenerate the manifest with: python -m ingestion.manifest",
+  "max_total_pages": 230,
+  "categories": {
+    "getting_started_programming_model": {
+      "label": "Getting Started and Programming Model",
+      "target": 8
+    },
+    "host_apis": {
+      "label": "Host APIs",
+      "target": 12
+    },
+    "common_kernel_apis": {
+      "label": "Common Kernel APIs",
+      "target": 8
+    },
+    "data_movement_noc": {
+      "label": "Data Movement and NoC",
+      "target": 12
+    },
+    "compute_apis": {
+      "label": "Compute APIs",
+      "target": 10
+    }
+  },
+  "pages": [
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/get_started/get_started.html",
+      "category": "getting_started_programming_model",
+      "reason": "Entry point: software stack overview, programming philosophy, key concepts, and a quick start guide with basic, intermediate and advanced usage."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab1/lab1.html",
+      "category": "getting_started_programming_model",
+      "reason": "Most complete programming-model material on the site: sections on Tenstorrent architecture, the TT-Metalium programming model, an example program, kernel compilation and execution, and debug facilities. The Programming Model page itself only links to an external guide."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/compute_engines_and_dataflow_within_tensix.html",
+      "category": "getting_started_programming_model",
+      "reason": "Architecture of a Tensix core: the Dst register, matrix engine (FPU), vector engine (SFPU) and the data flow between them, with kernel code."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/memory_for_kernel_developers.html",
+      "category": "getting_started_programming_model",
+      "reason": "Device memory organization from a kernel's view: RISC-V address space, DRAM tiles, NoC memory access, interleaved and sharded placement."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/tiles.html",
+      "category": "getting_started_programming_model",
+      "reason": "Defines the tile, the basic data unit of the compute APIs: internal structure and conversion to and from row-major layout."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_binary.html",
+      "category": "getting_started_programming_model",
+      "reason": "Intermediate end-to-end example of the reader/compute/writer kernel pattern connected by circular buffers (CircularBufferConfig, CreateKernel, cb_* APIs, add_tiles)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core.html",
+      "category": "getting_started_programming_model",
+      "reason": "Multi-core execution model: distributing work across cores, per-core runtime arguments, buffer and circular buffer allocation on a core grid."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/installing.html",
+      "category": "getting_started_programming_model",
+      "reason": "Installation and environment setup (binaries, containers, source, Anaconda) referenced by the quick start; answers setup questions."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/program/CreateProgram.html",
+      "category": "host_apis",
+      "reason": "CreateProgram signature and semantics: the Program container that bundles kernels, bound to a mesh device."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/device_management/QueryDevices.html",
+      "category": "host_apis",
+      "reason": "Device discovery: GetNumAvailableDevices and GetNumPCIeDevices. The only device-management API page."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CircularBuffers.html",
+      "category": "host_apis",
+      "reason": "Host-side circular buffer configuration: CreateCircularBuffer, GetCircularBufferConfig and the UpdateCircularBuffer* functions (6 signatures)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/CreateSemaphore.html",
+      "category": "host_apis",
+      "reason": "Semaphore creation on the host; the counterpart of the kernel-side semaphore APIs."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/buffers/AssignGlobalBufferToProgram.html",
+      "category": "host_apis",
+      "reason": "Global buffer assignment to a program."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/kernels/CreateKernel.html",
+      "category": "host_apis",
+      "reason": "Kernel creation and configuration from a source file."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/kernels/CreateKernelFromString.html",
+      "category": "host_apis",
+      "reason": "Kernel creation from a source string; name is close to CreateKernel, useful for disambiguation questions."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/runtime_args/runtime_args.html",
+      "category": "host_apis",
+      "reason": "Runtime arguments: SetRuntimeArgs, GetRuntimeArgs, SetCommonRuntimeArgs and GetCommonRuntimeArgs (8 overloads on one page)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/dram_loopback.html",
+      "category": "host_apis",
+      "reason": "The only step-by-step documentation of the host flow: device initialization (MeshDevice), DRAM and L1 buffers (MeshBuffer), EnqueueWriteMeshBuffer, EnqueueMeshWorkload, Finish, EnqueueReadMeshBuffer and teardown. These functions have no API reference pages."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/profiler/ReadMeshDeviceProfilerResults.html",
+      "category": "host_apis",
+      "reason": "Host profiler API: reading device profiler results."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/profiler/GetLatestProgramsPerfData.html",
+      "category": "host_apis",
+      "reason": "Host profiler API; near-identical name to GetAllProgramsPerfData, useful for disambiguation questions."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/host_apis/profiler/GetAllProgramsPerfData.html",
+      "category": "host_apis",
+      "reason": "Host profiler API; pairs with GetLatestProgramsPerfData."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_wait_front.html",
+      "category": "common_kernel_apis",
+      "reason": "Consumer-side blocking wait on a circular buffer. Note: the signature's parameter names differ from this page's parameter list (documentation inconsistency)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_reserve_back.html",
+      "category": "common_kernel_apis",
+      "reason": "Producer-side reservation of circular buffer space."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_push_back.html",
+      "category": "common_kernel_apis",
+      "reason": "Producer publishes pages to the consumer."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_pop_front.html",
+      "category": "common_kernel_apis",
+      "reason": "Consumer releases pages back to the producer."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/get_read_ptr.html",
+      "category": "common_kernel_apis",
+      "reason": "L1 address of the circular buffer's read position."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/get_write_ptr.html",
+      "category": "common_kernel_apis",
+      "reason": "L1 address of the circular buffer's write position."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_arg_val.html",
+      "category": "common_kernel_apis",
+      "reason": "Reading runtime arguments inside a kernel; the counterpart of host SetRuntimeArgs."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_compile_time_arg_val.html",
+      "category": "common_kernel_apis",
+      "reason": "Reading compile-time arguments inside a kernel."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_pages_available_at_front.html",
+      "category": "common_kernel_apis",
+      "reason": "Gate 1 addition: pages available at the front of a circular buffer; contrast with cb_wait_front."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/cb_pages_reservable_at_back.html",
+      "category": "common_kernel_apis",
+      "reason": "Gate 1 dependency addition: space reservable at the back of a circular buffer; pairs with cb_pages_available_at_front, contrast with cb_reserve_back."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_common_arg_val.html",
+      "category": "common_kernel_apis",
+      "reason": "Gate 1 addition: reading common runtime arguments in a kernel; the counterpart of host SetCommonRuntimeArgs."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read.html",
+      "category": "data_movement_noc",
+      "reason": "Asynchronous NoC read: the core data movement primitive."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write.html",
+      "category": "data_movement_noc",
+      "reason": "Asynchronous NoC write: the core data movement primitive."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_barrier.html",
+      "category": "data_movement_noc",
+      "reason": "Read barrier: waiting for outstanding NoC reads to complete."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_barrier.html",
+      "category": "data_movement_noc",
+      "reason": "Write barrier: waiting for outstanding NoC writes to complete."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast.html",
+      "category": "data_movement_noc",
+      "reason": "Multicast write to a rectangle of cores."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_noc_addr.html",
+      "category": "data_movement_noc",
+      "reason": "NoC addressing: building the address of another core's or DRAM bank's memory."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_noc_multicast_addr.html",
+      "category": "data_movement_noc",
+      "reason": "NoC addressing for multicast destinations."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait.html",
+      "category": "data_movement_noc",
+      "reason": "Semaphore wait: synchronization between cores."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set.html",
+      "category": "data_movement_noc",
+      "reason": "Setting a local semaphore value."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_inc.html",
+      "category": "data_movement_noc",
+      "reason": "Atomic increment of a remote semaphore: core-to-core signaling."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_mcast.html",
+      "category": "data_movement_noc",
+      "reason": "Multicast and semaphore programming pattern: core ranges, CreateSemaphore, multicast reader/writer kernels and their runtime arguments."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/device_api_migration_guide.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement patterns with code (52 code blocks): NoC, circular buffer and semaphore operations and a core-to-core example. Documents the newer class-based 'Device 2.0' API, which coexists with the function-style API."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_semaphore.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 addition: kernel-side semaphore API; counterpart of host CreateSemaphore, used in the migration guide's semaphore examples."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set_multicast.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 addition: multicast variant of noc_semaphore_set."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/ordering.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 addition: ordering of NoC transactions (page title: Ordering (NOC, CMD_BUF, VC)); relevant to data movement synchronization."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_page.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: page-based NoC read used in the reader kernels of most selected examples (dram_loopback, eltwise_binary, eltwise_sfpu, matmul single and multi core) and Lab 1."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_page.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: page-based NoC write used in dram_loopback, matmul_multi_core and Lab 1."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/get_noc_addr_from_bank_id.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: NoC addressing by DRAM bank ID; used in dram_loopback and the memory advanced topic."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_full_barrier.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: completes the set of NoC barriers alongside the read and write barriers."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimizations/data_reuse.html",
+      "category": "data_movement_noc",
+      "reason": "Gate 1 dependency addition: data reuse in multi-core matmul; the companion of the selected data_mcast optimization page (11 code blocks)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/compute_kernel_hw_startup.html",
+      "category": "compute_apis",
+      "reason": "Compute kernel initialization."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/reg_api.html",
+      "category": "compute_apis",
+      "reason": "Compute synchronization of the Dst registers: tile_regs_acquire, tile_regs_commit, tile_regs_wait, tile_regs_release."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_tiles.html",
+      "category": "compute_apis",
+      "reason": "FPU element-wise addition: add_init, add_tiles, add_block."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_tiles.html",
+      "category": "compute_apis",
+      "reason": "FPU element-wise multiplication: mul_init, mul_tiles, mul_block."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_tiles.html",
+      "category": "compute_apis",
+      "reason": "Matrix engine: matmul_init and matmul_tiles."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "SFPU binary addition on Dst registers; name is close to the FPU add_tiles, useful for disambiguation questions."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/exp_tile.html",
+      "category": "compute_apis",
+      "reason": "Representative SFPU unary operation (init function plus operation)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/copy_tile.html",
+      "category": "compute_apis",
+      "reason": "Moving tiles from a circular buffer into Dst registers (copy_init, copy_tile, copy_block); required before SFPU operations."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/pack_tile.html",
+      "category": "compute_apis",
+      "reason": "Packing results from Dst registers into an output circular buffer."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/sfpu/llk.html",
+      "category": "compute_apis",
+      "reason": "SFPU vector programming with SFPI: data types, library, register pressure, pitfalls and limitations, with code."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/eltwise_sfpu.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 addition: SFPU compute pattern end to end: copy_tile into Dst, exp_tile, tile_regs_* synchronization, pack_tile (8 code blocks)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_single_core.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 addition: matmul compute pattern end to end: reader, compute (matmul_init, matmul_tiles) and writer kernels, circular buffer orchestration, compile-time arguments (14 code blocks)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/acquire_dst.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 addition: Dst register acquisition API whose name is close to tile_regs_acquire; useful for disambiguation questions."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/release_dst.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: pairs with acquire_dst; name is close to tile_regs_release."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_tiles.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: FPU element-wise subtraction (sub_init, sub_tiles, sub_block); completes add, sub and mul; mentioned in the compute engines advanced topic."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/matmul_block.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: block matrix multiplication (matmul_block_init, matmul_block); the alternative to matmul_tiles."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/reduce_tile.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: reductions (reduce_init, reduce_tile, reduce_block)."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_tiles_bcast.html",
+      "category": "compute_apis",
+      "reason": "Gate 1 dependency addition: broadcast addition (rows, columns, scalar); add_bcast_rows_init and add_tiles_bcast_rows are used by the selected data_mcast example."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/advanced_topics/fp32_accuracy.html",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Achieving FP32 Accuracy for Computation; extends the programming-model material. Coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/circular_buffers/circular_buffers.html",
+      "category": "common_kernel_apis",
+      "reason": "Common kernel API reference (Circular Buffer APIs); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/abs_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (abs_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/acos_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (acos_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/acosh_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (acosh_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/add_int_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (add_int_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/addcmul_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (addcmul_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/alt_complex_rotate90_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (alt_complex_rotate90_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/asin_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (asin_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/asinh_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (asinh_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/atan_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (atan_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/atanh_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (atanh_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_max_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_max_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_min_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_min_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_op_init_funcs.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_init_funcs); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binary_shift_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binary_shift_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/binop_with_scalar_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (binop_with_scalar_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_and_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_and_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_and_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_and_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_not_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_not_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_or_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_or_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_or_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_or_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_xor_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_xor_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/bitwise_xor_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (bitwise_xor_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/celu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (celu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/clamp_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (clamp_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/copy_dest_rows.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (copy_dest_rows); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cos_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (cos_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cumprod_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (cumprod_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/cumsum_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (cumsum_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/dequant_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (dequant_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/div_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (div_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/dropout_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (dropout_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/elu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (elu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/eqz_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (eqz_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erf_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (erf_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erfc_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (erfc_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/erfinv_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (erfinv_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/exp2_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (exp2_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/expm1_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (expm1_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/fill_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (fill_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/fmod_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (fmod_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gcd_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gcd_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gelu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gelu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gez_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gez_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/gtz_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (gtz_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/hardsigmoid_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (hardsigmoid_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/hardtanh_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (hardtanh_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/heaviside_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (heaviside_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/i0_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (i0_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/i1_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (i1_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/identity_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (identity_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/isinf_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (isinf_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/isnan_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (isnan_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/lcm_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (lcm_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/left_shift_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (left_shift_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/lez_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (lez_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/log1p_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (log1p_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/log_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (log_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/log_with_base_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (log_with_base_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/logical_not_unary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (logical_not_unary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/ltz_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (ltz_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mask_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mask_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mul_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_int_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mul_int_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/mul_tiles_bcast.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (mul_tiles_bcast); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/negative_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (negative_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/nez_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (nez_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/power_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (power_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/power_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (power_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/prelu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (prelu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/quant_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (quant_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rand_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rand_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/recip_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (recip_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/relu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (relu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/remainder_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (remainder_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/requant_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (requant_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/reshuffle_rows_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (reshuffle_rows_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/right_shift_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (right_shift_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/round_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (Rounding operations); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsqrt_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsqrt_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsub_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsub_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsub_int_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsub_int_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/rsub_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (rsub_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/selu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (selu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sigmoid_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sigmoid_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sign_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sign_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/signbit_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (signbit_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/silu_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (silu_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sin_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sin_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/softplus_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (softplus_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/softsign_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (softsign_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sqrt_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sqrt_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/square_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (square_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sub_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_int_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sub_int_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/sub_tiles_bcast.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (sub_tiles_bcast); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tan_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tan_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tanh_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tanh_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/threshold_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (threshold_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tiled_prod_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tiled_prod_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/tilize.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (tilize); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/transpose_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (transpose_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/triangle_solve_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (triangle_solve_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/typecast_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (typecast_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_eq_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_eq_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_ge_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_ge_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_gt_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_gt_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_le_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_le_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_lt_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_lt_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_max_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_max_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_min_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_min_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/unary_ne_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (unary_ne_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/where_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (where_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/compute/xlogy_binary_tile.html",
+      "category": "compute_apis",
+      "reason": "Compute API reference (xlogy_binary_tile); added in the coverage expansion so questions about this operation can be answered."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_atomic_barrier.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_atomic_barrier); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_posted_writes_flushed.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_posted_writes_flushed); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_barrier_with_trid.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_barrier_with_trid); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_one_packet); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_set_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_one_packet_set_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_one_packet_with_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_one_packet_with_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_set_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_set_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_shard.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_shard); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_read_with_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_read_with_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_barrier_with_trid.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_barrier_with_trid); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast_loopback_src.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_multicast_loopback_src); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_multicast_one_packet.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_multicast_one_packet); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_one_packet); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet_set_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_one_packet_set_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_one_packet_with_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_one_packet_with_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_write_shard.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_write_shard); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_async_writes_flushed.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_async_writes_flushed); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_inline_dw_write); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_set_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_inline_dw_write_set_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_inline_dw_write_with_state.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_inline_dw_write_with_state); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set_multicast_loopback_src.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_semaphore_set_multicast_loopback_src); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_set_remote.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_semaphore_set_remote); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/data_movement/noc_semaphore_wait_min.html",
+      "category": "data_movement_noc",
+      "reason": "Data movement API reference (noc_semaphore_wait_min); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_arg_addr.html",
+      "category": "common_kernel_apis",
+      "reason": "Common kernel API reference (get_arg_addr); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/kernel_args/get_common_arg_addr.html",
+      "category": "common_kernel_apis",
+      "reason": "Common kernel API reference (get_common_arg_addr); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/pack_untilize.html",
+      "category": "compute_apis",
+      "reason": "Packing/unpacking API reference (pack_untilize_block); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/apis/kernel_apis/pack_unpack/reconfig_data_format.html",
+      "category": "compute_apis",
+      "reason": "Packing/unpacking API reference (reconfig_data_format); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/environment_variables/index.html",
+      "category": "host_apis",
+      "reason": "Reference of environment variables that configure the runtime (Environment Variables); coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi.html",
+      "category": "compute_apis",
+      "reason": "Example: Writing Custom SFPU Operations using SFPI; shows custom SFPU code with SFPI. Coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_add.html",
+      "category": "compute_apis",
+      "reason": "Example: Vector addition using SFPI; shows custom SFPU code with SFPI. Coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/custom_sfpi_smoothstep.html",
+      "category": "compute_apis",
+      "reason": "Example: Smoothstep using SFPI; shows custom SFPU code with SFPI. Coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/examples/matmul_multi_core_optimized.html",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Matmul (Multi Core Optimized); extends the programming-model material. Coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab2/lab2.html",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Lab 2: Multi Core Matrix Multiplication; extends the programming-model material. Coverage expansion."
+    },
+    {
+      "url": "https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/tt_metal/labs/matmul/lab3/lab3.html",
+      "category": "getting_started_programming_model",
+      "reason": "Tutorial or guide: Lab 3: Multicast for Improved Data Reuse in Multi Core Matrix Multiplication; extends the programming-model material. Coverage expansion."
+    }
+  ],
+  "coverage_notes": [
+    "GATE 1 (approved by the user 2026-12-08): the original 50 pages; the wider scope; the 8 recommended additions; a cap of 80 pages in total. The user's latitude (up to 80) was used for 11 dependency pages: reference pages and patterns that the selected examples rely on. Each is marked 'Gate 1 addition' or 'Gate 1 dependency addition' in its reason.",
+    "SCOPE (approved at Gate 1): 13 selected pages lie outside /tt_metal/apis/ (Getting Started, Install, 3 advanced topics, 7 examples, Lab 1). They are in the same official TT-Metalium documentation.",
+    "GAP, programming model: the Programming Model page (tt_metal/programming_model/index.html) contains one sentence linking to METALIUM_GUIDE.md on GitHub, which is outside the docs site. Programming-model content is taken from Lab 1, the advanced topics and the examples instead. Gate 1 decision: the GitHub guide is not added in Phase 1.",
+    "GAP, TensorAccessor: used throughout the examples and the data movement migration guide, but no discovered page documents it (no title or API signature mentions it).",
+    "GAP, host APIs: there are no API reference pages for device open and close, buffer creation, buffer read and write, or program execution and synchronization (MeshDevice, MeshBuffer, EnqueueWriteMeshBuffer, EnqueueReadMeshBuffer, EnqueueMeshWorkload, Finish). These appear only inside examples; dram_loopback is selected for that reason. Older names such as CreateDevice, CreateBuffer and EnqueueProgram did not appear on any of the 16 pages inspected in detail.",
+    "GAP, host APIs: only 11 host API content pages exist (3 of them profiler APIs); the other 5 host API pages are near-empty indexes. Meeting the target of 12 required one example page.",
+    "GAP, code examples: none of the 193 function-reference pages (pages with C++ signatures) contains a code block. Code appears only in two guide pages under APIs (the data movement migration guide and sfpu/llk) and in the examples, labs, advanced topics and tools pages. 14 of the 69 selected pages contain code, so code questions depend on those.",
+    "INCONSISTENCY: on cb_wait_front the C++ signature names its parameters (operand, num_pages) while the parameter list names them (cb_id, num_tiles). Observed 2026-12-08; this affects evaluation ground truth.",
+    "AMBIGUITY: two data-movement API generations coexist (the classic functions and the class-based 'Device 2.0' API in the migration guide). Answers must not mix them; evaluation should include questions that separate them.",
+    "NOT SELECTED, compute: 113 of the 126 content pages in kernel_apis/compute (13 are selected; mostly one SFPU operation per page, for example sigmoid_tile, sin_tile, relu_tile). Questions about those operations will be unanswerable unless pages are added.",
+    "NOT SELECTED, other sections: tools (11 debugging and profiling pages), environment variables, FP32 accuracy, labs 2 and 3, the SFPI examples, and the remaining data movement variants (_with_state, _one_packet, _set_state, _with_trid, shard variants).",
+    "2026-12-20 coverage expansion (approved by the user, option A): every remaining content page of the API reference, labs, examples and advanced topics plus the environment-variables page (149 pages). Still excluded: the 11 debugging-tool pages, resources/support and navigation-only pages. max_total_pages raised from 80 to 230."
+  ]
+}
